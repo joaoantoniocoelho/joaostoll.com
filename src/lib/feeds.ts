@@ -24,6 +24,11 @@ type RssInput = {
   locale: Locale;
 };
 
+// Readers know a post by its guid. Posts published before the move to joaostoll.com keep the guid
+// they had, otherwise every old post would show up as new to subscribers.
+const MOVED_ON = '2026-12-27';
+const FORMER_SITE_URL = 'https://www.joaoac.com';
+
 const FEED_COPY: Record<Locale, { description: string; language: string }> = {
   en: {
     description: 'Writing on AI, technology and building things for the internet.',
@@ -39,11 +44,13 @@ export function rssXml({ siteUrl, siteName, author, posts, locale }: RssInput): 
   const copy = FEED_COPY[locale];
   const items = posts
     .map((post) => {
-      const link = `${siteUrl}${localizedPath(`/blog/${post.slug}`, locale)}`;
+      const path = localizedPath(`/blog/${post.slug}`, locale);
+      const link = `${siteUrl}${path}`;
+      const guid = post.date <= MOVED_ON ? `${FORMER_SITE_URL}${path}` : link;
       return `    <item>
       <title>${escapeXml(post.title)}</title>
       <link>${link}</link>
-      <guid>${link}</guid>
+      <guid isPermaLink="false">${guid}</guid>
       <pubDate>${new Date(`${post.date}T00:00:00Z`).toUTCString()}</pubDate>
       <description>${escapeXml(post.description)}</description>
     </item>`;

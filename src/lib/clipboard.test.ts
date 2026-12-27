@@ -3,7 +3,7 @@ import { describe, it } from 'node:test';
 import { copyText } from './clipboard.ts';
 import { CONTACT_EMAIL } from './site.ts';
 
-const link = 'https://www.joaoac.com/blog/this-breach-was-preventable';
+const link = 'https://joaostoll.com/blog/this-breach-was-preventable';
 
 function recordingClipboard(fails = false) {
   const written: string[] = [];

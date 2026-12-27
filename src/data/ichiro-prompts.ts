@@ -152,7 +152,7 @@ export const prompts: Record<PromptId, Prompt> = {
       'email works best. you can ask about his work, the posts, or something you would like to build together.',
     links: [
       { label: 'send an email', action: 'reveal-email' },
-      { label: 'open linkedin', href: 'https://linkedin.com/in/joaoac', external: true },
+      { label: 'open linkedin', href: 'https://linkedin.com/in/joaostoll', external: true },
     ],
     next: ['experience', 'now', 'meet-ichiro'],
   },
@@ -262,7 +262,7 @@ export const promptsPtBr: Record<PromptId, Prompt> = {
       'por e-mail. pode perguntar sobre o trabalho dele, algum texto ou uma ideia que vocês possam construir juntos.',
     links: [
       { label: 'enviar um e-mail', action: 'reveal-email' },
-      { label: 'abrir linkedin', href: 'https://linkedin.com/in/joaoac', external: true },
+      { label: 'abrir linkedin', href: 'https://linkedin.com/in/joaostoll', external: true },
     ],
     next: ['experience', 'now', 'meet-ichiro'],
   },

@@ -1,6 +1,6 @@
-# brief: generate the art of joaoac.com
+# brief: generate the art of joaostoll.com
 
-you are working in the repository of joaoac.com. generate every image listed below, in the style
+you are working in the repository of joaostoll.com. generate every image listed below, in the style
 of `docs/art-direction/reference.webp`, and put each one in place. read `docs/art-direction.md`
 first: it explains the direction and the rules. the six posters in the reference are examples of
 the style only. do not copy their subjects or their text.

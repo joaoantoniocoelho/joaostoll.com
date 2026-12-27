@@ -17,6 +17,18 @@ describe('rssXml', () => {
     assert.match(xml, /<language>pt-BR<\/language>/);
   });
 
+  it('keeps the guid old posts had, and gives new posts their own URL', () => {
+    assert.match(xml, /<guid isPermaLink="false">https:\/\/www\.joaoac\.com\/blog\/idor<\/guid>/);
+    const later = rssXml({
+      siteUrl: 'https://example.com',
+      siteName: 'Site',
+      author: 'Me',
+      posts: posts.map((post) => ({ ...post, date: '2027-01-10' })),
+      locale: 'pt-BR',
+    });
+    assert.match(later, /<guid isPermaLink="false">https:\/\/example\.com\/blog\/idor<\/guid>/);
+  });
+
   it('points the english feed at the /en pages', () => {
     const english = feed('en');
     assert.match(english, /<link>https:\/\/example\.com\/en\/blog<\/link>/);

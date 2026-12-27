@@ -44,9 +44,9 @@ const siteJsonLd = {
   name: 'tech digest',
   author: {
     '@type': 'Person',
-    '@id': 'https://www.joaoac.com/#person',
-    name: 'João Coelho',
-    url: 'https://www.joaoac.com',
+    '@id': 'https://joaostoll.com/#person',
+    name: 'João Stoll',
+    url: 'https://joaostoll.com',
   },
 };
 ---
@@ -59,7 +59,7 @@ const siteJsonLd = {
     <meta name="referrer" content="no-referrer" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="author" content="João Coelho" />
+    <meta name="author" content="João Stoll" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     {canonical && <link rel="canonical" href={canonical} />}
     {paths && (
@@ -95,7 +95,7 @@ const siteJsonLd = {
   <body data-locale={noindex ? undefined : locale}>
     <div class="global-bar">
       <div class="bar-inner">
-        <a href="https://www.joaoac.com">‹ joaoac.com</a>
+        <a href="https://joaostoll.com">‹ joaostoll.com</a>
         <a
           href={paths ? paths[other] : homePath(other)}
           hreflang={other}
@@ -132,11 +132,11 @@ const siteJsonLd = {
         <span>
           © {new Date().getFullYear()} tech digest · {t.from}{' '}
           <a class="credit" href={t.curatorHref} rel="author">
-            joão coelho
+            joão stoll
           </a>
         </span>
         <span class="footer-links">
-          <a href="https://www.joaoac.com">joaoac.com</a>
+          <a href="https://joaostoll.com">joaostoll.com</a>
           <a href="https://github.com/joaoantoniocoelho" rel="me">
             github
           </a>

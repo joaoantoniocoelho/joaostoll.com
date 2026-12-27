@@ -1,12 +1,14 @@
-export const SITE_URL = 'https://www.joaoac.com';
-// Short address of the links page, which the site also serves at /links.
-export const LINKS_URL = 'https://me.joaoac.com';
-export const SITE_LAST_UPDATED = '2026-12-25';
-export const SITE_NAME = 'joão coelho';
-// The public name, the one search results and bylines should show; the full name is only an alias.
-export const SITE_AUTHOR = 'João Coelho';
+export const SITE_URL = 'https://joaostoll.com';
+export const SITE_LAST_UPDATED = '2026-12-27';
+export const SITE_NAME = 'joão stoll';
+// The public name, the one search results and bylines should show; the others are only aliases.
+export const SITE_AUTHOR = 'João Stoll';
 export const SITE_AUTHOR_FULL_NAME = 'João Antonio Stoll Coelho';
-export const SITE_HANDLE = 'joaoac_dev';
+// The name and handle used until December 2026. They stay in the structured data, llms.txt and one
+// sentence of the profile page, so search engines connect the old mentions to the new name.
+export const FORMER_NAME = 'João Coelho';
+export const FORMER_HANDLE = 'joaoac';
+export const SITE_HANDLE = 'ojoaostoll';
 export const CONTACT_EMAIL = 'joao@joaoac.com';
 
 // The digest has its own site; `ref` tells its analytics which part of this site sent the reader.

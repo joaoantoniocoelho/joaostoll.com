@@ -12,33 +12,33 @@ const text = llmsTxt({
       summary: 'links.',
     },
   ],
-  profiles: ['https://linkedin.com/in/joaoac'],
+  profiles: ['https://linkedin.com/in/joaostoll'],
   contactEmail: 'someone@example.com',
 });
 
 describe('llms.txt', () => {
   it('opens with the name and a one-paragraph summary', () => {
     const [heading, , summary] = text.split('\n');
-    assert.equal(heading, '# João Coelho');
+    assert.equal(heading, '# João Stoll');
     assert.match(
       summary ?? '',
-      /^> João Coelho \(João Antonio Stoll Coelho, online as joaoac_dev\)/,
+      /^> João Stoll \(João Antonio Stoll Coelho, online as ojoaostoll\)/,
     );
     assert.match(summary ?? '', /ADP.*Porto Alegre/);
   });
 
   it('links the profile, each product with its case study, and each post', () => {
-    assert.match(text, /\[Profile\]\(https:\/\/www\.joaoac\.com\/en\/experiences\)/);
+    assert.match(text, /\[Profile\]\(https:\/\/joaostoll\.com\/en\/experiences\)/);
     assert.match(text, /\[tech digest\]\(https:\/\/digest\.joaoac\.com\): links\./);
-    assert.match(text, /\(https:\/\/www\.joaoac\.com\/en\/projects\/tech-digest\)/);
+    assert.match(text, /\(https:\/\/joaostoll\.com\/en\/projects\/tech-digest\)/);
     assert.match(
       text,
-      /\[first post\]\(https:\/\/www\.joaoac\.com\/en\/blog\/first-post\): what it says\./,
+      /\[first post\]\(https:\/\/joaostoll\.com\/en\/blog\/first-post\): what it says\./,
     );
   });
 
   it('lists the profiles and the contact address', () => {
-    assert.match(text, /^- https:\/\/linkedin\.com\/in\/joaoac$/m);
+    assert.match(text, /^- https:\/\/linkedin\.com\/in\/joaostoll$/m);
     assert.match(text, /^- someone@example\.com$/m);
   });
 });

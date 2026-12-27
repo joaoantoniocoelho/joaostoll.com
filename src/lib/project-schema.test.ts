@@ -23,7 +23,7 @@ describe('projectJsonLd', () => {
 
   it('credits the person as the creator', () => {
     const app = projectJsonLd(bySlug('porque'), 'pt-BR');
-    assert.deepEqual(app.author, { '@id': 'https://www.joaoac.com/#person' });
+    assert.deepEqual(app.author, { '@id': 'https://joaostoll.com/#person' });
     assert.deepEqual(app.creator, app.author);
   });
 
@@ -31,8 +31,8 @@ describe('projectJsonLd', () => {
     const english = projectJsonLd(bySlug('porque'), 'en');
     const portuguese = projectJsonLd(bySlug('porque'), 'pt-BR');
     assert.equal(english['@id'], portuguese['@id']);
-    assert.equal(english.mainEntityOfPage, 'https://www.joaoac.com/en/projects/porque');
-    assert.equal(portuguese.mainEntityOfPage, 'https://www.joaoac.com/projects/porque');
+    assert.equal(english.mainEntityOfPage, 'https://joaostoll.com/en/projects/porque');
+    assert.equal(portuguese.mainEntityOfPage, 'https://joaostoll.com/projects/porque');
   });
 
   it('never states a price, a rating or availability', () => {

@@ -53,7 +53,7 @@ export const ui = {
       followTitle: 'follow along.',
       xPitch: 'opinions, projects and conversations.',
       videosTitle: 'videos',
-      videosPitch: 'on instagram, youtube and tiktok.',
+      videosPitch: 'on instagram and youtube.',
     },
     outside: {
       title: 'outside of code.',
@@ -101,7 +101,7 @@ export const ui = {
       filterLabel: 'filter by topic',
       all: 'all',
       rss: 'subscribe via rss',
-      metaDescription: 'joão coelho on ai, tech and building things for the internet.',
+      metaDescription: 'joão stoll on ai, tech and building things for the internet.',
     },
     post: {
       back: 'writing',
@@ -140,13 +140,14 @@ export const ui = {
       back: 'projects',
       stack: 'stack',
       metaDescription:
-        'Tech Digest, por quê?, Alturo and Dono da Pista: products created by João Coelho, with the decisions behind each one.',
+        'Tech Digest, por quê?, Alturo and Dono da Pista: products created by João Stoll, with the decisions behind each one.',
     },
     about: {
       title: 'about.',
       intro:
         'the more i learn about the world, the more i realize how much there is left to question.',
-      bio: 'i am joão coelho. i make games, apps and ai experiments, and talk about what comes out of them here and on social media. dono da pista and tech digest are live; alturo and por quê? are on the way. my day job is senior software engineer at ADP, in porto alegre, brazil.',
+      bio: 'i am joão stoll. i make games, apps and ai experiments, and talk about what comes out of them here and on social media. dono da pista and tech digest are live; alturo and por quê? are on the way. my day job is senior software engineer at ADP, in porto alegre, brazil.',
+      formerName: 'until 2026 i signed as joão coelho. same person, same work.',
       journey: 'journey.',
       education: 'education.',
       schools: [
@@ -157,9 +158,9 @@ export const ui = {
       contactText: 'good conversations often start with a simple hello.',
       copyEmail: 'copy email',
       emailCopied: 'email copied',
-      metaTitle: 'about João Coelho',
+      metaTitle: 'about João Stoll',
       metaDescription:
-        'João Coelho makes games, apps and AI experiments, and is a senior software engineer at ADP in Porto Alegre, Brazil. What he builds, where he has worked and what he studied.',
+        'João Stoll makes games, apps and AI experiments, and is a senior software engineer at ADP in Porto Alegre, Brazil. What he builds, where he has worked and what he studied.',
     },
     links: {
       tagline: 'testing the future before it becomes routine.',
@@ -172,7 +173,7 @@ export const ui = {
       social: 'find me elsewhere',
       email: 'email',
       metaDescription:
-        'joão coelho, around the internet: games, projects, writing, videos and social media.',
+        'joão stoll, around the internet: games, projects, writing, videos and social media.',
       digestText: 'the tech news that matters, in up to five links, in your inbox every morning.',
     },
     notFound: {
@@ -233,7 +234,7 @@ export const ui = {
       followTitle: 'acompanhe.',
       xPitch: 'opiniões, projetos e conversas.',
       videosTitle: 'vídeos',
-      videosPitch: 'no instagram, youtube e tiktok.',
+      videosPitch: 'no instagram e no youtube.',
     },
     outside: {
       title: 'fora do código.',
@@ -281,7 +282,7 @@ export const ui = {
       filterLabel: 'filtrar por assunto',
       all: 'todos',
       rss: 'assinar via rss',
-      metaDescription: 'textos de joão coelho sobre ia, tecnologia e criar coisas na internet.',
+      metaDescription: 'textos de joão stoll sobre ia, tecnologia e criar coisas na internet.',
     },
     post: {
       back: 'textos',
@@ -320,13 +321,14 @@ export const ui = {
       back: 'projetos',
       stack: 'stack',
       metaDescription:
-        'Tech Digest, por quê?, Alturo e Dono da Pista: produtos criados por João Coelho, com as decisões por trás de cada um.',
+        'Tech Digest, por quê?, Alturo e Dono da Pista: produtos criados por João Stoll, com as decisões por trás de cada um.',
     },
     about: {
       title: 'sobre mim.',
       intro:
         'quanto mais eu aprendo sobre o mundo, mais percebo o quanto ainda há para questionar.',
-      bio: 'sou o joão coelho. faço jogos, apps e experimentos com ia e conto o que saiu disso aqui e nas redes. o dono da pista e o tech digest já estão no ar, o alturo e o por quê? vêm aí. de dia, sou engenheiro de software sênior na ADP, em porto alegre.',
+      bio: 'sou o joão stoll. faço jogos, apps e experimentos com ia e conto o que saiu disso aqui e nas redes. o dono da pista e o tech digest já estão no ar, o alturo e o por quê? vêm aí. de dia, sou engenheiro de software sênior na ADP, em porto alegre.',
+      formerName: 'até 2026, eu assinava como joão coelho. a pessoa e o trabalho são os mesmos.',
       journey: 'por onde passei.',
       education: 'formação.',
       schools: [
@@ -337,9 +339,9 @@ export const ui = {
       contactText: 'boas conversas costumam começar com um simples olá.',
       copyEmail: 'copiar e-mail',
       emailCopied: 'e-mail copiado',
-      metaTitle: 'sobre João Coelho',
+      metaTitle: 'sobre João Stoll',
       metaDescription:
-        'João Coelho cria jogos, apps e experimentos com IA e é engenheiro de software sênior na ADP, em Porto Alegre. O que faz, onde trabalhou e o que estudou.',
+        'João Stoll cria jogos, apps e experimentos com IA e é engenheiro de software sênior na ADP, em Porto Alegre. O que faz, onde trabalhou e o que estudou.',
     },
     links: {
       tagline: 'testando o futuro antes que vire rotina.',
@@ -351,7 +353,7 @@ export const ui = {
       projectsText: 'jogos, apps e experimentos.',
       social: 'me encontre por aí',
       email: 'e-mail',
-      metaDescription: 'joão coelho pela internet: jogos, projetos, textos, vídeos e redes.',
+      metaDescription: 'joão stoll pela internet: jogos, projetos, textos, vídeos e redes.',
       digestText: 'o que importa em tecnologia, em até cinco links, no seu e-mail toda manhã.',
     },
     notFound: {

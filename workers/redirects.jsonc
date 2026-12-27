@@ -1,12 +1,15 @@
 {
   "$schema": "../node_modules/wrangler/config-schema.json",
   "name": "joaoac-apex-redirect",
-  "main": "apex-redirect.ts",
+  "main": "redirects.ts",
   "compatibility_date": "2026-10-01",
   "workers_dev": false,
   "routes": [
+    { "pattern": "www.joaostoll.com", "custom_domain": true },
     { "pattern": "joaoac.com", "custom_domain": true },
-    { "pattern": "www.digest.joaoac.com", "custom_domain": true },
+    { "pattern": "www.joaoac.com", "custom_domain": true },
+    { "pattern": "me.joaoac.com", "custom_domain": true },
     { "pattern": "www.me.joaoac.com", "custom_domain": true },
+    { "pattern": "www.digest.joaoac.com", "custom_domain": true },
   ],
 }

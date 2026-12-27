@@ -8,14 +8,8 @@ import IchiroChat from '../components/IchiroChat.astro';
 import { localizedPath, pathForLocale, type Locale } from '../lib/locale.ts';
 import { SITE_OG_IMAGE } from '../lib/og-image.ts';
 import { PERSON_ID, personJsonLd } from '../lib/person.ts';
-import {
-  absoluteUrl,
-  languageAlternates,
-  ogLocale,
-  pageTitle,
-  type Alternate,
-} from '../lib/seo.ts';
-import { SITE_AUTHOR, SITE_NAME, SITE_URL } from '../lib/site.ts';
+import { absoluteUrl, languageAlternates, ogLocale, pageTitle } from '../lib/seo.ts';
+import { SITE_AUTHOR, SITE_HANDLE, SITE_NAME, SITE_URL } from '../lib/site.ts';
 
 type Props = {
   locale: Locale;
@@ -31,8 +25,6 @@ type Props = {
   jsonLd?: Record<string, unknown>;
   // Path of this page's share image; pages without their own use the site's.
   ogImage?: string;
-  // For a page whose address for search engines is not its URL on this host.
-  address?: { canonical: string; alternates: Alternate[] };
 };
 
 const {
@@ -46,10 +38,9 @@ const {
   minimal = false,
   jsonLd,
   ogImage: ogImagePath = SITE_OG_IMAGE,
-  address,
 } = Astro.props;
-const canonical = address?.canonical ?? absoluteUrl(pathForLocale(path, locale));
-const alternates = address?.alternates ?? languageAlternates(path);
+const canonical = absoluteUrl(pathForLocale(path, locale));
+const alternates = languageAlternates(path);
 const og = ogLocale(locale);
 const fullTitle = pageTitle(title);
 const ogImage = absoluteUrl(ogImagePath);
@@ -64,7 +55,7 @@ const siteJsonLd = {
       '@id': `${SITE_URL}/#website`,
       url: SITE_URL,
       name: SITE_AUTHOR,
-      alternateName: SITE_NAME,
+      alternateName: [SITE_NAME, new URL(SITE_URL).hostname],
       author: { '@id': PERSON_ID },
       inLanguage: ['en-US', 'pt-BR'],
     },
@@ -86,8 +77,6 @@ const siteJsonLd = {
     {alternates.map((alternate) => (
       <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
     ))}
-    {/* Absolute: the links page is also served at me.joaoac.com, where a relative path would
-        point search engines at a second copy of the feed. */}
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -120,7 +109,7 @@ const siteJsonLd = {
       </>
     )}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:creator" content="@joaoac_dev" />
+    <meta name="twitter:creator" content={`@${SITE_HANDLE}`} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />

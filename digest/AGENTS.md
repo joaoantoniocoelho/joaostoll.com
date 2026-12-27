@@ -10,7 +10,7 @@ The public site at [digest.joaoac.com](https://digest.joaoac.com): the landing p
 - **Language:** the email is in Brazilian Portuguese, with translated headlines. Links open in their original language. The site is in both languages, and every English invitation to subscribe says the email is in Portuguese.
 - **Who picks:** an AI editor following a written guide. Say so plainly; never claim a person picks each link.
 - **What it is not:** a summary of articles, a news portal, a personalized feed.
-- **Who makes it:** joão coelho, senior software engineer, who is also a subscriber. X profile: [@techdigestbr](https://x.com/techdigestbr).
+- **Who makes it:** joão stoll, senior software engineer, who is also a subscriber. X profile: [@techdigestbr](https://x.com/techdigestbr).
 
 The full guides are in the public `tech-digest` repository, in Portuguese. **Read them before writing any text or making any piece:**
 

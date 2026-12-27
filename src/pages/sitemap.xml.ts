@@ -4,8 +4,7 @@ import { sitemapXml } from '../lib/feeds.ts';
 import { caseStudyPath } from '../lib/project-schema.ts';
 import { SITE_LAST_UPDATED, SITE_URL } from '../lib/site.ts';
 
-// /links is left out: its address for search engines is me.joaoac.com.
-const PAGES = ['/', '/experiences', '/projects', '/blog'];
+const PAGES = ['/', '/experiences', '/projects', '/blog', '/links'];
 
 export const GET: APIRoute = async () => {
   const posts = await postsFor('en');

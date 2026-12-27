@@ -164,7 +164,7 @@ export async function posterTree(poster: OgPoster): Promise<Node> {
           element('div', { display: 'flex', justifyContent: 'space-between', ...small }, [
             // The site's own image already has the name as its title.
             poster.photo
-              ? element('span', { fontWeight: 500 }, 'joaoac.com')
+              ? element('span', { fontWeight: 500 }, 'joaostoll.com')
               : element(
                   'div',
                   {
@@ -175,9 +175,9 @@ export async function posterTree(poster: OgPoster): Promise<Node> {
                     letterSpacing: -1,
                     color: palette.ink,
                   },
-                  ['joão coelho', element('span', { color: ACCENT }, '.')],
+                  ['joão stoll', element('span', { color: ACCENT }, '.')],
                 ),
-            poster.photo ? '' : element('span', { fontWeight: 500 }, 'joaoac.com'),
+            poster.photo ? '' : element('span', { fontWeight: 500 }, 'joaostoll.com'),
           ]),
           titleNode(poster.title, titleSize(poster.title, Boolean(art)), palette.ink),
           element('div', { display: 'flex', fontWeight: 600, ...small }, poster.kicker ?? ''),

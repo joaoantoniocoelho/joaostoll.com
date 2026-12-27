@@ -5,21 +5,19 @@ import {
   HOME_TITLE,
   absoluteUrl,
   languageAlternates,
-  linksAlternates,
-  linksUrl,
   pageTitle,
   publishedAt,
 } from './seo.ts';
 
 describe('home metadata', () => {
   it('opens the title with the name and says the profession', () => {
-    assert.equal(HOME_TITLE['pt-BR'], 'João Coelho — Software, IA e Tecnologia');
-    assert.equal(HOME_TITLE.en, 'João Coelho — Software, AI & Technology');
+    assert.equal(HOME_TITLE['pt-BR'], 'João Stoll — Software, IA e Tecnologia');
+    assert.equal(HOME_TITLE.en, 'João Stoll — Software, AI & Technology');
   });
 
   it('keeps descriptions within what search results show', () => {
     for (const description of Object.values(HOME_DESCRIPTION)) {
-      assert.match(description, /^João Coelho /);
+      assert.match(description, /^João Stoll /);
       assert.ok(description.length <= 160, `${String(description.length)} characters`);
     }
   });
@@ -27,38 +25,27 @@ describe('home metadata', () => {
 
 describe('pageTitle', () => {
   it('adds the name to page titles', () => {
-    assert.equal(pageTitle('projetos'), 'projetos | João Coelho');
+    assert.equal(pageTitle('projetos'), 'projetos | João Stoll');
   });
 
   it('does not repeat the name, whatever its casing', () => {
     assert.equal(pageTitle(HOME_TITLE.en), HOME_TITLE.en);
-    assert.equal(pageTitle('joão coelho, links'), 'joão coelho, links');
+    assert.equal(pageTitle('joão stoll, links'), 'joão stoll, links');
   });
 });
 
 describe('languageAlternates', () => {
   it('pairs each page with its translation and defaults to portuguese', () => {
     assert.deepEqual(languageAlternates('/blog'), [
-      { hreflang: 'pt-BR', href: 'https://www.joaoac.com/blog' },
-      { hreflang: 'en-US', href: 'https://www.joaoac.com/en/blog' },
-      { hreflang: 'x-default', href: 'https://www.joaoac.com/blog' },
+      { hreflang: 'pt-BR', href: 'https://joaostoll.com/blog' },
+      { hreflang: 'en-US', href: 'https://joaostoll.com/en/blog' },
+      { hreflang: 'x-default', href: 'https://joaostoll.com/blog' },
     ]);
   });
 
   it('writes the home page without a trailing slash', () => {
-    assert.equal(absoluteUrl('/'), 'https://www.joaoac.com');
-    assert.equal(languageAlternates('/')[1]?.href, 'https://www.joaoac.com/en');
-  });
-});
-
-describe('links page address', () => {
-  it('points both languages at the short host', () => {
-    assert.equal(linksUrl('pt-BR'), 'https://me.joaoac.com');
-    assert.equal(linksUrl('en'), 'https://me.joaoac.com/en');
-    assert.deepEqual(
-      linksAlternates().map((alternate) => alternate.href),
-      ['https://me.joaoac.com', 'https://me.joaoac.com/en', 'https://me.joaoac.com'],
-    );
+    assert.equal(absoluteUrl('/'), 'https://joaostoll.com');
+    assert.equal(languageAlternates('/')[1]?.href, 'https://joaostoll.com/en');
   });
 });
 

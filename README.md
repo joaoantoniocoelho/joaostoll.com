@@ -1,11 +1,11 @@
-# joaoac.com
+# joaostoll.com
 
 joão coelho's corner of the web: i build software and write about what i learn along the way.
 
-- `/` — [www.joaoac.com](https://www.joaoac.com). home, writing (mdx posts in english and portuguese), projects, experience and a few things outside of code. static astro site.
+- `/` — [joaostoll.com](https://joaostoll.com). home, writing (mdx posts in english and portuguese), projects, experience and a few things outside of code. static astro site.
 - `digest/` — [digest.joaoac.com](https://digest.joaoac.com). the tech digest: a free daily email in portuguese with up to five links on what happened in tech. astro rendered on demand, edge-cached, reads the tech digest api.
 - `porque/` — [porque.app](https://porque.app). landing page for por quê?, an iphone app with one interesting question a day. static astro.
-- `workers/` — redirects `joaoac.com`, `www.digest` and `www.me` to their canonical hosts, and serves the `/links` page at [me.joaoac.com](https://me.joaoac.com).
+- `workers/` — permanent redirects from `www.joaostoll.com` and from the former addresses (`joaoac.com`, `www.joaoac.com`, `me.joaoac.com`) to joaostoll.com. they must stay up.
 
 ## stack
 
@@ -34,8 +34,7 @@ the visual identity, the poster and the rules for new art are in [`docs/art-dire
 
 ```bash
 npm run deploy             # site
-npm run deploy:redirect    # redirects
-npm run deploy:me          # me.joaoac.com
+npm run deploy:redirects   # redirects from the former addresses
 cd porque && npm run deploy
 cd digest && npm run deploy
 ```

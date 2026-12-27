@@ -69,13 +69,13 @@ describe('parseEdition', () => {
       ...edition,
       note: {
         title: 'My post',
-        url: 'https://www.joaoac.com/blog/my-post',
+        url: 'https://joaostoll.com/blog/my-post',
         intro: 'First paragraph.\n\nSecond paragraph.\n',
       },
     });
     assert.deepEqual(parsed?.note, {
       title: 'My post',
-      url: 'https://www.joaoac.com/blog/my-post',
+      url: 'https://joaostoll.com/blog/my-post',
       paragraphs: ['First paragraph.', 'Second paragraph.'],
     });
   });
@@ -97,8 +97,8 @@ describe('parseEdition', () => {
   it('drops a malformed note and keeps the edition', () => {
     const notes = [
       { title: 'My post', url: 'javascript:alert(1)', intro: 'Text.' },
-      { title: 'My post', url: 'https://www.joaoac.com/blog/my-post', intro: ' \n ' },
-      { title: 42, url: 'https://www.joaoac.com/blog/my-post', intro: 'Text.' },
+      { title: 'My post', url: 'https://joaostoll.com/blog/my-post', intro: ' \n ' },
+      { title: 42, url: 'https://joaostoll.com/blog/my-post', intro: 'Text.' },
       { title: 'My post', url: 42, intro: 'Text.' },
       'a note',
     ];

@@ -1,5 +1,5 @@
 ---
-// The networks to follow, on the home and links pages: x on its own, and one card for the three that
+// The networks to follow, on the home and links pages: x on its own, and one card for the two that
 // get the same videos.
 import Poster from './Poster.astro';
 import SocialIcon from './SocialIcon.astro';
@@ -16,9 +16,7 @@ type Props = {
 
 const { locale, heading = 'h3', stacked = false } = Astro.props;
 const t = ui[locale].home;
-const videoNetworks = SOCIALS.filter(({ icon }) =>
-  ['instagram', 'tiktok', 'youtube'].includes(icon),
-);
+const videoNetworks = SOCIALS.filter(({ icon }) => ['instagram', 'youtube'].includes(icon));
 ---
 
 <div class:list={['follow-cards', { stacked }]}>
