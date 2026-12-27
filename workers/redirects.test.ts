@@ -35,6 +35,10 @@ describe('targetUrl', () => {
     assert.equal(targetUrl('https://www.joaoac.com/blog/'), 'https://joaostoll.com/blog');
   });
 
+  it('sends the old share image to the current one', () => {
+    assert.equal(targetUrl('https://www.joaoac.com/og.png'), 'https://joaostoll.com/og/site.png');
+  });
+
   it('never leaves the site through a path that looks like a host', () => {
     assert.equal(new URL(targetUrl('https://joaoac.com//evil.com/x')).host, 'joaostoll.com');
   });

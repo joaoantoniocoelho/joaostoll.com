@@ -8,10 +8,12 @@ const DIGEST_HOST = 'digest.joaoac.com';
 const LINKS_HOSTS = new Set(['me.joaoac.com', 'www.me.joaoac.com']);
 const LINKS_PATHS: Record<string, string> = { '/': '/links', '/en': '/en/links' };
 
-// Paths that public/_redirects also moves, resolved here so an old link takes one hop, not two.
+// Pages that public/_redirects also moves, resolved here so an old link takes one hop, not two, and
+// the share image the site had before each page got its own.
 const MOVED_PATHS: Record<string, string> = {
   '/about': '/experiences',
   '/en/about': '/en/experiences',
+  '/og.png': '/og/site.png',
 };
 
 function sitePath(host: string, pathname: string): string {
