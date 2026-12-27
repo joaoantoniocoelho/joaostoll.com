@@ -21,6 +21,13 @@ describe('projectJsonLd', () => {
     assert.equal(projectJsonLd(bySlug('tech-digest'), 'en')['@type'], 'WebApplication');
   });
 
+  it('describes dono da pista as a game that is also a web application', () => {
+    const game = projectJsonLd(bySlug('dono-da-pista'), 'pt-BR');
+    assert.deepEqual(game['@type'], ['VideoGame', 'WebApplication']);
+    assert.equal(game.applicationCategory, 'GameApplication');
+    assert.equal(game.genre, 'corrida');
+  });
+
   it('credits the person as the creator', () => {
     const app = projectJsonLd(bySlug('porque'), 'pt-BR');
     assert.deepEqual(app.author, { '@id': 'https://joaostoll.com/#person' });
@@ -35,10 +42,16 @@ describe('projectJsonLd', () => {
     assert.equal(portuguese.mainEntityOfPage, 'https://joaostoll.com/projects/porque');
   });
 
-  it('never states a price, a rating or availability', () => {
+  it('never states a price, a rating, availability or a language it cannot vouch for', () => {
     for (const project of projects) {
       const keys = Object.keys(projectJsonLd(project, 'en'));
-      for (const invented of ['offers', 'aggregateRating', 'review', 'datePublished']) {
+      for (const invented of [
+        'offers',
+        'aggregateRating',
+        'review',
+        'datePublished',
+        'inLanguage',
+      ]) {
         assert.ok(!keys.includes(invented), `${project.slug} states ${invented}`);
       }
     }
@@ -46,7 +59,22 @@ describe('projectJsonLd', () => {
 });
 
 describe('projectsJsonLd', () => {
-  it('lists every project', () => {
-    assert.equal(projectsJsonLd(projects, 'en')['@graph'].length, projects.length);
+  const page = projectsJsonLd(projects, 'en');
+  const items = page.mainEntity.itemListElement;
+
+  it('lists every project in the order of the page', () => {
+    assert.equal(page.url, 'https://joaostoll.com/en/projects');
+    assert.equal(page.mainEntity.numberOfItems, projects.length);
+    assert.deepEqual(
+      items.map(({ position, item }) => [position, item.name]),
+      projects.map((project, index) => [index + 1, project.name]),
+    );
+  });
+
+  it('says what each one is with the sentence the page shows', () => {
+    assert.deepEqual(
+      items.map(({ item }) => item.description),
+      projects.map((project) => project.oneLiner.en),
+    );
   });
 });

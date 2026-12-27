@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Poster from '../components/Poster.astro';
@@ -8,9 +8,10 @@ import type { SiteCaseStudy } from '../lib/content.ts';
 import type { Project } from '../data/projects.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
 import { ogImagePath } from '../lib/og-image.ts';
-import { PERSON_ID, PROFILE_PATH, authorJsonLd } from '../lib/person.ts';
+import { breadcrumbJsonLd } from '../lib/page-schema.ts';
+import { LANGUAGE_TAG, PERSON_ID, PROFILE_PATH, authorJsonLd } from '../lib/person.ts';
 import { bannerFor } from '../lib/project-banner.ts';
-import { caseStudyPath, projectId } from '../lib/project-schema.ts';
+import { caseStudyPath, projectId, projectJsonLd } from '../lib/project-schema.ts';
 import { absoluteUrl, publishedAt } from '../lib/seo.ts';
 import { SITE_URL } from '../lib/site.ts';
 import { ui } from '../lib/ui.ts';
@@ -24,9 +25,10 @@ const path = caseStudyPath(project.slug);
 const url = absoluteUrl(localizedPath(path, locale));
 const live = project.status === 'live';
 const banner = bannerFor(project.slug);
+const shareImage = ogImagePath(path, locale);
+const bannerImage = banner && (await getImage({ src: banner, width: 1280, quality: 78 }));
 
-const jsonLd = {
-  '@context': 'https://schema.org',
+const article = {
   '@type': 'Article',
   headline: study.title,
   description: study.description,
@@ -35,9 +37,21 @@ const jsonLd = {
   publisher: { '@id': PERSON_ID },
   isPartOf: { '@id': `${SITE_URL}/#website` },
   about: { '@id': projectId(project.slug) },
+  image: [...(bannerImage ? [bannerImage.src] : []), shareImage].map(absoluteUrl),
   mainEntityOfPage: url,
   url,
-  inLanguage: locale === 'pt-BR' ? 'pt-BR' : 'en-US',
+  inLanguage: LANGUAGE_TAG[locale],
+};
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    article,
+    projectJsonLd(project, locale),
+    breadcrumbJsonLd([
+      { name: t.back, url: absoluteUrl(localizedPath('/projects', locale)) },
+      { name: study.title, url },
+    ]),
+  ],
 };
 ---
 
@@ -47,7 +61,7 @@ const jsonLd = {
   title={study.title}
   description={study.description}
   ogType="article"
-  ogImage={ogImagePath(path, locale)}
+  ogImage={shareImage}
   jsonLd={jsonLd}
 >
   <article>

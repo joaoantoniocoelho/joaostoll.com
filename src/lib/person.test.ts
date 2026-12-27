@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { PERSON_ID, authorJsonLd, personJsonLd, profilePageJsonLd, profileUrl } from './person.ts';
+import { ui } from './ui.ts';
 
 describe('personJsonLd', () => {
   const person = personJsonLd();
@@ -66,5 +67,10 @@ describe('profilePageJsonLd', () => {
   it('has the person as its main entity', () => {
     assert.equal(page.mainEntity['@id'], PERSON_ID);
     assert.equal(page.mainEntity.name, 'João Stoll');
+  });
+
+  it('describes the person with the text of the page, in its language', () => {
+    assert.equal(page.mainEntity.description, ui['pt-BR'].about.bio);
+    assert.equal(profilePageJsonLd('en').mainEntity.description, ui.en.about.bio);
   });
 });
