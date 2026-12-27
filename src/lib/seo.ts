@@ -21,10 +21,11 @@ export function absoluteUrl(path: string): string {
 
 export type Alternate = { hreflang: string; href: string };
 
+// English has no region: with en-US, google would send a reader in London to the x-default page.
 export function languageAlternates(path: string): Alternate[] {
   return [
     { hreflang: 'pt-BR', href: absoluteUrl(localizedPath(path, 'pt-BR')) },
-    { hreflang: 'en-US', href: absoluteUrl(localizedPath(path, 'en')) },
+    { hreflang: 'en', href: absoluteUrl(localizedPath(path, 'en')) },
     { hreflang: 'x-default', href: absoluteUrl(localizedPath(path, 'pt-BR')) },
   ];
 }
@@ -37,6 +38,17 @@ export function publishedAt(date: string): string {
 
 export function pageTitle(title: string): string {
   return title.toLowerCase().includes('joão stoll') ? title : `${title}${TITLE_SUFFIX}`;
+}
+
+// Pages without art of their own share the site's image, a portrait beside the name.
+const SITE_IMAGE_ALT: Record<Locale, string> = {
+  en: 'João Stoll: portrait beside the name',
+  'pt-BR': 'João Stoll: retrato ao lado do nome',
+};
+
+export function shareImageAlt(title: string, locale: Locale, isSiteImage: boolean): string {
+  if (isSiteImage) return SITE_IMAGE_ALT[locale];
+  return locale === 'pt-BR' ? `capa: ${title}` : `cover: ${title}`;
 }
 
 export function ogLocale(locale: Locale): { locale: string; alternate: string } {

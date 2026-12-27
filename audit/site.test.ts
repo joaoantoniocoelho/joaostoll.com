@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, it } from 'node:test';
+import { runInNewContext } from 'node:vm';
 import { CONTACT_EMAIL, SITE_URL } from '../src/lib/site.ts';
+import { targetUrl } from '../workers/redirects.ts';
 
 const DIST = join(import.meta.dirname, '..', 'dist');
 
@@ -126,11 +128,33 @@ describe('built pages', () => {
         alternates,
         {
           'pt-BR': canonicalOf(unprefixed),
-          'en-US': canonicalOf(unprefixed === '/' ? '/en' : `/en${unprefixed}`),
+          en: canonicalOf(unprefixed === '/' ? '/en' : `/en${unprefixed}`),
           'x-default': canonicalOf(unprefixed),
         },
         page.path,
       );
+    }
+  });
+
+  it('every page in search allows a large image preview', () => {
+    for (const page of indexable) {
+      assert.equal(
+        first(page.html, /<meta name="robots" content="([^"]+)"/),
+        'max-image-preview:large',
+        page.path,
+      );
+    }
+  });
+
+  it('every share image exists, has the size the page declares and a description', () => {
+    for (const page of pages) {
+      const meta = (property: string) =>
+        first(page.html, new RegExp(`<meta property="${property}" content="([^"]+)"`)) ?? '';
+      const image = readFileSync(join(DIST, new URL(meta('og:image')).pathname));
+      // A PNG keeps its width and height at bytes 16 and 20.
+      assert.equal(String(image.readUInt32BE(16)), meta('og:image:width'), page.path);
+      assert.equal(String(image.readUInt32BE(20)), meta('og:image:height'), page.path);
+      assert.ok(meta('og:image:alt'), `${page.path} has no share image alt`);
     }
   });
 
@@ -170,6 +194,16 @@ describe('built pages', () => {
     }
   });
 
+  // /blog/ and /blog.html answer with a redirect to /blog, so a link to them wastes a hop.
+  it('every internal link uses the final form of the URL', () => {
+    for (const page of pages) {
+      const redirected = all(page.html, /<a\b[^>]*\shref="(\/[^"]*)"/g)
+        .map((href) => href.replace(/[?#].*$/, ''))
+        .filter((path) => path !== '/' && /(\/|\.html)$/.test(path));
+      assert.deepEqual(redirected, [], page.path);
+    }
+  });
+
   it('structured data parses and names the person the same way everywhere', () => {
     for (const page of pages) {
       const blocks = jsonLdBlocks(page.html);
@@ -204,6 +238,146 @@ describe('sitemap', () => {
   it('lists every indexable page, and nothing else', () => {
     const expected = indexable.map((page) => canonicalOf(page.path));
     assert.deepEqual([...listed].sort(), expected.sort());
+  });
+});
+
+describe('language redirect', () => {
+  // Runs the inline script of a built page the way a browser would and returns where it goes.
+  function destination(path: string, languages: string[], userAgent: string): string | undefined {
+    const page = pages.find((candidate) => candidate.path === path);
+    const script = all(page?.html ?? '', /<script>([\s\S]*?)<\/script>/g).find((code) =>
+      code.includes('location.replace'),
+    );
+    assert.ok(page && script, `${path} has no language script`);
+    let target: string | undefined;
+    runInNewContext(script, {
+      document: {
+        addEventListener: () => undefined,
+        querySelector: () => (page.indexable ? null : {}),
+      },
+      localStorage: { getItem: () => null },
+      location: {
+        pathname: path,
+        search: '',
+        hash: '',
+        replace: (url: string) => {
+          target = url;
+        },
+      },
+      navigator: { languages, userAgent },
+    });
+    return target;
+  }
+
+  const CHROME = 'AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36';
+
+  it('takes a reader in english to the same page in english', () => {
+    assert.equal(destination('/', ['en-GB'], `Mozilla/5.0 ${CHROME}`), '/en');
+    assert.equal(destination('/blog', ['en-US'], `Mozilla/5.0 ${CHROME}`), '/en/blog');
+  });
+
+  it('leaves portuguese readers, english pages and the 404 where they are', () => {
+    assert.equal(destination('/', ['pt-BR', 'en'], `Mozilla/5.0 ${CHROME}`), undefined);
+    assert.equal(destination('/en', ['pt-BR'], `Mozilla/5.0 ${CHROME}`), undefined);
+    assert.equal(destination('/404', ['en-US'], `Mozilla/5.0 ${CHROME}`), undefined);
+  });
+
+  // Google renders pages with an english browser, so a redirect would hide the portuguese ones.
+  it('never moves a google crawler', () => {
+    for (const token of [
+      'Googlebot/2.1; +http://www.google.com/bot.html',
+      'Google-InspectionTool/1.0',
+      'GoogleOther',
+    ]) {
+      const userAgent = `Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X) ${CHROME} (compatible; ${token})`;
+      for (const page of indexable) {
+        assert.equal(destination(page.path, ['en-US'], userAgent), undefined, page.path);
+      }
+    }
+  });
+});
+
+describe('cache headers', () => {
+  const blocks = readFileSync(join(DIST, '_headers'), 'utf8')
+    .split(/\n(?=\/)/)
+    .filter((block) => /^\s+cache-control:/im.test(block))
+    .map((block) => block.split('\n')[0]?.trim() ?? '');
+
+  it('names only files that exist', () => {
+    const files = blocks.filter((rule) => !rule.includes('*'));
+    assert.deepEqual(
+      files.filter((file) => !existsSync(join(DIST, file))),
+      [],
+    );
+  });
+
+  // Every rule that matches a file applies, and two cache times would be joined into one header.
+  it('gives no file two cache rules', () => {
+    const folders = blocks.filter((rule) => rule.endsWith('/*')).map((rule) => rule.slice(0, -1));
+    const overlapping = blocks.filter((rule) =>
+      folders.some((folder) => rule !== `${folder}*` && rule.startsWith(folder)),
+    );
+    assert.deepEqual(overlapping, []);
+  });
+});
+
+describe('move from joaoac.com', () => {
+  // What the old site listed in its sitemap on the day it moved, without the language prefix.
+  const OLD_PAGES = [
+    '/',
+    '/experiences',
+    '/projects',
+    '/blog',
+    '/blog/i-delegated-the-code-not-the-responsibility',
+    '/blog/the-agent-shouldnt-judge-its-own-code',
+    '/blog/ai-didnt-give-me-more-time',
+    '/projects/alturo',
+    '/projects/dono-da-pista',
+    '/projects/porque',
+    '/projects/tech-digest',
+  ];
+  const localized = (prefix: string, path: string) =>
+    path === '/' ? prefix || '/' : prefix + path;
+  const canonicals = new Set(indexable.map((page) => canonicalOf(page.path)));
+  const landing = (url: string) => targetUrl(url).replace(/\/$/, '');
+
+  it('every page the old site listed lands on a canonical page in one hop', () => {
+    for (const host of ['www.joaoac.com', 'joaoac.com']) {
+      for (const path of OLD_PAGES) {
+        // /pt-BR is where portuguese lived until october 2026.
+        for (const [prefix, now] of [
+          ['', ''],
+          ['/en', '/en'],
+          ['/pt-BR', ''],
+        ] as const) {
+          const url = `https://${host}${localized(prefix, path)}`;
+          assert.equal(landing(url), canonicalOf(localized(now, path)), url);
+          assert.ok(canonicals.has(landing(url)), `${url} lands outside the site`);
+        }
+      }
+    }
+  });
+
+  it('every other old address lands on a page or file that exists', () => {
+    for (const url of [
+      'https://www.joaoac.com/about',
+      'https://www.joaoac.com/en/about',
+      'https://www.joaoac.com/links',
+      'https://www.joaoac.com/en/links',
+      'https://me.joaoac.com/',
+      'https://me.joaoac.com/en',
+      'https://www.joaoac.com/feed.xml',
+      'https://www.joaoac.com/en/feed.xml',
+      'https://www.joaoac.com/sitemap.xml',
+      'https://www.joaoac.com/robots.txt',
+      'https://www.joaoac.com/llms.txt',
+      'https://www.joaoac.com/og.png',
+      'https://www.joaoac.com/avatar.png',
+    ]) {
+      const target = new URL(targetUrl(url));
+      assert.equal(target.origin, SITE_URL);
+      assert.ok(existsInDist(target.pathname), `${url} lands on ${target.pathname}`);
+    }
   });
 });
 

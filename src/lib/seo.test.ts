@@ -7,6 +7,7 @@ import {
   languageAlternates,
   pageTitle,
   publishedAt,
+  shareImageAlt,
 } from './seo.ts';
 
 describe('home metadata', () => {
@@ -38,7 +39,7 @@ describe('languageAlternates', () => {
   it('pairs each page with its translation and defaults to portuguese', () => {
     assert.deepEqual(languageAlternates('/blog'), [
       { hreflang: 'pt-BR', href: 'https://joaostoll.com/blog' },
-      { hreflang: 'en-US', href: 'https://joaostoll.com/en/blog' },
+      { hreflang: 'en', href: 'https://joaostoll.com/en/blog' },
       { hreflang: 'x-default', href: 'https://joaostoll.com/blog' },
     ]);
   });
@@ -46,6 +47,15 @@ describe('languageAlternates', () => {
   it('writes the home page without a trailing slash', () => {
     assert.equal(absoluteUrl('/'), 'https://joaostoll.com');
     assert.equal(languageAlternates('/')[1]?.href, 'https://joaostoll.com/en');
+  });
+});
+
+describe('shareImageAlt', () => {
+  it('describes the portrait on the site image and the title on a page image', () => {
+    assert.equal(shareImageAlt('blog', 'pt-BR', true), 'João Stoll: retrato ao lado do nome');
+    assert.equal(shareImageAlt('blog', 'en', true), 'João Stoll: portrait beside the name');
+    assert.equal(shareImageAlt('a text', 'en', false), 'cover: a text');
+    assert.equal(shareImageAlt('um texto', 'pt-BR', false), 'capa: um texto');
   });
 });
 
