@@ -9,7 +9,7 @@ export const SITE_AUTHOR_FULL_NAME = 'João Antonio Stoll Coelho';
 export const FORMER_NAME = 'João Coelho';
 export const FORMER_HANDLE = 'joaoac';
 export const SITE_HANDLE = 'ojoaostoll';
-export const CONTACT_EMAIL = 'joao@joaoac.com';
+export const CONTACT_EMAIL = 'joao@joaostoll.com';
 
 // The digest has its own site; `ref` tells its analytics which part of this site sent the reader.
 export function digestUrl(locale: 'en' | 'pt-BR', ref: string, path = ''): string {

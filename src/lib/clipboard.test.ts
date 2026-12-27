@@ -35,6 +35,6 @@ describe('copyText', () => {
   it('copies the public contact address', async () => {
     const clipboard = recordingClipboard();
     assert.equal(await copyText(CONTACT_EMAIL, clipboard), true);
-    assert.deepEqual(clipboard.written, ['joao@joaoac.com']);
+    assert.deepEqual(clipboard.written, ['joao@joaostoll.com']);
   });
 });
