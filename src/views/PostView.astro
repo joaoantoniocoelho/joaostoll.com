@@ -8,7 +8,8 @@ import Punct from '../components/Punct.astro';
 import PostTile from '../components/PostTile.astro';
 import { postsFor, type SitePost } from '../lib/content.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
-import { PERSON_ID, PROFILE_PATH, authorJsonLd } from '../lib/person.ts';
+import { breadcrumbJsonLd, postId, postUrl } from '../lib/page-schema.ts';
+import { LANGUAGE_TAG, PERSON_ID, PROFILE_PATH, authorJsonLd } from '../lib/person.ts';
 import { ogImagePath } from '../lib/og-image.ts';
 import { formatPostDate } from '../lib/posts.ts';
 import { absoluteUrl, publishedAt } from '../lib/seo.ts';
@@ -21,7 +22,8 @@ const { post, locale } = Astro.props;
 const t = ui[locale].post;
 const { Content } = await render(post.entry);
 const otherPosts = (await postsFor(locale)).filter((other) => other.slug !== post.slug).slice(0, 2);
-const url = absoluteUrl(localizedPath(`/blog/${post.slug}`, locale));
+const url = postUrl(post.slug, locale);
+const topics = post.tags.map((tag) => topicLabel(tag, locale));
 const ogImage = ogImagePath(`/blog/${post.slug}`, locale);
 const shareLinks = [
   {
@@ -34,9 +36,9 @@ const shareLinks = [
   },
 ];
 
-const jsonLd = {
-  '@context': 'https://schema.org',
+const article = {
   '@type': 'BlogPosting',
+  '@id': postId(post.slug, locale),
   headline: post.title,
   description: post.description,
   datePublished: publishedAt(post.date),
@@ -47,8 +49,18 @@ const jsonLd = {
   image: absoluteUrl(ogImage),
   mainEntityOfPage: url,
   url,
-  inLanguage: locale === 'pt-BR' ? 'pt-BR' : 'en-US',
-  keywords: post.tags.join(', '),
+  inLanguage: LANGUAGE_TAG[locale],
+  keywords: topics.join(', '),
+};
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    article,
+    breadcrumbJsonLd([
+      { name: t.back, url: absoluteUrl(localizedPath('/blog', locale)) },
+      { name: post.title, url },
+    ]),
+  ],
 };
 ---
 
@@ -83,7 +95,7 @@ const jsonLd = {
           eager
         >
           <Fragment slot="eyebrow">
-            <span>{post.tags.map((tag) => topicLabel(tag, locale)).join(' · ')}</span>
+            <span>{topics.join(' · ')}</span>
             <time datetime={post.date}>{formatPostDate(post.date, locale)}</time>
           </Fragment>
           <PostCover slot="art" topic={post.topic} cover={post.cover} size="large" />

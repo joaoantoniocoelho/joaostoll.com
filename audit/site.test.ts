@@ -225,3 +225,92 @@ describe('redirects', () => {
     );
   });
 });
+
+describe('answers in the structured data', () => {
+  type Node = Record<string, unknown>;
+
+  const isNode = (value: unknown): value is Node => typeof value === 'object' && value !== null;
+
+  function nodesIn(value: unknown): Node[] {
+    if (Array.isArray(value)) return value.flatMap(nodesIn);
+    if (!isNode(value)) return [];
+    return [value, ...Object.values(value).flatMap(nodesIn)];
+  }
+
+  function ofType(nodes: readonly Node[], type: string): Node[] {
+    return nodes.filter((node) => [node['@type']].flat().includes(type));
+  }
+
+  const nodesOf = (page: Page) => nodesIn(jsonLdBlocks(page.html));
+  const plainText = (value: string) =>
+    value
+      .replace(/<[^>]+>/g, '')
+      .replaceAll('&#39;', "'")
+      .replaceAll('&quot;', '"')
+      .replaceAll('&amp;', '&');
+  const bodyOf = (page: Page) => plainText(page.html.replace(/^[\s\S]*?<body/, '<body'));
+  const caseStudies = pages.filter((page) => /\/projects\/./.test(page.path));
+  const posts = pages.filter((page) => /\/blog\/./.test(page.path));
+
+  it('every reference by @id leads to something described on the same page', () => {
+    for (const page of pages) {
+      const nodes = nodesOf(page);
+      const described = new Set(
+        nodes.filter((node) => Object.keys(node).length > 1).map((node) => node['@id']),
+      );
+      const dangling = nodes
+        .filter((node) => Object.keys(node).length === 1 && '@id' in node)
+        .map((node) => node['@id'])
+        .filter((id) => !described.has(id));
+      assert.deepEqual(dangling, [], page.path);
+    }
+  });
+
+  // The first block is the site-wide one about the person; the ones after it describe the page.
+  it('every name, headline and description a page declares can be read on it', () => {
+    for (const page of pages) {
+      const body = bodyOf(page).toLowerCase();
+      const hidden = nodesIn(jsonLdBlocks(page.html).slice(1))
+        .flatMap((node) => [node.name, node.headline, node.description])
+        .filter((text) => typeof text === 'string')
+        .filter((text) => !body.includes(text.toLowerCase()));
+      assert.deepEqual(hidden, [], page.path);
+    }
+  });
+
+  it('every image of an article exists in the build', () => {
+    for (const page of [...caseStudies, ...posts]) {
+      const images = nodesOf(page).flatMap((node) => ('headline' in node ? [node.image] : []));
+      assert.ok(images.length > 0, page.path);
+      for (const image of images.flat()) {
+        assert.ok(typeof image === 'string' && image.startsWith(`${SITE_URL}/`), page.path);
+        assert.ok(existsInDist(image.slice(SITE_URL.length)), `${page.path}: ${image}`);
+      }
+    }
+  });
+
+  it('every case study says what the project is and who made it', () => {
+    assert.ok(caseStudies.length > 0);
+    for (const page of caseStudies) {
+      const nodes = nodesOf(page);
+      const [article] = ofType(nodes, 'Article');
+      assert.ok(article && isNode(article.about) && isNode(article.author), page.path);
+      const about = article.about['@id'];
+      const product = nodes.find((node) => node['@id'] === about && 'name' in node);
+      assert.ok(product, `${page.path} does not describe its project`);
+      assert.deepEqual(product.creator, { '@id': `${SITE_URL}/#person` }, page.path);
+      assert.equal(article.author['@id'], `${SITE_URL}/#person`, page.path);
+    }
+  });
+
+  it('posts and case studies have a breadcrumb that ends on the page itself', () => {
+    for (const page of [...caseStudies, ...posts]) {
+      const nodes = nodesOf(page);
+      assert.equal(ofType(nodes, 'BreadcrumbList').length, 1, page.path);
+      const trail = ofType(nodes, 'ListItem').map((node) => String(node.item));
+      assert.ok(trail.length >= 2, page.path);
+      assert.equal(trail.at(-1), canonicalOf(page.path));
+      for (const url of trail) assert.ok(existsInDist(url.slice(SITE_URL.length)), url);
+    }
+  });
+});

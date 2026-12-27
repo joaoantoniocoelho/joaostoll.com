@@ -4,6 +4,7 @@ import PostTile from '../components/PostTile.astro';
 import Punct from '../components/Punct.astro';
 import { postsFor } from '../lib/content.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
+import { blogJsonLd } from '../lib/page-schema.ts';
 import { topicsOf } from '../lib/posts.ts';
 import { topicLabel, ui } from '../lib/ui.ts';
 
@@ -18,7 +19,13 @@ const filters = [
 ];
 ---
 
-<Base locale={locale} path="/blog" title="blog" description={t.metaDescription}>
+<Base
+  locale={locale}
+  path="/blog"
+  title="blog"
+  description={t.metaDescription}
+  jsonLd={blogJsonLd(posts, ui[locale].nav.writing, locale)}
+>
   <section class="hero">
     <h1 class="display">
       <Punct text={t.title} />

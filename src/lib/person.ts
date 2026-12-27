@@ -9,13 +9,14 @@ import {
   SITE_URL,
 } from './site.ts';
 import { SOCIALS } from './socials.ts';
+import { ui } from './ui.ts';
 
 // One identifier for the person everywhere, so search engines merge every mention into one entity.
 export const PERSON_ID = `${SITE_URL}/#person`;
 // Unprefixed path of the page that describes the person; bylines and author markup point here.
 export const PROFILE_PATH = '/experiences';
 
-const LANGUAGE_TAG: Record<Locale, string> = { en: 'en-US', 'pt-BR': 'pt-BR' };
+export const LANGUAGE_TAG: Record<Locale, string> = { en: 'en-US', 'pt-BR': 'pt-BR' };
 
 export function profileUrl(locale: Locale): string {
   return `${SITE_URL}${localizedPath(PROFILE_PATH, locale)}`;
@@ -64,6 +65,7 @@ export function profilePageJsonLd(locale: Locale) {
     url,
     inLanguage: LANGUAGE_TAG[locale],
     isPartOf: { '@id': `${SITE_URL}/#website` },
-    mainEntity: personJsonLd(),
+    // The description is the paragraph a reader sees on this page, so it lives only here.
+    mainEntity: { ...personJsonLd(), description: ui[locale].about.bio },
   };
 }
