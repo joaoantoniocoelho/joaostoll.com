@@ -9,7 +9,7 @@ import {
   urlAttribution,
 } from './acquisition.ts';
 
-const edition = 'https://digest.joaoac.com/digest/2026-09-29';
+const edition = 'https://digest.joaostoll.com/digest/2026-09-29';
 
 describe('urlAttribution', () => {
   it('returns null when the URL carries no ref or UTM', () => {
@@ -28,11 +28,11 @@ describe('urlAttribution', () => {
   it('reads the UTM parameters next to ref', () => {
     assert.deepEqual(
       urlAttribution(
-        'https://digest.joaoac.com/pt-BR?ref=linkedin&utm_source=linkedin&utm_medium=social&utm_campaign=launch',
+        'https://digest.joaostoll.com/pt-BR?ref=linkedin&utm_source=linkedin&utm_medium=social&utm_campaign=launch',
       ),
       {
         acquisition_source: 'linkedin',
-        acquisition_url: 'https://digest.joaoac.com/pt-BR',
+        acquisition_url: 'https://digest.joaostoll.com/pt-BR',
         utm_source: 'linkedin',
         utm_medium: 'social',
         utm_campaign: 'launch',
@@ -60,12 +60,12 @@ describe('urlAttribution', () => {
   });
 
   it('ignores parameters inside the hash fragment', () => {
-    assert.equal(urlAttribution('https://digest.joaoac.com/#subscribe?ref=x'), null);
+    assert.equal(urlAttribution('https://digest.joaostoll.com/#subscribe?ref=x'), null);
   });
 
   it('truncates every value to the backend limits', () => {
     const fields = urlAttribution(
-      `https://digest.joaoac.com/${'p'.repeat(5000)}?ref=${'r'.repeat(500)}&utm_source=${'s'.repeat(500)}&utm_medium=${'m'.repeat(500)}&utm_campaign=${'c'.repeat(5000)}`,
+      `https://digest.joaostoll.com/${'p'.repeat(5000)}?ref=${'r'.repeat(500)}&utm_source=${'s'.repeat(500)}&utm_medium=${'m'.repeat(500)}&utm_campaign=${'c'.repeat(5000)}`,
     );
     assert.ok(fields);
     assert.equal(fields.acquisition_url?.length, acquisitionLimits.url);
@@ -113,7 +113,10 @@ describe('pageUrl', () => {
 });
 
 describe('acquisitionFields', () => {
-  const entry = { acquisition_source: 'linkedin', acquisition_url: 'https://digest.joaoac.com/' };
+  const entry = {
+    acquisition_source: 'linkedin',
+    acquisition_url: 'https://digest.joaostoll.com/',
+  };
 
   it('prefers the stored entry attribution over the current page', () => {
     assert.deepEqual(acquisitionFields(`${edition}?ref=x`, entry), entry);
@@ -139,7 +142,7 @@ describe('acquisitionFields', () => {
 
   it('keeps the JSON body well below the backend size limit for a huge campaign URL', () => {
     const noisy = '%01'.repeat(3000);
-    const href = `https://digest.joaoac.com/digest/2026-09-29?ref=${noisy}x&utm_source=${'s'.repeat(3000)}&utm_medium=${noisy}&utm_campaign=${'c'.repeat(3000)}&fbclid=${'f'.repeat(3000)}`;
+    const href = `https://digest.joaostoll.com/digest/2026-09-29?ref=${noisy}x&utm_source=${'s'.repeat(3000)}&utm_medium=${noisy}&utm_campaign=${'c'.repeat(3000)}&fbclid=${'f'.repeat(3000)}`;
     const body = JSON.stringify({
       email: `${'a'.repeat(242)}@example.com`,
       ...acquisitionFields(href, null),
@@ -152,7 +155,7 @@ describe('acquisitionFields', () => {
 
   it('stays below 8 KB even when every value is made of 4-byte characters', () => {
     const rockets = encodeURIComponent('🚀'.repeat(1000));
-    const href = `https://digest.joaoac.com/${rockets}?ref=${rockets}&utm_source=${rockets}&utm_medium=${rockets}&utm_campaign=${rockets}`;
+    const href = `https://digest.joaostoll.com/${rockets}?ref=${rockets}&utm_source=${rockets}&utm_medium=${rockets}&utm_campaign=${rockets}`;
     const body = JSON.stringify({
       email: `${'a'.repeat(242)}@example.com`,
       ...acquisitionFields(href, null),

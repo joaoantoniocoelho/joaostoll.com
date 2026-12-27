@@ -1,13 +1,5 @@
 import { localizedPath, type Locale } from './locale.ts';
-import {
-  CONTACT_EMAIL,
-  FORMER_HANDLE,
-  FORMER_NAME,
-  SITE_AUTHOR,
-  SITE_AUTHOR_FULL_NAME,
-  SITE_HANDLE,
-  SITE_URL,
-} from './site.ts';
+import { CONTACT_EMAIL, SITE_AUTHOR, SITE_HANDLE, SITE_URL } from './site.ts';
 import { SOCIALS } from './socials.ts';
 import { ui } from './ui.ts';
 
@@ -27,7 +19,7 @@ export function personJsonLd() {
     '@type': 'Person',
     '@id': PERSON_ID,
     name: SITE_AUTHOR,
-    alternateName: [SITE_HANDLE, SITE_AUTHOR_FULL_NAME, FORMER_NAME, FORMER_HANDLE],
+    alternateName: SITE_HANDLE,
     jobTitle: 'Senior Software Engineer',
     worksFor: { '@type': 'Organization', name: 'ADP' },
     url: SITE_URL,

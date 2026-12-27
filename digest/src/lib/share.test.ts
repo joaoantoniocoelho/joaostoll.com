@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { linkedInShareUrl, postTitle, sharedEditionUrl, xShareUrl } from './share.ts';
 
-const edition = 'https://digest.joaoac.com/digest/2026-10-05';
+const edition = 'https://digest.joaostoll.com/digest/2026-10-05';
 
 describe('sharedEditionUrl', () => {
   it('tags the canonical edition URL with the channel ref', () => {
@@ -13,8 +13,8 @@ describe('sharedEditionUrl', () => {
 
   it('keeps the locale prefix of Portuguese editions', () => {
     assert.equal(
-      sharedEditionUrl('https://digest.joaoac.com/en/digest/2026-10-05', 'x'),
-      'https://digest.joaoac.com/en/digest/2026-10-05?ref=x',
+      sharedEditionUrl('https://digest.joaostoll.com/en/digest/2026-10-05', 'x'),
+      'https://digest.joaostoll.com/en/digest/2026-10-05?ref=x',
     );
   });
 });

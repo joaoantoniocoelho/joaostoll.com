@@ -18,8 +18,8 @@ Structured data content belongs to `aeo`. `llms.txt` and `robots.txt` belong to 
 
 ## Rules
 
-- the name in titles, descriptions and bylines is joão stoll. the former name is an alias for
-  machines and one sentence on the profile page, never a keyword to repeat
+- the name in titles, descriptions and bylines is joão stoll. the former name and domain appear
+  nowhere the site serves, structured data included
 - one canonical host, `https://joaostoll.com`, no `www`. an old URL reaches its new one in one 301
 - never remove a redirect from joaoac.com, and never change a published slug without adding one
 - a title says what the page is, in the words people search. unique per language, name at the end

@@ -22,8 +22,14 @@ describe('digest routes', () => {
   });
 
   it('builds absolute edition URLs on the public site', () => {
-    assert.equal(editionUrl('pt-BR', '2026-10-05'), 'https://digest.joaoac.com/digest/2026-10-05');
-    assert.equal(editionUrl('en', '2026-10-05'), 'https://digest.joaoac.com/en/digest/2026-10-05');
+    assert.equal(
+      editionUrl('pt-BR', '2026-10-05'),
+      'https://digest.joaostoll.com/digest/2026-10-05',
+    );
+    assert.equal(
+      editionUrl('en', '2026-10-05'),
+      'https://digest.joaostoll.com/en/digest/2026-10-05',
+    );
   });
 
   it('only adds the page query after the first archive page', () => {

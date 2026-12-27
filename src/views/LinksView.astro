@@ -11,6 +11,7 @@ import SocialIcon from '../components/SocialIcon.astro';
 import { otherProjects } from '../data/projects.ts';
 import { featuredPost, postsFor } from '../lib/content.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
+import { absoluteUrl } from '../lib/seo.ts';
 import { CONTACT_EMAIL } from '../lib/site.ts';
 import { SOCIALS, type SocialIconName } from '../lib/socials.ts';
 import { ui } from '../lib/ui.ts';
@@ -24,9 +25,10 @@ const otherLocale: Locale = locale === 'en' ? 'pt-BR' : 'en';
 const post = featuredPost(await postsFor(locale));
 // The two small posters borrow the art of the featured text and of the first project without a banner of its own.
 const [leadProject] = otherProjects;
-const siteHref = localizedPath('/', locale);
-const writingHref = localizedPath('/blog', locale);
-const projectsHref = localizedPath('/projects', locale);
+// Absolute because this page is also served at me.joaostoll.com, where / is the page itself.
+const siteHref = absoluteUrl(localizedPath('/', locale));
+const writingHref = absoluteUrl(localizedPath('/blog', locale));
+const projectsHref = absoluteUrl(localizedPath('/projects', locale));
 
 // The networks with a card above stay out of the icon row.
 const socials = SOCIALS.filter(({ icon }) => icon === 'linkedin' || icon === 'github');

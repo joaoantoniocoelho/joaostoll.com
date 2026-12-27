@@ -7,7 +7,7 @@ const projects = [
   {
     slug: 'tech-digest',
     name: 'tech digest',
-    url: 'https://digest.joaoac.com',
+    url: 'https://digest.joaostoll.com',
     status: 'live',
     oneLiner: { en: 'links.', 'pt-BR': 'os links.' },
     stack: 'python',
@@ -40,21 +40,13 @@ describe('llms.txt', () => {
   it('opens with the name and a one-paragraph summary', () => {
     const [heading, , summary] = text.split('\n');
     assert.equal(heading, '# João Stoll');
-    assert.match(
-      summary ?? '',
-      /^> João Stoll \(João Antonio Stoll Coelho, online as ojoaostoll\)/,
-    );
+    assert.match(summary ?? '', /^> João Stoll \(online as ojoaostoll\)/);
     assert.match(summary ?? '', /ADP.*Porto Alegre/);
-  });
-
-  it('gives the former name and domain once', () => {
-    assert.equal(text.match(/João Coelho/g)?.length, 1);
-    assert.equal(text.match(/\(joaoac\.com\)/g)?.length, 1);
   });
 
   it('links the profile, each product with its case study, and each post', () => {
     assert.match(text, /\[Profile\]\(https:\/\/joaostoll\.com\/en\/experiences\)/);
-    assert.match(text, /\[tech digest\]\(https:\/\/digest\.joaoac\.com\): links\./);
+    assert.match(text, /\[tech digest\]\(https:\/\/digest\.joaostoll\.com\): links\./);
     assert.match(text, /\(https:\/\/joaostoll\.com\/en\/projects\/tech-digest\): how it ranks\./);
     assert.match(
       text,
@@ -101,7 +93,7 @@ describe('llms-full.txt', () => {
   it('gives a case study the status and stack of its project', () => {
     assert.match(
       full,
-      /## tech digest: ranked by code\n\n- page: https:\/\/joaostoll\.com\/en\/projects\/tech-digest\n- updated: 2026-12-01\n- project: tech digest, https:\/\/digest\.joaoac\.com \(live\)\n- stack: python\n\nhow it ranks\.\n\n### the problem\n\ntoo many links\.\n$/,
+      /## tech digest: ranked by code\n\n- page: https:\/\/joaostoll\.com\/en\/projects\/tech-digest\n- updated: 2026-12-01\n- project: tech digest, https:\/\/digest\.joaostoll\.com \(live\)\n- stack: python\n\nhow it ranks\.\n\n### the problem\n\ntoo many links\.\n$/,
     );
   });
 });

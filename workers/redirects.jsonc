@@ -10,6 +10,7 @@
     { "pattern": "www.joaoac.com", "custom_domain": true },
     { "pattern": "me.joaoac.com", "custom_domain": true },
     { "pattern": "www.me.joaoac.com", "custom_domain": true },
+    { "pattern": "digest.joaoac.com", "custom_domain": true },
     { "pattern": "www.digest.joaoac.com", "custom_domain": true },
   ],
 }

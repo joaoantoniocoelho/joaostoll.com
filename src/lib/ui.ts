@@ -149,7 +149,6 @@ export const ui = {
       intro:
         'the more i learn about the world, the more i realize how much there is left to question.',
       bio: 'i am joão stoll, a software engineer in porto alegre, brazil, and i make games, apps and ai experiments. i talk about what comes out of them here and on social media. dono da pista and tech digest are live; alturo and por quê? are on the way. my day job is senior software engineer at ADP.',
-      formerName: 'until 2026 i signed as joão coelho. same person, same work.',
       journey: 'journey.',
       education: 'education.',
       schools: [
@@ -334,7 +333,6 @@ export const ui = {
       intro:
         'quanto mais eu aprendo sobre o mundo, mais percebo o quanto ainda há para questionar.',
       bio: 'sou o joão stoll, engenheiro de software em porto alegre, e faço jogos, apps e experimentos com ia. conto o que saiu disso aqui e nas redes. o dono da pista e o tech digest já estão no ar, o alturo e o por quê? vêm aí. de dia, sou engenheiro de software sênior na ADP.',
-      formerName: 'até 2026, eu assinava como joão coelho. a pessoa e o trabalho são os mesmos.',
       journey: 'por onde passei.',
       education: 'formação.',
       schools: [

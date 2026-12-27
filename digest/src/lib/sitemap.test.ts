@@ -41,12 +41,12 @@ describe('sitemap', () => {
     const xml = sitemapXml(['2026-11-17']);
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
     assert.deepEqual(locs, [
-      'https://digest.joaoac.com',
-      'https://digest.joaoac.com/digest',
-      'https://digest.joaoac.com/en',
-      'https://digest.joaoac.com/en/digest',
-      'https://digest.joaoac.com/digest/2026-11-17',
-      'https://digest.joaoac.com/en/digest/2026-11-17',
+      'https://digest.joaostoll.com',
+      'https://digest.joaostoll.com/digest',
+      'https://digest.joaostoll.com/en',
+      'https://digest.joaostoll.com/en/digest',
+      'https://digest.joaostoll.com/digest/2026-11-17',
+      'https://digest.joaostoll.com/en/digest/2026-11-17',
     ]);
     assert.match(xml, /<lastmod>2026-11-17<\/lastmod>/);
   });

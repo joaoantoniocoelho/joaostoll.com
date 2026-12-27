@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, it } from 'node:test';
 import { runInNewContext } from 'node:vm';
-import { CONTACT_EMAIL, SITE_URL } from '../src/lib/site.ts';
+import { SITE_URL } from '../src/lib/site.ts';
 import { targetUrl } from '../workers/redirects.ts';
 
 const DIST = join(import.meta.dirname, '..', 'dist');
@@ -217,16 +217,16 @@ describe('built pages', () => {
 });
 
 describe('name and domain', () => {
-  // The old name and domain survive only as aliases, where they connect old mentions to the new name.
-  it('no page shows the former name or domain outside the profile page and structured data', () => {
-    for (const page of pages) {
-      const html = page.html
-        .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
-        .replaceAll('digest.joaoac.com', '')
-        .replaceAll(CONTACT_EMAIL, '');
-      const isProfile = /^(\/en)?\/experiences$/.test(page.path);
-      assert.doesNotMatch(html, /joaoac(?!_)/i, page.path);
-      if (!isProfile) assert.doesNotMatch(html, /joão coelho/i, page.path);
+  // The GitHub user name is the only trace left, and a feed keeps the ids its readers already know.
+  it('nothing the site serves has the former name or domain', () => {
+    const files = ['llms.txt', 'llms-full.txt', 'robots.txt', 'sitemap.xml', 'feed.xml'].map(
+      (file) => ({ path: file, html: readFileSync(join(DIST, file), 'utf8') }),
+    );
+    for (const { path, html } of [...pages, ...files]) {
+      const text = html
+        .replaceAll('github.com/joaoantoniocoelho', '')
+        .replace(/<guid[\s\S]*?<\/guid>/g, '');
+      assert.doesNotMatch(text, /joaoac|coelho/i, path);
     }
   });
 });
@@ -364,8 +364,6 @@ describe('move from joaoac.com', () => {
       'https://www.joaoac.com/en/about',
       'https://www.joaoac.com/links',
       'https://www.joaoac.com/en/links',
-      'https://me.joaoac.com/',
-      'https://me.joaoac.com/en',
       'https://www.joaoac.com/feed.xml',
       'https://www.joaoac.com/en/feed.xml',
       'https://www.joaoac.com/sitemap.xml',

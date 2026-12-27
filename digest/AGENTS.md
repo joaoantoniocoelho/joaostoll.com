@@ -1,6 +1,6 @@
 # Tech Digest site
 
-The public site at [digest.joaoac.com](https://digest.joaoac.com): the landing page, the archive of editions and the unsubscribe page. Astro on Cloudflare Workers, Brazilian Portuguese at `/` and English under `/en`.
+The public site at [digest.joaostoll.com](https://digest.joaostoll.com): the landing page, the archive of editions and the unsubscribe page. Astro on Cloudflare Workers, Brazilian Portuguese at `/` and English under `/en`.
 
 ## The product
 
@@ -63,7 +63,7 @@ Black and white with one lime highlight. The idea: among many newspaper clipping
 | Edition            | `/digest/YYYY-MM-DD`, `/en/digest/YYYY-MM-DD` | `src/views/Edition.astro`, `src/components/ShareDigest.astro`                         |
 | Unsubscribe        | `/unsubscribe/<token>`                        | `src/views/Unsubscribe.astro`                                                         |
 
-Campaign links carry `?ref=<source>` (`x`, `linkedin`, `share`, `joaoac`...) and, for a named campaign, UTM parameters (`src/lib/acquisition.ts`).
+Campaign links carry `?ref=<source>` (`x`, `linkedin`, `share`, `home`...) and, for a named campaign, UTM parameters (`src/lib/acquisition.ts`).
 
 ## Data
 

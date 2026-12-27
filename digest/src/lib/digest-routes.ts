@@ -2,7 +2,7 @@ import type { Locale } from './copy.ts';
 
 export type SearchParams = Record<string, string | string[] | undefined>;
 
-export const siteOrigin = 'https://digest.joaoac.com';
+export const siteOrigin = 'https://digest.joaostoll.com';
 
 const localePrefix: Record<Locale, string> = { en: '/en', 'pt-BR': '' };
 

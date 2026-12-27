@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /unsubscribe
 
-Sitemap: https://digest.joaoac.com/sitemap.xml
+Sitemap: https://digest.joaostoll.com/sitemap.xml

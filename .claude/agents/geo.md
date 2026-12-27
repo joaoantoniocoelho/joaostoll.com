@@ -24,7 +24,7 @@ Titles and the sitemap belong to `seo`. Structured data belongs to `aeo`.
 - plain-text versions carry the same content as the page, are generated from the same source and
   never compete with it in search
 - one set of facts. when two pages disagree, find which is right, and ask him when you cannot tell
-- former name and domain appear once, as "formerly", so models merge old mentions with the new name
+- the former name and domain appear nowhere the site serves. outside mentions of them get updated
 - what gets cited is original and specific: numbers, decisions, results he can stand behind. point
   out where a text would be stronger with one, but never write a fact for him
 - no text aimed at instructing a model, no hidden content, no fake mentions or reviews elsewhere

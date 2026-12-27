@@ -6,7 +6,7 @@
   // POST /api/revalidate purges the affected tags after each daily send.
   "cache": { "enabled": true },
   "observability": { "enabled": true },
-  "routes": [{ "pattern": "digest.joaoac.com", "custom_domain": true }],
+  "routes": [{ "pattern": "digest.joaostoll.com", "custom_domain": true }],
   "vars": {
     "DIGEST_API_URL": "https://api.digest.joaoac.com",
   },

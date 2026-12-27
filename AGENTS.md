@@ -4,9 +4,9 @@ personal site and blog. astro, mdx, plain css. portuguese at the root, english u
 
 - `scripts/check` must pass before a change is done
 - pushing to `master` deploys to production
-- the public name is joão stoll. the former name, joão coelho, and joaoac.com appear only as aliases
-  in the structured data, in `llms.txt` and in one sentence of the profile page. the digest stays at
-  digest.joaoac.com
+- the public name is joão stoll. the former name and joaoac.com never appear in what the sites show or
+  declare. joaoac.com only answers with redirects. the digest's api and sender address stay on
+  digest.joaoac.com until they are moved too
 - all interface and content text is lowercase; do not rewrite approved article text
 - every visual change follows [`docs/art-direction.md`](docs/art-direction.md): fraunces and
   ibm plex sans, the existing palette, the orange punctuation, and `Poster.astro` for anything

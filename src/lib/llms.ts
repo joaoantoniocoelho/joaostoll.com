@@ -3,7 +3,7 @@ import { localizedPath } from './locale.ts';
 import { PROFILE_PATH } from './person.ts';
 import { mdxToMarkdown } from './plain-text.ts';
 import { caseStudyPath } from './project-schema.ts';
-import { FORMER_NAME, SITE_AUTHOR, SITE_AUTHOR_FULL_NAME, SITE_HANDLE, SITE_URL } from './site.ts';
+import { SITE_AUTHOR, SITE_HANDLE, SITE_URL } from './site.ts';
 
 type Entry = { title: string; description?: string | undefined; url: string };
 type Post = { slug: string; title: string; description: string };
@@ -40,9 +40,8 @@ const page = (path: string) => `${SITE_URL}${localizedPath(path, 'en')}`;
 export function llmsTxt({ posts, projects, studies, profiles, contactEmail }: LlmsInput): string {
   const sections = [
     `# ${SITE_AUTHOR}`,
-    `> ${SITE_AUTHOR} (${SITE_AUTHOR_FULL_NAME}, online as ${SITE_HANDLE}) makes games, apps and AI experiments, and writes and posts about technology. By day he is a senior software engineer at ADP, in Porto Alegre, Brazil.`,
+    `> ${SITE_AUTHOR} (online as ${SITE_HANDLE}) makes games, apps and AI experiments, and writes and posts about technology. By day he is a senior software engineer at ADP, in Porto Alegre, Brazil.`,
     [
-      `He was known online as ${FORMER_NAME} (joaoac.com) until December 2026.`,
       `This is his personal site. Every page exists in Portuguese at ${SITE_URL} and in English under ${SITE_URL}/en.`,
       'He holds a degree in software engineering from PUCRS and is pursuing an MBA in data science, AI and analytics at USP/Esalq.',
       'The tech digest email and the por quê? and alturo apps are in Brazilian Portuguese.',

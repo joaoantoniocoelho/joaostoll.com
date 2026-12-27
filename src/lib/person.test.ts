@@ -6,14 +6,9 @@ import { ui } from './ui.ts';
 describe('personJsonLd', () => {
   const person = personJsonLd();
 
-  it('uses the public name, with the handle, the full name and the former name as aliases', () => {
+  it('uses the public name, with the handle as its only alias', () => {
     assert.equal(person.name, 'João Stoll');
-    assert.deepEqual(person.alternateName, [
-      'ojoaostoll',
-      'João Antonio Stoll Coelho',
-      'João Coelho',
-      'joaoac',
-    ]);
+    assert.equal(person.alternateName, 'ojoaostoll');
   });
 
   it('keeps one stable identifier on the canonical host', () => {

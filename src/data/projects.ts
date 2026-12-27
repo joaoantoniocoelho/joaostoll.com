@@ -79,7 +79,7 @@ export const otherProjects: Project[] = [
     tone: 'dark',
     status: 'live',
     name: 'tech digest',
-    url: 'https://digest.joaoac.com',
+    url: 'https://digest.joaostoll.com',
     tagline: {
       en: 'a short list of tech links, every day.',
       'pt-BR': 'uma seleção diária de links de tecnologia.',

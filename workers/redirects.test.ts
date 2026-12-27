@@ -14,12 +14,12 @@ describe('targetUrl', () => {
     }
   });
 
-  it('sends the old links host to the links page in each language', () => {
+  it('sends the old links host to the new one, in each language', () => {
     for (const host of ['me.joaoac.com', 'www.me.joaoac.com']) {
-      assert.equal(targetUrl(`https://${host}/?ref=x`), 'https://joaostoll.com/links?ref=x');
-      assert.equal(targetUrl(`https://${host}/en`), 'https://joaostoll.com/en/links');
-      assert.equal(targetUrl(`https://${host}/links`), 'https://joaostoll.com/links');
-      assert.equal(targetUrl(`https://${host}/pt-BR`), 'https://joaostoll.com/links');
+      assert.equal(targetUrl(`https://${host}/?ref=x`), 'https://me.joaostoll.com/?ref=x');
+      assert.equal(targetUrl(`https://${host}/en`), 'https://me.joaostoll.com/en');
+      assert.equal(targetUrl(`https://${host}/links`), 'https://me.joaostoll.com/');
+      assert.equal(targetUrl(`https://${host}/pt-BR`), 'https://me.joaostoll.com/');
       assert.equal(targetUrl(`https://${host}/blog/a-post`), 'https://joaostoll.com/blog/a-post');
     }
   });
@@ -43,11 +43,18 @@ describe('targetUrl', () => {
     assert.equal(new URL(targetUrl('https://joaoac.com//evil.com/x')).host, 'joaostoll.com');
   });
 
-  it('keeps the digest on its own host', () => {
-    assert.equal(
-      targetUrl('https://www.digest.joaoac.com/digest/2026-10-21'),
-      'https://digest.joaoac.com/digest/2026-10-21',
-    );
+  it('sends the old digest host to the same path on the new one', () => {
+    for (const host of ['digest.joaoac.com', 'www.digest.joaoac.com']) {
+      assert.equal(targetUrl(`https://${host}/`), 'https://digest.joaostoll.com/');
+      assert.equal(
+        targetUrl(`https://${host}/en/digest/2026-10-21?ref=x`),
+        'https://digest.joaostoll.com/en/digest/2026-10-21?ref=x',
+      );
+      assert.equal(
+        targetUrl(`https://${host}/unsubscribe/a-token`),
+        'https://digest.joaostoll.com/unsubscribe/a-token',
+      );
+    }
   });
 
   it('always lands on https', () => {
