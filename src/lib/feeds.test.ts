@@ -8,13 +8,21 @@ const posts = [
 
 describe('rssXml', () => {
   const feed = (locale: 'en' | 'pt-BR') =>
-    rssXml({ siteUrl: 'https://example.com', siteName: 'Site', author: 'Me', posts, locale });
+    rssXml({
+      siteUrl: 'https://example.com',
+      siteName: 'Site',
+      author: 'Me',
+      email: 'me@example.com',
+      posts,
+      locale,
+    });
   const xml = feed('pt-BR');
 
   it('links each post at its canonical URL', () => {
     assert.match(xml, /<link>https:\/\/example\.com\/blog\/idor<\/link>/);
     assert.match(xml, /<pubDate>Tue, 09 Sep 2025 00:00:00 GMT<\/pubDate>/);
     assert.match(xml, /<language>pt-BR<\/language>/);
+    assert.match(xml, /<managingEditor>me@example\.com \(Me\)<\/managingEditor>/);
   });
 
   it('keeps the guid old posts had, and gives new posts their own URL', () => {
@@ -23,6 +31,7 @@ describe('rssXml', () => {
       siteUrl: 'https://example.com',
       siteName: 'Site',
       author: 'Me',
+      email: 'me@example.com',
       posts: posts.map((post) => ({ ...post, date: '2027-01-10' })),
       locale: 'pt-BR',
     });

@@ -20,6 +20,7 @@ type RssInput = {
   siteUrl: string;
   siteName: string;
   author: string;
+  email: string;
   posts: readonly FeedPost[];
   locale: Locale;
 };
@@ -40,7 +41,7 @@ const FEED_COPY: Record<Locale, { description: string; language: string }> = {
   },
 };
 
-export function rssXml({ siteUrl, siteName, author, posts, locale }: RssInput): string {
+export function rssXml({ siteUrl, siteName, author, email, posts, locale }: RssInput): string {
   const copy = FEED_COPY[locale];
   const items = posts
     .map((post) => {
@@ -64,7 +65,7 @@ export function rssXml({ siteUrl, siteName, author, posts, locale }: RssInput): 
     <link>${siteUrl}${localizedPath('/blog', locale)}</link>
     <description>${copy.description}</description>
     <language>${copy.language}</language>
-    <managingEditor>${escapeXml(author)}</managingEditor>
+    <managingEditor>${escapeXml(`${email} (${author})`)}</managingEditor>
 ${items}
   </channel>
 </rss>

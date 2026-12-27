@@ -94,6 +94,14 @@ describe('parseEdition', () => {
     }
   });
 
+  it('sends a note saved with the old blog address to the current one', () => {
+    for (const host of ['https://www.joaoac.com', 'https://joaoac.com']) {
+      const note = { title: 'Post', url: `${host}/blog/agents?ref=x`, intro: 'Text.' };
+      const parsed = parseEdition({ ...edition, note });
+      assert.equal(parsed?.note?.url, 'https://joaostoll.com/blog/agents?ref=x');
+    }
+  });
+
   it('drops a malformed note and keeps the edition', () => {
     const notes = [
       { title: 'My post', url: 'javascript:alert(1)', intro: 'Text.' },

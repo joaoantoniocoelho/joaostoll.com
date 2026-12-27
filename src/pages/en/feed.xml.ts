@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { postsFor } from '../../lib/content.ts';
 import { rssXml } from '../../lib/feeds.ts';
-import { SITE_AUTHOR, SITE_NAME, SITE_URL } from '../../lib/site.ts';
+import { CONTACT_EMAIL, SITE_AUTHOR, SITE_NAME, SITE_URL } from '../../lib/site.ts';
 
 export const GET: APIRoute = async () => {
   const posts = await postsFor('en');
@@ -10,6 +10,7 @@ export const GET: APIRoute = async () => {
       siteUrl: SITE_URL,
       siteName: SITE_NAME,
       author: SITE_AUTHOR,
+      email: CONTACT_EMAIL,
       posts,
       locale: 'en',
     }),

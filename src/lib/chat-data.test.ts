@@ -35,6 +35,24 @@ const valid = {
   },
 };
 
+describe('chat links', () => {
+  it('point at final addresses: /en for english, no prefix for portuguese', () => {
+    const paths = (promptSet: typeof prompts) =>
+      Object.values(promptSet)
+        .flatMap((prompt) => prompt.links ?? [])
+        .flatMap((link) => ('href' in link && link.href?.startsWith('/') ? [link.href] : []));
+    assert.ok(paths(promptsPtBr).length > 0);
+    assert.deepEqual(
+      paths(promptsPtBr).filter((path) => /^\/(pt-BR|en)(\/|$)/.test(path)),
+      [],
+    );
+    assert.deepEqual(
+      paths(prompts).filter((path) => !/^\/en(\/|$)/.test(path)),
+      [],
+    );
+  });
+});
+
 const withPrompts = (promptSet: unknown) => JSON.stringify({ ...valid, prompts: promptSet });
 
 describe('parseChatData', () => {

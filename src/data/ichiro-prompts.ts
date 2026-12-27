@@ -54,14 +54,14 @@ export const prompts: Record<PromptId, Prompt> = {
     question: 'what is joão up to?',
     answer:
       'making games, apps and ai experiments. the latest one to go live is dono da pista, a racing game that runs in the browser. by day, he is a software engineer at ADP.',
-    links: [{ label: 'see the projects', href: '/projects' }],
+    links: [{ label: 'see the projects', href: '/en/projects' }],
     next: ['experience', 'stack', 'contact'],
   },
   experience: {
     question: 'where has he worked?',
     answer:
       'he is at ADP now, on an internal ai platform for software teams. before that, he worked on procurement software at SAP and payment systems at Bazk. the about page has the longer version.',
-    links: [{ label: 'view experience', href: '/experiences' }],
+    links: [{ label: 'view experience', href: '/en/experiences' }],
     next: ['now', 'work-style', 'contact'],
   },
   stack: {
@@ -74,7 +74,7 @@ export const prompts: Record<PromptId, Prompt> = {
     question: 'does he write?',
     answer:
       'yes. he writes when he has something worth working through, usually about ai and technology.',
-    links: [{ label: 'read the blog', href: '/blog' }],
+    links: [{ label: 'read the blog', href: '/en/blog' }],
     next: ['learning-now', 'tech-opinion', 'contact'],
   },
   'work-style': {
@@ -163,14 +163,14 @@ export const promptsPtBr: Record<PromptId, Prompt> = {
     question: 'o que o joão anda fazendo?',
     answer:
       'jogos, apps e experimentos com ia. o último que foi pro ar é o dono da pista, um jogo de corrida que roda no navegador. de dia, ele é engenheiro de software na ADP.',
-    links: [{ label: 'ver os projetos', href: '/pt-BR/projects' }],
+    links: [{ label: 'ver os projetos', href: '/projects' }],
     next: ['experience', 'stack', 'contact'],
   },
   experience: {
     question: 'onde ele já trabalhou?',
     answer:
       'hoje ele está na ADP, numa plataforma interna de ia para times de software. antes, trabalhou com software para compras na SAP e com pagamentos na Bazk. a página sobre conta essa história com mais calma.',
-    links: [{ label: 'ver experiência', href: '/pt-BR/experiences' }],
+    links: [{ label: 'ver experiência', href: '/experiences' }],
     next: ['now', 'work-style', 'contact'],
   },
   stack: {
@@ -183,7 +183,7 @@ export const promptsPtBr: Record<PromptId, Prompt> = {
     question: 'ele escreve?',
     answer:
       'escreve quando tem algo que vale organizar em texto, geralmente sobre ia e tecnologia.',
-    links: [{ label: 'ler o blog', href: '/pt-BR/blog' }],
+    links: [{ label: 'ler o blog', href: '/blog' }],
     next: ['learning-now', 'tech-opinion', 'contact'],
   },
   'work-style': {

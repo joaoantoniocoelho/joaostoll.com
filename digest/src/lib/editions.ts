@@ -69,6 +69,10 @@ function parseArticle(value: unknown): PublicArticle | null {
   };
 }
 
+// Notes published before the blog moved, in December 2026, were stored with its old address.
+const currentBlogUrl = (url: string): string =>
+  url.replace(/^https?:\/\/(www\.)?joaoac\.com\//, 'https://joaostoll.com/');
+
 // Older API versions send no note; a malformed one is dropped so the edition still renders.
 function parseNote(value: unknown): EditionNote | null {
   if (!isRecord(value)) return null;
@@ -81,7 +85,7 @@ function parseNote(value: unknown): EditionNote | null {
     .map((paragraph) => paragraph.trim())
     .filter((paragraph) => paragraph !== '');
   if (!title.trim() || paragraphs.length === 0) return null;
-  return { title, url, paragraphs };
+  return { title, url: url && currentBlogUrl(url), paragraphs };
 }
 
 // The API is ours, but its responses are still checked: a malformed article is dropped, not rendered.
