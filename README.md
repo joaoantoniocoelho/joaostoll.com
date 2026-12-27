@@ -1,6 +1,6 @@
 # joaostoll.com
 
-joão coelho's corner of the web: i build software and write about what i learn along the way.
+joão stoll's corner of the web: i build software and write about what i learn along the way.
 
 - `/` — [joaostoll.com](https://joaostoll.com). home, writing (mdx posts in english and portuguese), projects, experience and a few things outside of code. static astro site.
 - `digest/` — [digest.joaoac.com](https://digest.joaoac.com). the tech digest: a free daily email in portuguese with up to five links on what happened in tech. astro rendered on demand, edge-cached, reads the tech digest api.

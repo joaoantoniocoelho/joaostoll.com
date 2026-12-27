@@ -47,7 +47,8 @@ export const ui = {
       readPost: 'read post',
       learnMore: 'learn more',
       comingSoon: 'coming soon',
-      digestPitch: 'the tech news that matters, in up to five links, in your inbox every morning.',
+      digestPitch:
+        'the tech news that matters, in up to five links, in portuguese, in your inbox every morning.',
       digestSubscribe: 'subscribe for free',
       digestLatest: 'read the latest edition',
       followTitle: 'follow along.',
@@ -101,6 +102,7 @@ export const ui = {
       filterLabel: 'filter by topic',
       all: 'all',
       rss: 'subscribe via rss',
+      metaTitle: 'writing on ai and technology',
       metaDescription: 'joão stoll on ai, tech and building things for the internet.',
     },
     post: {
@@ -112,7 +114,7 @@ export const ui = {
       copyCode: 'copy',
       codeCopied: 'copied',
       digestPitch:
-        'liked this? tech digest sends the tech news that matters every morning, in up to five links.',
+        'liked this? tech digest sends the tech news that matters every morning, in up to five links, in portuguese.',
       digestCta: 'subscribe for free',
     },
     ambitionChart: {
@@ -160,7 +162,7 @@ export const ui = {
       emailCopied: 'email copied',
       metaTitle: 'about João Stoll',
       metaDescription:
-        'João Stoll makes games, apps and AI experiments, and is a senior software engineer at ADP in Porto Alegre, Brazil. What he builds, where he has worked and what he studied.',
+        'João Stoll makes games, apps and AI experiments, and is a senior software engineer at ADP in Porto Alegre, Brazil. What he builds and where he has worked.',
     },
     links: {
       tagline: 'testing the future before it becomes routine.',
@@ -172,9 +174,11 @@ export const ui = {
       projectsText: 'games, apps and experiments.',
       social: 'find me elsewhere',
       email: 'email',
+      metaTitle: 'links and social media',
       metaDescription:
         'joão stoll, around the internet: games, projects, writing, videos and social media.',
-      digestText: 'the tech news that matters, in up to five links, in your inbox every morning.',
+      digestText:
+        'the tech news that matters, in up to five links, in portuguese, in your inbox every morning.',
     },
     notFound: {
       eyebrow: 'error 404',
@@ -282,6 +286,7 @@ export const ui = {
       filterLabel: 'filtrar por assunto',
       all: 'todos',
       rss: 'assinar via rss',
+      metaTitle: 'textos sobre ia e tecnologia',
       metaDescription: 'textos de joão stoll sobre ia, tecnologia e criar coisas na internet.',
     },
     post: {
@@ -354,6 +359,7 @@ export const ui = {
       projectsText: 'jogos, apps e experimentos.',
       social: 'me encontre por aí',
       email: 'e-mail',
+      metaTitle: 'links e redes',
       metaDescription: 'joão stoll pela internet: jogos, projetos, textos, vídeos e redes.',
       digestText: 'o que importa em tecnologia, em até cinco links, no seu e-mail toda manhã.',
     },

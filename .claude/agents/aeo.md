@@ -23,8 +23,8 @@ Titles, canonicals and the sitemap belong to `seo`. `llms.txt` and `robots.txt` 
   invent a rating, price, date or award
 - answer in the first sentence, then explain. the answer must make sense quoted on its own, so it
   names its subject instead of starting with "it" or "this"
-- questions are ones people ask, in their words. no FAQ block just to have the markup: google shows
-  FAQ rich results only for government and health sites
+- questions are ones people ask, in their words. no FAQ block just to have the markup: google
+  no longer shows FAQ rich results
 - in the owner's voice: first person, lowercase, short, no marketing. a new visible text is proposed
   to him before it ships, unless he already asked for it
 - both languages say the same thing

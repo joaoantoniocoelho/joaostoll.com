@@ -488,3 +488,45 @@ describe('answers in the structured data', () => {
     }
   });
 });
+
+describe('language models', () => {
+  const summary = readFileSync(join(DIST, 'llms.txt'), 'utf8');
+  const full = readFileSync(join(DIST, 'llms-full.txt'), 'utf8');
+  const texts = pages.filter((page) => /^\/en\/(blog|projects)\/./.test(page.path));
+
+  it('llms.txt links every english post and case study, and no page that does not exist', () => {
+    const linked = all(summary, /\]\(https:\/\/joaostoll\.com(\/[^)]*)\)/g);
+    assert.deepEqual(
+      linked.filter((path) => !existsInDist(path)),
+      [],
+    );
+    assert.deepEqual(
+      texts.map((page) => page.path).filter((path) => !linked.includes(path)),
+      [],
+    );
+  });
+
+  // Built pages exclude drafts, so matching them one to one also keeps drafts out.
+  it('llms-full.txt has every english post and case study, and no draft', () => {
+    const included = all(full, /^- page: https:\/\/joaostoll\.com(\/\S+)$/gm);
+    assert.deepEqual([...included].sort(), texts.map((page) => page.path).sort());
+  });
+
+  it('llms-full.txt has no mdx left in it', () => {
+    assert.doesNotMatch(full, /^import .+ from |^<[A-Z]|\]\(\.\.?\//m);
+  });
+
+  it('the plain-text versions stay out of search', () => {
+    const headers = readFileSync(join(DIST, '_headers'), 'utf8');
+    for (const file of ['llms.txt', 'llms-full.txt']) {
+      assert.ok(headers.includes(`/${file}\n  X-Robots-Tag: noindex\n`), file);
+    }
+  });
+
+  it('robots.txt lets every crawler in and points to the sitemap', () => {
+    const robots = readFileSync(join(DIST, 'robots.txt'), 'utf8');
+    assert.match(robots, /^User-agent: \*\nAllow: \/$/m);
+    assert.doesNotMatch(robots, /^Disallow: *\S/m);
+    assert.ok(robots.includes(`Sitemap: ${SITE_URL}/sitemap.xml`));
+  });
+});

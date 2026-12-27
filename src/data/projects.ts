@@ -85,9 +85,9 @@ export const otherProjects: Project[] = [
       'pt-BR': 'uma seleção diária de links de tecnologia.',
     },
     oneLiner: {
-      en: 'tech digest checks a set of sources each day, filters out repeated stories, and emails up to five links worth opening.',
+      en: 'tech digest is a free daily email in portuguese with up to five tech links worth opening. it checks a set of sources and filters out repeated stories.',
       'pt-BR':
-        'todo dia, o tech digest procura textos em fontes selecionadas, tira as repetições e envia por e-mail até cinco links que valem abrir.',
+        'o tech digest é um e-mail diário e grátis com até cinco links de tecnologia que valem abrir. ele procura em fontes selecionadas e tira as repetições.',
     },
     whatItDoes: {
       en: [
@@ -163,9 +163,9 @@ export const otherProjects: Project[] = [
       'pt-BR': 'um pouco mais de foco na hora de ler.',
     },
     oneLiner: {
-      en: 'alturo helps you make time to read on your iphone, keep track of your books, and watch a giraffe grow as you go.',
+      en: 'alturo is an iphone app that helps you make time to read, keep track of your books, and watch a giraffe grow as you go.',
       'pt-BR':
-        'no alturo, você reserva um tempo para ler, organiza seus livros e vê uma girafa crescer junto com o seu hábito de leitura.',
+        'o alturo é um app para iphone em que você reserva um tempo para ler, organiza seus livros e vê uma girafa crescer junto com o seu hábito de leitura.',
     },
     whatItDoes: {
       en: [

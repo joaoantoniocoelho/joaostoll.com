@@ -22,7 +22,7 @@ const filters = [
 <Base
   locale={locale}
   path="/blog"
-  title="blog"
+  title={t.metaTitle}
   description={t.metaDescription}
   jsonLd={blogJsonLd(posts, ui[locale].nav.writing, locale)}
 >

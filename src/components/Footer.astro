@@ -14,7 +14,8 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="footer-inner">
     <span>
-      {t.footer.copyright} © {year} joão stoll.
+      {t.footer.copyright} © {year}{' '}
+      <a href={localizedPath('/links', Astro.props.locale)}>joão stoll</a>.
     </span>
     <span class="links">
       {SOCIALS.map((social) => (
