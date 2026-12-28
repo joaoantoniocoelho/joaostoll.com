@@ -2,11 +2,10 @@
 import Base from '../layouts/Base.astro';
 import DigestPoster from '../components/DigestPoster.astro';
 import FollowCards from '../components/FollowCards.astro';
+import LinkAvatar from '../components/LinkAvatar.astro';
 import Name from '../components/Name.astro';
-import Portrait from '../components/Portrait.astro';
 import PostCover from '../components/PostCover.astro';
 import Poster from '../components/Poster.astro';
-import Punct from '../components/Punct.astro';
 import ProjectCover from '../components/ProjectCover.astro';
 import SocialIcon from '../components/SocialIcon.astro';
 import { projects } from '../data/projects.ts';
@@ -14,7 +13,7 @@ import { featuredPost, postsFor } from '../lib/content.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
 import { absoluteUrl } from '../lib/seo.ts';
 import { CONTACT_EMAIL } from '../lib/site.ts';
-import { SOCIALS } from '../lib/socials.ts';
+import { SOCIALS, type SocialIconName } from '../lib/socials.ts';
 import { ui } from '../lib/ui.ts';
 
 type Props = { locale: Locale };
@@ -33,6 +32,15 @@ const projectsHref = absoluteUrl(localizedPath('/projects', locale));
 
 // The networks with a card above stay out of the icon row.
 const socials = SOCIALS.filter(({ icon }) => icon === 'linkedin' || icon === 'github');
+// Colour each icon takes on hover; the rest fall back to the text colour.
+const BRAND_COLORS: Partial<Record<SocialIconName, string>> = {
+  linkedin: '#0a66c2',
+  email: 'var(--accent)',
+};
+const brandStyle = (icon: SocialIconName) => {
+  const color = BRAND_COLORS[icon];
+  return color ? `--brand: ${color}` : undefined;
+};
 ---
 
 <Base locale={locale} path="/links" title={t.metaTitle} description={t.metaDescription} minimal>
@@ -45,15 +53,11 @@ const socials = SOCIALS.filter(({ icon }) => icon === 'linkedin' || icon === 'gi
     >
       {ui[locale].switchLanguage}
     </a>
-    <div class="photo">
-      <Portrait sizes="(min-width: 560px) 560px, 100vw" />
-    </div>
+    <LinkAvatar />
     <h1>
       <Name />
     </h1>
-    <p class="identity">
-      <Punct text={t.tagline} />
-    </p>
+    <p class="identity">{t.tagline}</p>
 
     <ul class="cards">
       <li>
@@ -61,7 +65,7 @@ const socials = SOCIALS.filter(({ icon }) => icon === 'linkedin' || icon === 'gi
       </li>
       <li>
         <Poster
-          class="site-poster"
+          class="site-poster lift"
           href={siteHref}
           tone="dark"
           art="paper-house"
@@ -71,7 +75,7 @@ const socials = SOCIALS.filter(({ icon }) => icon === 'linkedin' || icon === 'gi
       </li>
       <li class="half">
         <Poster
-          class="mini"
+          class="mini lift"
           href={writingHref}
           tone={post?.tone ?? 'dark'}
           art={post?.art}
@@ -84,7 +88,7 @@ const socials = SOCIALS.filter(({ icon }) => icon === 'linkedin' || icon === 'gi
       </li>
       <li class="half">
         <Poster
-          class="mini"
+          class="mini lift"
           href={projectsHref}
           tone={leadProject?.tone ?? 'dark'}
           art={leadProject?.art}
@@ -103,13 +107,13 @@ const socials = SOCIALS.filter(({ icon }) => icon === 'linkedin' || icon === 'gi
     <ul class="socials" aria-label={t.social}>
       {socials.map((social) => (
         <li>
-          <a href={social.href} rel="me" aria-label={social.label}>
+          <a href={social.href} rel="me" aria-label={social.label} style={brandStyle(social.icon)}>
             <SocialIcon name={social.icon} />
           </a>
         </li>
       ))}
       <li>
-        <a href={`mailto:${CONTACT_EMAIL}`} aria-label={t.email}>
+        <a href={`mailto:${CONTACT_EMAIL}`} aria-label={t.email} style={brandStyle('email')}>
           <SocialIcon name="email" />
         </a>
       </li>
@@ -119,32 +123,28 @@ const socials = SOCIALS.filter(({ icon }) => icon === 'linkedin' || icon === 'gi
 
 <style>
   .links-page {
-    position: relative;
     width: 100%;
     max-width: 560px;
     margin-inline: auto;
-  }
-
-  .photo {
-    --figure: 84%;
-    position: relative;
-    aspect-ratio: 1 / 0.88;
+    padding: 16px var(--gutter) 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 
   h1 {
-    padding: 0.34em var(--gutter) 0;
-    font-size: min(19.5vw, 106px);
+    margin-top: 36px;
+    font-size: clamp(40px, 10vw, 52px);
+    line-height: 0.96;
+    font-weight: 900;
+    letter-spacing: -0.035em;
   }
 
   .identity {
-    padding: 0.5em var(--gutter) 1.1em;
-    font-family: var(--font-display);
-    font-variation-settings: 'SOFT' 20;
-    font-size: clamp(21px, 5.6vw, 28px);
-    line-height: 1.05;
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    text-wrap: balance;
+    margin-top: 10px;
+    font-size: 15px;
+    color: var(--fg-secondary);
   }
 
   .cards,
@@ -155,8 +155,11 @@ const socials = SOCIALS.filter(({ icon }) => icon === 'linkedin' || icon === 'gi
   }
 
   .cards {
+    margin-top: 32px;
+    width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .cards li {
@@ -167,66 +170,107 @@ const socials = SOCIALS.filter(({ icon }) => icon === 'linkedin' || icon === 'gi
     grid-column: span 1;
   }
 
-  .cards :global(.site-poster) {
-    --art-share: 56cqi;
-  }
-
-  .cards :global(.site-poster .poster-title) {
-    font-size: clamp(44px, 14cqi, 80px);
-  }
-
-  .cards :global(.mini) {
-    height: 100%;
-  }
-
-  .cards :global(.mini .poster-title) {
-    font-size: clamp(28px, 17cqi, 48px);
-  }
-
-  .cards :global(.mini .poster-description) {
-    font-size: 15px;
-    line-height: 1.3;
-  }
-
   .socials {
+    margin-top: 24px;
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 8px;
-    padding: 28px var(--gutter) 48px;
+    gap: 6px;
   }
 
   .socials a {
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
     display: grid;
     place-items: center;
-    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    background: var(--tile);
+    color: var(--fg-secondary);
     transition:
       color 0.2s,
-      background 0.2s;
+      background 0.2s,
+      transform 0.5s var(--ease-out);
   }
 
   .socials a:hover {
     color: #ffffff;
-    background: var(--ink);
+    background: var(--brand, var(--fg));
+    transform: translateY(-3px);
   }
 
-  /* On the photo, where a language switch is looked for first. */
+  /* The personal site is the page's main poster. */
+  .cards :global(.site-poster) {
+    aspect-ratio: auto;
+    text-align: left;
+    box-shadow: 0 14px 32px rgb(0 0 0 / 12%);
+    --art-share: clamp(148px, 39cqi, 200px);
+  }
+
+  .cards :global(.site-poster .poster-title) {
+    font-size: clamp(36px, 10cqi, 54px);
+  }
+
+  .cards :global(.mini) {
+    height: 100%;
+    text-align: left;
+    --art-share: 58cqi;
+  }
+
+  .cards :global(.mini .poster-text) {
+    padding: 14px 16px 18px;
+  }
+
+  .cards :global(.mini .poster-title) {
+    font-size: clamp(23px, 13cqi, 34px);
+  }
+
+  .cards :global(.mini .poster-description) {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
   .language {
-    position: absolute;
-    top: 0;
-    right: 0;
-    z-index: 1;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    padding: 0 16px;
-    background: var(--ink);
-    color: #ffffff;
-    font-size: 15px;
+    margin-bottom: 4px;
+    padding: 12px;
+    font-size: 14px;
+    color: var(--muted);
   }
 
   .language:hover {
     text-decoration: underline;
+  }
+
+  @media (min-width: 480px) {
+    .cards :global(.mini) {
+      aspect-ratio: 1 / 1;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .links-page {
+      padding-inline: 16px;
+    }
+
+    .cards :global(.mini) {
+      aspect-ratio: auto;
+      min-height: 180px;
+    }
+
+    .cards :global(.mini .poster-text) {
+      padding-inline: 12px;
+    }
+
+    .socials a {
+      width: 42px;
+      height: 42px;
+    }
   }
 </style>

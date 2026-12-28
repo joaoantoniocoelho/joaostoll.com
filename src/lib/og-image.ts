@@ -114,25 +114,41 @@ export async function renderPoster(poster: OgPoster): Promise<Uint8Array> {
   return render(await posterTree(poster), OG_WIDTH, OG_HEIGHT);
 }
 
-// The site's own share image: the first screen of the home page.
+// The site's own share image: the signature, the line under it and his photo in its card, as on the
+// home page.
 export async function renderSiteImage(tagline: string): Promise<Uint8Array> {
-  const side = 500;
+  const side = 470;
   const tree = element(
     'div',
-    { display: 'flex', width: OG_WIDTH, height: OG_HEIGHT, backgroundColor: '#ffffff' },
+    {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      width: OG_WIDTH,
+      height: OG_HEIGHT,
+      padding: `0 80px 0 ${String(MARGIN)}px`,
+      backgroundColor: '#ffffff',
+    },
     [
+      element('div', { display: 'flex', flexDirection: 'column', width: 560 }, [
+        signature(112, PALETTE.light.ink),
+        element(
+          'div',
+          {
+            ...small(PALETTE.light.muted),
+            fontSize: 34,
+            lineHeight: 1.3,
+            marginTop: 22,
+            width: 460,
+          },
+          tagline,
+        ),
+      ]),
       element(
         'div',
-        {
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          width: OG_WIDTH - side,
-          padding: `40px 0 ${String(MARGIN)}px ${String(MARGIN)}px`,
-        },
-        [signature(262, PALETTE.light.ink, true), title(tagline, 46, PALETTE.light.ink)],
+        { display: 'flex', borderRadius: 40, overflow: 'hidden', width: side, height: side },
+        [await portrait({ width: side, height: side }, 490)],
       ),
-      await portrait({ width: side, height: OG_HEIGHT }, 620),
     ],
   );
   return render(tree, OG_WIDTH, OG_HEIGHT);

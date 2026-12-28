@@ -322,7 +322,8 @@ describe('cache headers', () => {
 });
 
 describe('move from joaoac.com', () => {
-  // What the old site listed in its sitemap on the day it moved, without the language prefix.
+  // What the old site listed in its sitemap on the day it moved, without the language prefix. The
+  // projects taken down since then (alturo, por quê?) go to the projects page through _redirects.
   const OLD_PAGES = [
     '/',
     '/experiences',
@@ -331,9 +332,7 @@ describe('move from joaoac.com', () => {
     '/blog/i-delegated-the-code-not-the-responsibility',
     '/blog/the-agent-shouldnt-judge-its-own-code',
     '/blog/ai-didnt-give-me-more-time',
-    '/projects/alturo',
     '/projects/dono-da-pista',
-    '/projects/porque',
     '/projects/tech-digest',
   ];
   const localized = (prefix: string, path: string) =>
@@ -385,6 +384,13 @@ describe('redirects', () => {
   it('sends /about to the profile page in each language', () => {
     assert.match(redirects, /^\/about \/experiences 308$/m);
     assert.match(redirects, /^\/en\/about \/en\/experiences 308$/m);
+  });
+
+  it('sends the pages of the projects taken down to the projects page in each language', () => {
+    for (const slug of ['alturo', 'porque']) {
+      assert.ok(redirects.includes(`\n/projects/${slug} /projects 301\n`));
+      assert.ok(redirects.includes(`\n/en/projects/${slug} /en/projects 301\n`));
+    }
   });
 
   it('never redirects to a page that does not exist', () => {

@@ -44,7 +44,7 @@ export function llmsTxt({ posts, projects, studies, profiles, contactEmail }: Ll
     [
       `This is his personal site. Every page exists in Portuguese at ${SITE_URL} and in English under ${SITE_URL}/en.`,
       'He holds a degree in software engineering from PUCRS and is pursuing an MBA in data science, AI and analytics at USP/Esalq.',
-      'The tech digest email and the por quê? and alturo apps are in Brazilian Portuguese.',
+      'The tech digest email is in Brazilian Portuguese.',
     ].join(' '),
     '## About',
     [

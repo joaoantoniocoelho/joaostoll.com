@@ -11,19 +11,6 @@ const digestLinks = [
   { width: 88, tone: 'soft' },
   { width: 120, tone: 'soft' },
 ];
-// por quê?: one question a day; the past ones are answered, today's is the accent, the rest are still to come.
-const DAYS = 7;
-const TODAY = 3;
-const days = Array.from({ length: DAYS }, (_, day) => ({ x: 62 + day * 46, day }));
-// alturo: reading stages, each taller than the one before, with the next still an outline.
-const STAGE_WIDTH = 38;
-const STAGE_BASE = 172;
-const stages = [
-  { height: 44, tone: 'soft' },
-  { height: 76, tone: 'ink' },
-  { height: 108, tone: 'accent' },
-  { height: 140, tone: 'next' },
-].map((stage, index) => ({ ...stage, x: 97 + index * (STAGE_WIDTH + 18) }));
 // dono da pista: porto, one of the game's tracks, from above; the accent is the car that owns it.
 const TRACK =
   'M173 20H316Q340 20 340 44V68Q340 94 314 94H292Q267 94 267 120L264 149Q264 180 236 180H181Q151 180 151 150V118Q151 89 180 89H190Q209 89 209 71Q209 54 190 54H86Q61 54 61 37Q61 20 86 20Z';
@@ -37,25 +24,6 @@ const TRACK =
           <circle cx="116" cy={48 + row * 26} r="4" />
           <rect x="134" y={44 + row * 26} width={link.width} height="8" rx="4" />
         </g>
-      ))}
-    {slug === 'porque' &&
-      days.map(({ x, day }) =>
-        day === TODAY ? (
-          <circle class="tone-accent" cx={x} cy="100" r="18" />
-        ) : (
-          <circle class={day < TODAY ? 'tone-ink' : 'outline'} cx={x} cy="100" r="13" />
-        ),
-      )}
-    {slug === 'alturo' &&
-      stages.map((stage) => (
-        <rect
-          class={stage.tone === 'next' ? 'outline' : `tone-${stage.tone}`}
-          x={stage.x}
-          y={STAGE_BASE - stage.height}
-          width={STAGE_WIDTH}
-          height={stage.height}
-          rx="8"
-        />
       ))}
     {slug === 'dono-da-pista' && (
       <>
@@ -98,12 +66,6 @@ const TRACK =
     transition: transform 0.6s var(--ease-out);
   }
 
-  .outline {
-    stroke: var(--faint);
-    stroke-width: 1.5;
-    stroke-dasharray: 4 4;
-  }
-
   .track,
   .start {
     stroke: var(--cover-ink, var(--fg));
@@ -115,7 +77,7 @@ const TRACK =
     stroke-width: 5;
   }
 
-  :global(a.poster:hover) .tone-accent {
+  :global([data-tilt-card]:hover) .tone-accent {
     transform: scale(1.22);
   }
 </style>

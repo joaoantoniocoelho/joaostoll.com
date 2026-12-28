@@ -15,7 +15,7 @@ const t = ui[locale].notFound;
 <Base locale={locale} path="/404" title={t.title} description={t.text} noindex>
   <section class="hero lost">
     <div class="sleeper">
-      <Image src={sleeping} alt={t.sleeping} width={640} format="webp" class="ichiro" />
+      <Image src={sleeping} alt={t.sleeping} width={440} format="webp" class="ichiro" />
       <span class="z one" aria-hidden="true">
         z
       </span>
@@ -29,10 +29,10 @@ const t = ui[locale].notFound;
     </h1>
     <p class="text">{t.text}</p>
     <div class="actions">
-      <a class="button" href={localizedPath('/', locale)}>
+      <a class="pill" href={localizedPath('/', locale)}>
         {t.home}
       </a>
-      <a class="text-link" href={localizedPath('/blog', locale)}>
+      <a class="chevron-link" href={localizedPath('/blog', locale)}>
         {t.writing}
       </a>
     </div>
@@ -40,13 +40,16 @@ const t = ui[locale].notFound;
 </Base>
 
 <style>
+  .lost {
+    padding-top: 120px;
+  }
+
   .sleeper {
     position: relative;
-    width: fit-content;
   }
 
   .sleeper :global(.ichiro) {
-    width: min(320px, 70vw);
+    width: 220px;
     height: auto;
   }
 
@@ -87,16 +90,15 @@ const t = ui[locale].notFound;
   }
 
   h1 {
-    margin-top: 10px;
-    max-width: 9em;
-    font-size: clamp(56px, 11vw, 176px);
-    line-height: 0.86;
+    margin-top: 8px;
+    font-size: clamp(44px, 7vw, 88px);
+    line-height: 0.96;
     font-weight: 900;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.035em;
   }
 
   .text {
-    margin-top: 24px;
+    margin-top: 16px;
     max-width: 460px;
     font-size: 21px;
     line-height: 1.4;

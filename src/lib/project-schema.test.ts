@@ -10,13 +10,6 @@ const bySlug = (slug: string) => {
 };
 
 describe('projectJsonLd', () => {
-  it('describes the iphone apps as mobile applications', () => {
-    const app = projectJsonLd(bySlug('alturo'), 'en');
-    assert.equal(app['@type'], 'MobileApplication');
-    assert.equal(app.operatingSystem, 'iOS');
-    assert.equal(app.url, 'https://usealturo.app');
-  });
-
   it('describes the digest as a web application', () => {
     assert.equal(projectJsonLd(bySlug('tech-digest'), 'en')['@type'], 'WebApplication');
   });
@@ -29,17 +22,17 @@ describe('projectJsonLd', () => {
   });
 
   it('credits the person as the creator', () => {
-    const app = projectJsonLd(bySlug('porque'), 'pt-BR');
+    const app = projectJsonLd(bySlug('tech-digest'), 'pt-BR');
     assert.deepEqual(app.author, { '@id': 'https://joaostoll.com/#person' });
     assert.deepEqual(app.creator, app.author);
   });
 
   it('keeps one identifier across languages and links the case study of each', () => {
-    const english = projectJsonLd(bySlug('porque'), 'en');
-    const portuguese = projectJsonLd(bySlug('porque'), 'pt-BR');
+    const english = projectJsonLd(bySlug('tech-digest'), 'en');
+    const portuguese = projectJsonLd(bySlug('tech-digest'), 'pt-BR');
     assert.equal(english['@id'], portuguese['@id']);
-    assert.equal(english.mainEntityOfPage, 'https://joaostoll.com/en/projects/porque');
-    assert.equal(portuguese.mainEntityOfPage, 'https://joaostoll.com/projects/porque');
+    assert.equal(english.mainEntityOfPage, 'https://joaostoll.com/en/projects/tech-digest');
+    assert.equal(portuguese.mainEntityOfPage, 'https://joaostoll.com/projects/tech-digest');
   });
 
   it('never states a price, a rating, availability or a language it cannot vouch for', () => {

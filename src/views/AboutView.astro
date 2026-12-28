@@ -1,5 +1,4 @@
 ---
-import Portrait from '../components/Portrait.astro';
 import Punct from '../components/Punct.astro';
 import Base from '../layouts/Base.astro';
 import experiencesEn from '../data/experiences.en.json';
@@ -25,17 +24,12 @@ const { experiences } = locale === 'pt-BR' ? experiencesPt : experiencesEn;
   ogType="profile"
   jsonLd={profilePageJsonLd(locale)}
 >
-  <section class="opening">
-    <div class="hero">
-      <h1 class="display">
-        <Punct text={t.title} />
-      </h1>
-      <p class="intro">{t.intro}</p>
-      <p class="bio">{t.bio}</p>
-    </div>
-    <div class="photo">
-      <Portrait sizes="(min-width: 900px) 48vw, 100vw" />
-    </div>
+  <section class="hero">
+    <h1 class="display">
+      <Punct text={t.title} />
+    </h1>
+    <p class="intro">{t.intro}</p>
+    <p class="bio">{t.bio}</p>
   </section>
 
   <section class="page journey" aria-labelledby="journey">
@@ -92,13 +86,13 @@ const { experiences } = locale === 'pt-BR' ? experiencesPt : experiencesEn;
     <p class="contact-text">{t.contactText}</p>
     <div class="links">
       {SOCIALS.map((social) => (
-        <a class="button-line" href={social.href} rel="me">
+        <a class="pill-soft" href={social.href} rel="me">
           {social.label}
         </a>
       ))}
       <button
         type="button"
-        class="button-line"
+        class="pill-soft"
         data-copy-url={CONTACT_EMAIL}
         data-copied-label={t.emailCopied}
       >
@@ -115,85 +109,76 @@ const { experiences } = locale === 'pt-BR' ? experiencesPt : experiencesEn;
 </script>
 
 <style>
-  .photo {
-    --figure: 90%;
-    position: relative;
-    aspect-ratio: 1 / 0.94;
-  }
-
-  h1 {
-    font-size: clamp(64px, 13vw, 208px);
-  }
-
   .intro {
-    max-width: 22em;
-    margin-top: 16px;
-    font-family: var(--font-display);
-    font-variation-settings: 'SOFT' 20;
-    font-size: clamp(24px, 2.2vw, 34px);
-    line-height: 1.12;
-    font-weight: 700;
-    letter-spacing: -0.025em;
+    max-width: 640px;
+    margin-top: 32px;
+    font-size: clamp(19px, 1.8vw, 21px);
+    line-height: 1.5;
   }
 
   .bio {
-    max-width: 36em;
+    max-width: 640px;
     margin-top: 20px;
-    font-size: 18px;
-    line-height: 1.55;
-    color: var(--fg-secondary);
+    line-height: 1.6;
+    color: var(--muted);
   }
 
-  @media (min-width: 900px) {
-    .opening {
-      display: grid;
-      grid-template-columns: 62fr 38fr;
-      min-height: min(calc(100svh - var(--nav-height)), 860px);
-    }
-
-    .photo {
-      --figure: 128%;
-      aspect-ratio: auto;
-    }
+  .journey {
+    padding-top: 104px;
   }
 
-  .journey,
-  .education,
-  .contact {
-    padding-top: clamp(72px, 8vw, 120px);
+  .education {
+    padding-top: 96px;
   }
 
-  h2 {
-    margin-bottom: 28px;
-    font-size: clamp(44px, 7vw, 104px);
-    line-height: 0.9;
-    font-weight: 900;
-    letter-spacing: -0.05em;
-  }
-
-  .journey ol,
   .schools {
     margin: 0;
     padding: 0;
     list-style: none;
-    border-bottom: 1.5px solid var(--ink);
+    border-bottom: 1px solid var(--line);
   }
 
-  .journey ol > li,
   .schools li {
-    display: grid;
-    gap: 6px clamp(24px, 4vw, 64px);
-    padding: 28px 0 32px;
-    border-top: 1.5px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  h2 {
+    margin-bottom: 32px;
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+  }
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  ol > li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 40px;
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
   }
 
   .period {
-    padding-top: 0.5em;
+    flex: 0 0 200px;
+    padding-top: 6px;
+    font-size: 14px;
     color: var(--muted);
   }
 
   .role {
-    max-width: 44em;
+    flex: 1 1 480px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -201,16 +186,13 @@ const { experiences } = locale === 'pt-BR' ? experiencesPt : experiencesEn;
 
   .company {
     align-self: flex-start;
-    font-family: var(--font-display);
-    font-variation-settings: 'SOFT' 20;
-    font-size: clamp(28px, 3vw, 42px);
-    line-height: 1.05;
-    font-weight: 900;
-    letter-spacing: -0.035em;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
 
   .title {
-    color: var(--fg-secondary);
+    color: var(--muted);
   }
 
   .role ul {
@@ -225,22 +207,17 @@ const { experiences } = locale === 'pt-BR' ? experiencesPt : experiencesEn;
 
   .technologies {
     margin-top: 10px;
-    font-size: 15px;
+    font-size: 14px;
     color: var(--muted);
   }
 
-  @media (min-width: 760px) {
-    .journey ol > li,
-    .schools li {
-      grid-template-columns: 1fr 2.2fr;
-      align-items: baseline;
-    }
+  .contact {
+    padding-top: 96px;
   }
 
   .contact-text {
-    margin-bottom: 20px;
-    font-size: 18px;
-    color: var(--fg-secondary);
+    margin: -16px 0 24px;
+    color: var(--muted);
   }
 
   .links {

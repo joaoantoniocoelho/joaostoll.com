@@ -1,5 +1,4 @@
 ---
-// His portrait on the home page: it turns over to show who he is in a few facts.
 import experiencesEn from '../data/experiences.en.json';
 import experiencesPt from '../data/experiences.pt-BR.json';
 import Name from './Name.astro';
@@ -26,12 +25,17 @@ const facts = [
 
 <div class="card-stage" data-avatar-card>
   <div class="card" data-avatar-inner>
-    <button type="button" class="face front" aria-expanded="false" data-avatar-flip>
-      <Portrait sizes="(min-width: 900px) 58vw, 130vw" />
-      <span class="turn">
-        {t.flip}
+    <button
+      type="button"
+      class="face front"
+      aria-label={t.flip}
+      aria-expanded="false"
+      data-avatar-flip
+    >
+      <Portrait sizes="(max-width: 504px) calc(100vw - 44px), 460px" />
+      <span class="glare" aria-hidden="true"></span>
+      <span class="plus" aria-hidden="true">
         <svg
-          aria-hidden="true"
           width="14"
           height="14"
           viewBox="0 0 14 14"
@@ -46,8 +50,12 @@ const facts = [
     </button>
 
     <div class="face back" inert data-avatar-back>
+      <span class="glare" aria-hidden="true"></span>
       <div class="back-content">
         <div class="identity">
+          <span class="mini">
+            <Portrait sizes="60px" alt="" />
+          </span>
           <span class="who">
             <Name />
           </span>
@@ -89,7 +97,7 @@ const facts = [
           ))}
           <button
             type="button"
-            class="copy-email"
+            class="primary copy-email"
             title={t.copyEmail}
             data-copy-email
             data-label={t.copyEmail}
@@ -123,6 +131,15 @@ const facts = [
     </div>
   </div>
 </div>
+<p
+  class="hint"
+  aria-live="polite"
+  data-hint-front={t.hintFront}
+  data-hint-back={t.hintBack}
+  data-avatar-hint
+>
+  {t.hintFront}
+</p>
 
 <script>
   import { startAvatarCard } from '../scripts/avatar-card.ts';
@@ -132,10 +149,17 @@ const facts = [
 
 <style>
   .card-stage {
+    --rotate-x: 0deg;
+    --rotate-y: 0deg;
     --flip: 0deg;
-    position: relative;
-    height: 100%;
-    perspective: 2400px;
+    --glare-x: 50%;
+    --glare-y: 50%;
+
+    --figure: 104%;
+    margin-top: 48px;
+    width: min(460px, 100%);
+    aspect-ratio: 1;
+    perspective: 1600px;
   }
 
   .card {
@@ -143,81 +167,103 @@ const facts = [
     width: 100%;
     height: 100%;
     transform-style: preserve-3d;
-    transform: rotateY(var(--flip));
+    transform: rotateX(var(--rotate-x)) rotateY(calc(var(--rotate-y) + var(--flip)));
     transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   .face {
     position: absolute;
     inset: 0;
+    border-radius: 40px;
     overflow: hidden;
+    background: #000000;
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
+    box-shadow: 0 30px 70px rgb(0 0 0 / 14%);
   }
 
   .front {
-    width: 100%;
     padding: 0;
     border: 0;
-    background: var(--accent);
     cursor: pointer;
   }
 
-  .front:focus-visible {
-    outline-offset: -9px;
+  .glare {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      circle at var(--glare-x) var(--glare-y),
+      rgb(255 255 255 / 22%),
+      rgb(255 255 255 / 0%) 55%
+    );
   }
 
-  .turn {
+  .plus {
     position: absolute;
-    left: 0;
-    bottom: 0;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 44px;
-    padding: 0 16px;
-    background: #ffffff;
-    color: var(--ink);
-    font-size: 15px;
+    right: 22px;
+    bottom: 22px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #ffffff;
+    background: rgb(255 255 255 / 18%);
   }
 
   .back {
-    --focus: var(--on-dark);
     transform: rotateY(180deg);
-    background: var(--ink);
     color: var(--on-dark);
+    text-align: left;
+  }
+
+  .back .glare {
+    opacity: 0.55;
   }
 
   .back-content {
+    position: relative;
     height: 100%;
     overflow-y: auto;
-    padding: clamp(20px, 6%, 48px);
+    padding: clamp(22px, 7%, 44px);
     display: flex;
     flex-direction: column;
-    justify-content: safe center;
-    gap: clamp(16px, 4%, 32px);
+    gap: clamp(14px, 4%, 26px);
   }
 
   .identity {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 14px;
   }
 
+  .mini {
+    --figure: 120%;
+    position: relative;
+    overflow: hidden;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 50%;
+  }
+
   .who {
-    font-size: clamp(32px, 3.4vw, 48px);
+    flex: 1;
+    min-width: 0;
+    font-size: 24px;
   }
 
   .close {
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     flex-shrink: 0;
     display: grid;
     place-items: center;
-    border: 1.5px solid currentColor;
-    background: none;
-    color: inherit;
+    border-radius: 50%;
+    border: 1px solid rgb(255 255 255 / 18%);
+    background: rgb(255 255 255 / 12%);
+    color: #ffffff;
     cursor: pointer;
   }
 
@@ -234,15 +280,15 @@ const facts = [
 
   .bio {
     font-family: var(--font-display);
-    font-size: clamp(20px, 2.2vw, 26px);
-    line-height: 1.2;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-size: clamp(17px, 2.2vw, 21px);
+    line-height: 1.35;
+    font-weight: 500;
+    letter-spacing: -0.015em;
   }
 
   .facts {
     margin: 0;
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.4;
   }
 
@@ -250,12 +296,12 @@ const facts = [
     display: flex;
     justify-content: space-between;
     gap: 16px;
-    padding: 12px 0;
-    border-top: 1px solid rgb(255 255 255 / 24%);
+    padding: 11px 0;
+    border-top: 1px solid rgb(255 255 255 / 12%);
   }
 
   .facts div:last-child {
-    border-bottom: 1px solid rgb(255 255 255 / 24%);
+    border-bottom: 1px solid rgb(255 255 255 / 12%);
   }
 
   .facts dt {
@@ -269,6 +315,7 @@ const facts = [
   }
 
   .links {
+    margin-top: auto;
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
@@ -276,29 +323,41 @@ const facts = [
 
   .links a,
   .links button {
-    width: 48px;
-    height: 48px;
+    position: relative;
+    width: 44px;
+    height: 44px;
     flex-shrink: 0;
     display: grid;
     place-items: center;
     padding: 0;
-    border: 1.5px solid currentColor;
-    background: none;
+    border: 0;
+    border-radius: 14px;
+    background: rgb(255 255 255 / 12%);
     color: inherit;
     cursor: pointer;
-    transition:
-      background 0.2s,
-      color 0.2s;
+    transition: background 0.2s;
   }
 
-  .links :is(a, button):hover,
-  .copy-email[data-state='copied'] {
+  .links a:hover,
+  .links button:hover {
+    background: rgb(255 255 255 / 20%);
+  }
+
+  .links .primary {
     background: var(--on-dark);
-    color: var(--ink);
+    color: var(--fg);
+  }
+
+  .links .primary:hover {
+    background: #e8e8ed;
   }
 
   .copy-email .check-icon {
     display: none;
+  }
+
+  .copy-email[data-state='copied'] {
+    background: #e8e8ed;
   }
 
   .copy-email[data-state='copied'] :global(.copy-icon) {
@@ -310,17 +369,18 @@ const facts = [
   }
 
   .copy-email[data-state='failed'] {
-    background: var(--on-dark);
     color: var(--error);
   }
 
-  @media (max-width: 899px) {
-    .back-content {
-      gap: 12px;
-    }
+  .hint {
+    margin-top: 22px;
+    font-size: 14px;
+    color: var(--muted);
+  }
 
-    .facts div {
-      padding: 7px 0;
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      transition: none;
     }
   }
 </style>

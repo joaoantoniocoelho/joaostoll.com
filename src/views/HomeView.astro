@@ -8,12 +8,11 @@ import PostCover from '../components/PostCover.astro';
 import Poster from '../components/Poster.astro';
 import Punct from '../components/Punct.astro';
 import ProjectCover from '../components/ProjectCover.astro';
-import Status from '../components/Status.astro';
 import { projects } from '../data/projects.ts';
 import { featuredPost, postsFor } from '../lib/content.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
 import { HOME_DESCRIPTION, HOME_TITLE } from '../lib/seo.ts';
-import { FOLLOW } from '../lib/socials.ts';
+import { X_URL } from '../lib/socials.ts';
 import { ui } from '../lib/ui.ts';
 
 type Props = { locale: Locale };
@@ -33,64 +32,58 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
   description={HOME_DESCRIPTION[locale]}
   ogType="profile"
 >
-  <section class="opening">
-    <h1>
-      <Name lines />
+  <section class="hero intro">
+    <h1 class="display">
+      <Name />
     </h1>
-    <div class="card">
-      <AvatarCard locale={locale} />
+    <p class="lead">
+      {t.home.lead}
+      <br />
+      <span>{t.home.leadMuted}</span>
+    </p>
+    <p class="about">{t.home.about}</p>
+    <div class="actions cta">
+      <a class="pill" href={localizedPath('/projects', locale)}>
+        {t.home.viewProjects}
+      </a>
+      <a class="chevron-link" href={X_URL} rel="me">
+        {t.home.followX}
+      </a>
     </div>
-    <div class="intro">
-      <p class="lead">
-        {t.home.lead}
-        <br />
-        <Punct text={t.home.leadMuted} />
-      </p>
-      <p class="about">{t.home.about}</p>
-      <div class="actions">
-        <a class="button" href={localizedPath('/projects', locale)}>
-          {t.home.viewProjects}
-        </a>
-        <p class="follow">
-          {t.home.followMe}
-          {FOLLOW.map((social) => (
-            <a class="text-link" href={social.href} rel="me">
-              {social.label}
-            </a>
-          ))}
-        </p>
-      </div>
-    </div>
+    <AvatarCard locale={locale} />
   </section>
 
-  <section aria-labelledby="home-projects">
+  <section class="page-wide projects" aria-labelledby="home-projects">
     <h2 class="section-title" id="home-projects">
       <Punct text={t.home.projectsTitle} />
     </h2>
-    <div class="wall project-wall rail">
+    <div class="project-grid rail">
       {projects.map((project) => (
         <Poster
           class="project"
           heading="h3"
           title={project.name}
+          eyebrow={project.status === 'live' ? t.projects.live : t.home.comingSoon}
           description={project.tagline[locale]}
           cta={t.home.learnMore}
           tone={project.tone}
           art={project.art}
           href={`${localizedPath('/projects', locale)}#${project.slug}`}
+          data-tilt-card
+          data-tilt-strength="0.5"
+          data-tilt-perspective="1000"
         >
-          <Status slot="eyebrow" live={project.status === 'live'} locale={locale} />
           <ProjectCover slot="art" slug={project.slug} />
         </Poster>
       ))}
     </div>
   </section>
 
-  <section class="writing" aria-labelledby="home-writing">
+  <section class="page-wide writing" aria-labelledby="home-writing">
     <h2 class="section-title" id="home-writing">
       <Punct text={t.home.writingTitle} />
     </h2>
-    <div class="wall rail">
+    <div class="post-rail rail">
       {featured && (
         <Poster
           class="featured"
@@ -102,6 +95,9 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
           tone={featured.tone}
           art={featured.art}
           href={postHref(featured.slug)}
+          data-tilt-card
+          data-tilt-strength="0.25"
+          data-tilt-perspective="1400"
         >
           <PostCover slot="art" topic={featured.topic} cover={featured.cover} size="large" />
         </Poster>
@@ -116,19 +112,22 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
             tone={post.tone}
             art={post.art}
             href={postHref(post.slug)}
+            data-tilt-card
+            data-tilt-strength="0.4"
+            data-tilt-perspective="1200"
           >
             <PostCover slot="art" topic={post.topic} cover={post.cover} />
           </Poster>
         ))}
       </div>
     </div>
-    <a class="text-link all" href={localizedPath('/blog', locale)}>
+    <a class="chevron-link all" href={localizedPath('/blog', locale)}>
       {t.home.allWriting}
     </a>
   </section>
 
-  <section class="wall" aria-labelledby="home-follow">
-    <h2 class="section-title" id="home-follow">
+  <section class="page-wide digest" aria-labelledby="home-follow">
+    <h2 class="section-title follow-title" id="home-follow">
       <Punct text={t.home.followTitle} />
     </h2>
     <FollowCards locale={locale} />
@@ -137,109 +136,93 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
 </Base>
 
 <style>
-  /* Name, face and what he does, all on the first screen. The name is as tall as the screen lets it. */
-  .opening {
-    display: grid;
-    grid-template-rows: auto auto auto;
-  }
-
-  h1 {
-    padding: 0.26em var(--gutter) 0.1em;
-    font-size: clamp(108px, 35vw, 300px);
-  }
-
-  .card {
-    height: max(84vw, 344px);
-    --figure: 82%;
-  }
-
-  .intro {
-    padding: 24px var(--gutter) 0;
-  }
-
   .lead {
-    font-family: var(--font-display);
-    font-variation-settings: 'SOFT' 20;
-    font-size: clamp(30px, 3.1vw, 50px);
-    line-height: 1;
-    font-weight: 900;
-    letter-spacing: -0.035em;
+    margin-top: 18px;
+    max-width: 580px;
+    font-size: clamp(21px, 2vw, 24px);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .lead span {
+    color: var(--muted);
   }
 
   .about {
-    margin: 14px 0 22px;
-    max-width: 34em;
-    font-size: 18px;
-    line-height: 1.45;
-    color: var(--fg-secondary);
+    margin-top: 16px;
+    max-width: 520px;
+    line-height: 1.55;
+    color: var(--muted);
   }
 
-  .follow {
+  .cta {
+    margin-top: 32px;
+  }
+
+  .writing {
+    padding-top: 96px;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: clamp(9px, 2.6vw, 14px);
-    color: var(--fg-secondary);
+    flex-direction: column;
+    gap: 12px;
   }
 
-  .follow a {
-    color: var(--ink);
-  }
-
-  .project-wall {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @media (min-width: 1100px) {
-    .project-wall {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-
-  .writing :global(.featured) {
-    grid-column: 1 / -1;
+  .post-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
 
   .secondary-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+    gap: 12px;
   }
 
   /* Wider than the posters of the blog wall, so the home reads as a spread, not a grid. */
   .writing :global(.secondary) {
-    --art-share: 52cqi;
+    --art-share: 34cqi;
+    aspect-ratio: 5 / 4;
   }
 
   .writing :global(.secondary .poster-title) {
-    font-size: clamp(32px, 8.4cqi, 84px);
+    font-size: clamp(28px, 7.4cqi, 48px);
   }
 
   .all {
-    margin: 24px var(--gutter) 0;
-    font-size: 20px;
+    align-self: center;
+    margin-top: 20px;
   }
 
-  @media (min-width: 900px) {
-    .opening {
-      grid-template: auto 1fr / 57fr 43fr;
-      min-height: clamp(640px, calc(100svh - var(--nav-height)), 1000px);
-    }
+  .projects {
+    padding-top: 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
 
-    h1 {
-      padding-block: 0.22em 0;
-      font-size: min(24vw, 31.5svh, 380px);
-    }
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+    gap: 12px;
+  }
 
-    .card {
-      grid-area: 1 / 2 / -1 / 3;
-      height: auto;
-      --figure: 130%;
-    }
+  .project-grid :global(.project) {
+    --art-share: 48cqi;
+    aspect-ratio: 1 / 0.94;
+  }
 
-    .intro {
-      align-self: end;
-      padding-block: 24px 36px;
-    }
+  .digest {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding-top: 96px;
+    perspective: 1400px;
+  }
+
+  /* The section gap already spaces the title from the tiles, so it drops its own margin. */
+  .follow-title {
+    margin-bottom: 6px;
   }
 
   /* On a phone the posters sit side by side and are swiped, one at a time, with the next one
@@ -247,10 +230,15 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
   @media (max-width: 759px) {
     .rail {
       display: flex;
+      flex-direction: row;
       align-items: stretch;
+      gap: 10px;
+      margin-inline: -12px;
+      padding: 4px 12px 16px;
       overflow-x: auto;
       overscroll-behavior-x: contain;
       scroll-snap-type: x mandatory;
+      scroll-padding-inline: 12px;
       scrollbar-width: none;
     }
 
@@ -263,28 +251,42 @@ const postHref = (slug: string) => localizedPath(`/blog/${slug}`, locale);
     }
 
     .rail :global(.poster) {
-      flex: 0 0 82%;
-      flex-direction: column;
+      flex: 0 0 80%;
+      aspect-ratio: auto;
+      min-height: 0;
       scroll-snap-align: start;
     }
 
-    /* A slide keeps the title and the art; the rest waits on the page the slide opens. */
-    .rail :global(.poster-text) {
+    /* A slide keeps the topic, the title and the art. The description, the date and the link
+       text stay on the page the slide opens. */
+    .rail :global(.poster-art) {
       flex: none;
+      aspect-ratio: 3 / 2;
     }
 
-    .rail :global(.poster-art) {
-      flex: 1 0 auto;
-      aspect-ratio: 1;
+    .rail :global(.poster-img) {
+      object-position: center;
+      padding-bottom: 14px;
+    }
+
+    .rail :global(.poster-text) {
+      justify-content: flex-start;
+      gap: 6px;
+      padding: 20px 20px 10px;
     }
 
     .rail :global(.poster-title) {
-      font-size: clamp(32px, 11cqi, 52px);
+      font-size: 27px;
     }
 
-    .writing :global(.poster-description),
-    .rail :global(.poster-cta) {
+    .rail :global(.poster-description),
+    .rail :global(.poster-cta),
+    .rail :global(.poster-eyebrow time) {
       display: none;
+    }
+
+    .writing :global(.secondary) {
+      --art-share: 52cqi;
     }
   }
 </style>

@@ -38,8 +38,6 @@ these are already wired: once `src/assets/art/<name>.webp` exists, the site uses
 | `sorted-type`           | light | a printer's tray of metal movable type in perfect rows, seen from above at an angle. one single piece of type is orange                            |
 | `wrong-key`             | dark  | a heavy open padlock hanging from a broken chain, its key still in the lock. the key is orange                                                     |
 | `sieve-clippings`       | dark  | a metal kitchen sieve full of crumpled newspaper clippings, one small blank clipping falling through the mesh. that one is orange                  |
-| `single-match`          | light | an open matchbox, almost empty, with one unlit match standing upright in front of it. the match head is orange                                     |
-| `giraffe-books`         | light | a tall stack of old hardcover books with a giraffe's neck and head rising out of the top book. a ribbon bookmark is orange                         |
 | `rolled-newspaper`      | dark  | a rolled-up newspaper held closed by a rubber band, lying at an angle. the rubber band is orange                                                   |
 | `super8-film`           | light | a vintage super 8 movie camera with a short loop of orange photographic film curling out; landscape artwork for a compact card                     |
 | `paper-house`           | dark  | a miniature house made from folded blank paper sheets, the little front door is orange                                                             |
@@ -52,7 +50,7 @@ these are already wired: once `src/assets/art/<name>.webp` exists, the site uses
   not photomontages, and they are not part of this brief
 - `src/assets/avatar.png`, `src/assets/ichiro/`, `src/assets/albums/`, `src/assets/books/`,
   `src/assets/films/`, and everything in `public/`
-- `digest/` and `porque/`
+- `digest/`
 
 ## done
 

@@ -1,11 +1,9 @@
 ---
-// Every page ends here: his signature, what he does, and where to follow him.
 import Name from './Name.astro';
-import Punct from './Punct.astro';
 import SocialIcon from './SocialIcon.astro';
 import { localizedPath, type Locale } from '../lib/locale.ts';
 import { CONTACT_EMAIL } from '../lib/site.ts';
-import { FOLLOW, SOCIALS, handleOf } from '../lib/socials.ts';
+import { SOCIALS } from '../lib/socials.ts';
 import { ui } from '../lib/ui.ts';
 
 type Props = { locale: Locale };
@@ -13,153 +11,92 @@ type Props = { locale: Locale };
 const { locale } = Astro.props;
 const t = ui[locale].footer;
 const year = new Date().getFullYear();
-const github = SOCIALS.find(({ icon }) => icon === 'github');
 ---
 
-<footer class="footer on-ink" id="follow">
-  <div class="sign-off">
-    <h2 class="title">
-      <Name lines />
-    </h2>
-    <p class="tagline">
-      <Punct text={ui[locale].links.tagline} />
-    </p>
-  </div>
-  <ul class="networks">
-    {FOLLOW.map((social) => (
-      <li>
-        <a href={social.href} rel="me">
-          <SocialIcon name={social.icon} size={26} />
-          <span class="network">{social.label}</span>
-          <span class="address">{handleOf(social)}</span>
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <a class="signature" href={localizedPath('/links', locale)}>
+        <Name />
+      </a>
+      <p>
+        {t.copyright} © {year}
+      </p>
+    </div>
+    <div class="links">
+      {SOCIALS.map((social) => (
+        <a href={social.href} rel="me" aria-label={social.label}>
+          <SocialIcon name={social.icon} size={20} />
         </a>
-      </li>
-    ))}
-  </ul>
-  <div class="legal">
-    <span>
-      {t.copyright} © {year}{' '}
-      <a class="underline-hover" href={localizedPath('/links', locale)}>
-        joão stoll
+      ))}
+      <a href={`mailto:${CONTACT_EMAIL}`} aria-label={t.email}>
+        <SocialIcon name="email" size={20} />
       </a>
-      .
-    </span>
-    <span class="more">
-      <a class="underline-hover" href={`mailto:${CONTACT_EMAIL}`}>
-        {t.email}
+      <a href={localizedPath('/feed.xml', locale)} aria-label="rss">
+        <SocialIcon name="rss" size={20} />
       </a>
-      {github && (
-        <a class="underline-hover" href={github.href} rel="me">
-          {github.label}
-        </a>
-      )}
-      <a class="underline-hover" href={localizedPath('/feed.xml', locale)}>
-        rss
-      </a>
-    </span>
+    </div>
   </div>
 </footer>
 
 <style>
   .footer {
-    --focus: var(--on-dark);
-    margin-top: clamp(72px, 9vw, 144px);
-    padding: clamp(64px, 8vw, 120px) var(--gutter) 20px;
-    display: grid;
-    gap: 40px clamp(40px, 6vw, 96px);
-    background: var(--ink);
-    color: var(--on-dark);
+    margin-top: 120px;
+    padding-inline: var(--gutter);
   }
 
-  /* A page that ends on a poster runs straight into the footer. */
-  :global(main:has(> .wall:last-child, > :last-child > .wall:last-child)) + .footer {
-    margin-top: 0;
-  }
-
-  .title {
-    font-size: clamp(64px, 10.4vw, 176px);
-    line-height: 0.86;
-    white-space: normal;
-    text-wrap: balance;
-  }
-
-  .tagline {
-    margin-top: 24px;
-    font-family: var(--font-display);
-    font-variation-settings: 'SOFT' 20;
-    font-size: clamp(21px, 2vw, 30px);
-    line-height: 1.05;
-    font-weight: 900;
-    letter-spacing: -0.03em;
-  }
-
-  .networks {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    align-self: end;
-    border-bottom: 1.5px solid rgb(255 255 255 / 28%);
-  }
-
-  .networks a {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    min-height: 68px;
-    border-top: 1.5px solid rgb(255 255 255 / 28%);
-    transition:
-      color 0.2s,
-      padding 0.35s var(--ease-out);
-  }
-
-  .networks a:hover {
-    color: var(--accent);
-    padding-left: 12px;
-  }
-
-  .network {
-    font-family: var(--font-display);
-    font-variation-settings: 'SOFT' 20;
-    font-size: clamp(26px, 2.4vw, 34px);
-    font-weight: 900;
-    letter-spacing: -0.03em;
-  }
-
-  .address {
-    margin-left: auto;
-    color: var(--on-dark-muted);
-  }
-
-  .legal {
+  .footer-inner {
+    width: 100%;
+    max-width: calc(var(--page-wide) - 24px);
+    margin-inline: auto;
+    padding-block: 36px 44px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0 24px;
-    font-size: 15px;
-    color: var(--on-dark-muted);
+    gap: 20px 32px;
+    border-top: 1px solid var(--line);
   }
 
-  .more {
+  .signature {
+    font-size: 30px;
+    line-height: 1.1;
+  }
+
+  p {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .links {
     display: flex;
-    gap: 20px;
+    flex-wrap: wrap;
+    /* Pulls the icons' hit areas out to the edge so the glyphs line up with the page. */
+    margin-inline: -12px;
   }
 
-  .legal a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--on-dark);
+  .links a {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--fg-secondary);
+    transition:
+      color 0.2s,
+      background 0.2s;
   }
 
-  @media (min-width: 900px) {
-    .footer {
-      grid-template-columns: 1.5fr 1fr;
-      row-gap: 72px;
-    }
+  .links a:hover {
+    color: var(--fg);
+    background: var(--tile);
+  }
 
-    .legal {
-      grid-column: 1 / -1;
+  /* Eight icons in one row of four, twice, instead of a last one alone. */
+  @media (max-width: 420px) {
+    .links {
+      max-width: 176px;
     }
   }
 </style>

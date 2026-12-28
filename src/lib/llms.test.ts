@@ -13,9 +13,9 @@ const projects = [
     stack: 'python',
   },
   {
-    slug: 'alturo',
-    name: 'alturo',
-    url: 'https://usealturo.app',
+    slug: 'shelf',
+    name: 'shelf',
+    url: 'https://shelf.example.com',
     status: 'coming-soon',
     oneLiner: { en: 'reading.', 'pt-BR': 'leitura.' },
     stack: 'swift',
@@ -57,9 +57,9 @@ describe('llms.txt', () => {
   it('says which products are not released, and links no case study that does not exist', () => {
     assert.match(
       text,
-      /\[alturo\]\(https:\/\/usealturo\.app\): coming soon, not released yet\. reading\./,
+      /\[shelf\]\(https:\/\/shelf\.example\.com\): coming soon, not released yet\. reading\./,
     );
-    assert.doesNotMatch(text, /\/en\/projects\/alturo/);
+    assert.doesNotMatch(text, /\/en\/projects\/shelf/);
   });
 
   it('lists the profiles and the contact address', () => {

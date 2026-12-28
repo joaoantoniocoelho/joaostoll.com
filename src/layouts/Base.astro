@@ -168,5 +168,10 @@ const siteJsonLd = {
     </main>
     {!minimal && <Footer locale={locale} />}
     {!minimal && <IchiroChat locale={locale} />}
+    <script>
+      import { startTiltCards } from '../scripts/tilt-cards.ts';
+
+      startTiltCards();
+    </script>
   </body>
 </html>

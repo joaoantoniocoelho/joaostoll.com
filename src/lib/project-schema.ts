@@ -23,7 +23,6 @@ const GAMES: Record<string, { genre: Record<Locale, string> }> = {
 // https://developers.google.com/search/docs/appearance/structured-data/software-app
 function kindJsonLd(project: Project, locale: Locale) {
   const game = GAMES[project.slug];
-  if (project.kind === 'ios') return { '@type': 'MobileApplication', operatingSystem: 'iOS' };
   if (!game) return { '@type': 'WebApplication', operatingSystem: 'Any' };
   return {
     '@type': ['VideoGame', 'WebApplication'],
@@ -33,9 +32,8 @@ function kindJsonLd(project: Project, locale: Locale) {
   };
 }
 
-// The product as its own page describes it. No price, rating or availability on purpose: two of the
-// apps are not released, and those fields would have to be invented. No language either: the page
-// exists in two, but the iphone apps speak only portuguese.
+// The product as its own page describes it. No price, rating or availability on purpose: those fields
+// would have to be invented. No language either: the page exists in two, but the products do not.
 export function projectJsonLd(project: Project, locale: Locale) {
   return {
     ...kindJsonLd(project, locale),

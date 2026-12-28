@@ -17,8 +17,8 @@ Titles, canonicals and the sitemap belong to `seo`. `llms.txt` and `robots.txt` 
 
 ## Rules
 
-- one entity: every mention of the person uses the `@id` `https://joaostoll.com/#person`. the digest,
-  por quê?, alturo and dono da pista point to that same id from their own sites
+- one entity: every mention of the person uses the `@id` `https://joaostoll.com/#person`. the digest
+  and dono da pista point to that same id from their own sites
 - structured data repeats what the page shows. never mark up something a reader cannot see, and never
   invent a rating, price, date or award
 - answer in the first sentence, then explain. the answer must make sense quoted on its own, so it

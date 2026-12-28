@@ -8,9 +8,9 @@ const entry = (id: string, title: string) => ({
 });
 
 const entries = [
-  entry('alturo', 'reading'),
-  entry('alturo.pt-BR', 'leitura'),
-  entry('porque', 'questions'),
+  entry('game', 'reading'),
+  entry('game.pt-BR', 'leitura'),
+  entry('digest', 'questions'),
 ];
 
 describe('localizedCaseStudies', () => {
@@ -19,17 +19,17 @@ describe('localizedCaseStudies', () => {
     assert.deepEqual(
       studies.map((study) => [study.slug, study.title]),
       [
-        ['alturo', 'reading'],
-        ['porque', 'questions'],
+        ['game', 'reading'],
+        ['digest', 'questions'],
       ],
     );
   });
 
   it('uses the portuguese text when there is one', () => {
-    const [alturo] = localizedCaseStudies(entries, 'pt-BR');
-    assert.equal(alturo?.title, 'leitura');
-    assert.equal(alturo.slug, 'alturo');
-    assert.equal(alturo.entry.id, 'alturo.pt-BR');
+    const [game] = localizedCaseStudies(entries, 'pt-BR');
+    assert.equal(game?.title, 'leitura');
+    assert.equal(game.slug, 'game');
+    assert.equal(game.entry.id, 'game.pt-BR');
   });
 
   it('falls back to english when a translation is missing', () => {

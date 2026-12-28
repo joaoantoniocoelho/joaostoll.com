@@ -242,6 +242,7 @@ const chatData = {
     padding: 24px 22px 22px 24px;
     /* A faint edge keeps the box readable when it sits over one of the page's dark posters. */
     border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: var(--radius-tile);
     background: var(--ink);
     color: var(--on-dark);
     box-shadow: 0 30px 60px rgb(0 0 0 / 24%);
@@ -271,6 +272,7 @@ const chatData = {
     display: grid;
     place-items: center;
     border: 0;
+    border-radius: 50%;
     background: none;
     color: var(--on-dark-muted);
     cursor: pointer;
@@ -346,7 +348,8 @@ const chatData = {
     align-items: center;
     min-height: 38px;
     padding: 6px 16px;
-    border: 1.5px solid rgb(255 255 255 / 44%);
+    border: 1px solid rgb(255 255 255 / 32%);
+    border-radius: var(--radius-pill);
     background: none;
     color: var(--on-dark);
     font-size: 14px;

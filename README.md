@@ -4,7 +4,6 @@ joão stoll's corner of the web: i build software and write about what i learn a
 
 - `/` — [joaostoll.com](https://joaostoll.com). home, writing (mdx posts in english and portuguese), projects, experience and a few things outside of code. static astro site.
 - `digest/` — [digest.joaostoll.com](https://digest.joaostoll.com). the tech digest: a free daily email in portuguese with up to five links on what happened in tech. astro rendered on demand, edge-cached, reads the tech digest api.
-- `porque/` — [porque.app](https://porque.app). landing page for por quê?, an iphone app with one interesting question a day. static astro.
 - `workers/` — permanent redirects from `www.joaostoll.com` and from the former addresses (`joaoac.com` and its subdomains) to the same place on joaostoll.com. they must stay up. `me.joaostoll.com` shows the `/links` page.
 
 ## stack
@@ -15,7 +14,6 @@ astro · mdx · typescript · plain css · cloudflare workers · node test runne
 
 ```bash
 npm ci && npm run dev
-cd porque && npm ci && npm run dev
 cd digest && npm ci && npm run dev   # needs .dev.vars, see .dev.vars.example
 scripts/check                        # format, lint, types, tests, build and the audit of the built pages
 ```
@@ -37,7 +35,6 @@ the visual identity, the poster and the rules for new art are in [`docs/art-dire
 npm run deploy             # site
 npm run deploy:redirects   # redirects from the former addresses
 npm run deploy:me          # me.joaostoll.com
-cd porque && npm run deploy
 cd digest && npm run deploy
 ```
 

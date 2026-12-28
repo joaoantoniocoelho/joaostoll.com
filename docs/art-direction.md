@@ -1,7 +1,7 @@
 # art direction
 
-the brand of joão stoll is a wall of posters: black-and-white photomontage, heavy serif titles, and
-one orange thing in each, down to the full stop that ends his name. the approved reference
+the brand of joão stoll is a calm white page with a few posters on it: black-and-white photomontage,
+heavy serif titles, and one orange thing in each, down to the full stop that ends his name. the approved reference
 for the posters is [`art-direction/reference.webp`](art-direction/reference.webp). its six posters
 are examples of the style, not art to reuse.
 
@@ -28,12 +28,11 @@ the til of joão is a letter like any other. it is never colored, enlarged or us
 ## the law of orange
 
 - a poster about a **subject** is paper or ink, and one thing in its art is orange
-- a **full field of orange** is joão himself: the portrait on the home page, on the about page, on
-  `/links`, the avatar and the icon. nothing else gets an orange background
+- a **full field of orange** is joão himself: the portrait on the home page and on `/links`, the
+  avatar and the icon. nothing else gets an orange background
 - no project is the face of the brand. the game is one project among the others, the same size as them,
   and never on an avatar, a banner or a template
 - on orange, text is ink. white or orange text on orange is not legible
-- one button per page may be orange, for the action that matters most there (`button-accent`)
 - orange is never small text on white: it fails contrast. it is a mark, a surface or an object
 
 ## foundations
@@ -42,39 +41,37 @@ the til of joão is a letter like any other. it is never colored, enlarged or us
   both are under the ofl and self-hosted through fontsource
 - the palette in `src/styles/global.css`: white, paper `#f5f5f7`, ink `#000000`, accent `#fca052`,
   and the grays between them for secondary text
-- titles are as large as the width allows, set left, with tight leading. text is at least 14px, and
-  16px or more where it is read
-- no rounded corners, shadows, gradients or gaps between posters. the light behind his photo is the
-  one gradient
+- the opening of a page and the titles of its sections are centered, with air around them. the title
+  of a page stops at 96px. text is at least 14px, and 16px or more where it is read
+- corners are round (`--radius-tile`, `--radius-pill`). only his photo and the main poster of `/links`
+  have a shadow, soft and wide. the light behind his photo is the one gradient
+- when in doubt, take something out. one thing per screen is large, and the rest is quiet
 - the site has one theme. contrast comes from alternating paper and ink posters, not from a dark mode
 
-## the wall
+## the posters
 
-posters hang edge to edge, as they are pasted in the street: no gap, no margin, the picture bleeding
-off the sheet. text outside a poster sits in from the edge by `--gutter`.
+posters sit in a column of up to 1120px, with 12px between them. the page around them stays white.
 
 `src/components/Poster.astro` is the one editorial surface. it carries a title in the real fonts
 and a piece of art, on paper (`tone: light`) or ink (`tone: dark`), with a light grain on top.
 
-| where                         | shape                                   |
-| ----------------------------- | --------------------------------------- |
-| home, featured text           | wide, with description and link         |
-| home, other texts             | a pair, title above the art             |
-| blog listing, more texts      | portrait, title above the art           |
-| article and case study header | wide, holds the `h1`                    |
-| projects page                 | portrait, three in a row, the same size |
-| dono da pista, home, projects | wide, ink tone                          |
-| dono da pista, links          | compact, ink tone                       |
-| links, personal site          | main poster, ink tone                   |
-| x and videos, home and links  | compact pair, ink and paper             |
-| share images (`/og/...png`)   | 1200×630, signature, title and the art  |
-| share image of the site       | the first screen of the home page       |
+| where                         | shape                                  |
+| ----------------------------- | -------------------------------------- |
+| home, featured text           | wide, with description and link        |
+| home, other texts             | a pair, title above the art            |
+| blog listing, more texts      | portrait, title above the art          |
+| article and case study header | wide, holds the `h1`                   |
+| home, projects                | a pair, title above the art            |
+| projects page                 | a pair, the same size                  |
+| links, personal site          | main poster, ink tone                  |
+| x and videos, home and links  | compact pair, ink and paper            |
+| share images (`/og/...png`)   | 1200×630, signature, title and the art |
+| share image of the site       | the signature, the line and his photo  |
 
 rules of composition:
 
 - posters of the same size read the same way: title above, art below. neighbours differ by tone
   and by their art, not by layout
-- two paper posters side by side keep a thin ink line where they meet
 - one subject per poster, large, allowed to touch or cross an edge
 - text never sits on top of the art, and no text is baked into an image
 - orange appears once in the art and once in the title's punctuation, nowhere else
@@ -82,17 +79,17 @@ rules of composition:
 
 ## controls
 
-- `.button` is a label cut by hand: ink, no two sides parallel, and the cut changes under the pointer
-- `.button-line` is a square outline, for small tools such as sharing and contact
-- a link in running text or beside a button is underlined. there are no arrows or chevrons, except
-  the `←` that goes back
-- the current page has the orange dot under its name in the menu
-- the footer is his signature, his tagline and the networks by name and handle. the `seguir`
-  button in the menu leads to it. a network always shows its name, never only its icon
+- `.pill` is the one filled button of a group, in ink. `.pill-soft` is for small tools such as
+  sharing and contact
+- `.chevron-link` is the second action, beside a pill or under a list
+- the current page is heavier in the menu
+- the footer is one quiet line: his signature, the copyright and the icons of the networks, each with
+  its name for screen readers and a 44px target
 
 ## motion
 
-nothing moves by itself. posters lean and grow slightly under the pointer.
+only two things move by themselves, and barely: his photo floats, and ichiro breathes. the photo on
+the home page is a card that flips when clicked. posters lean and grow slightly under the pointer.
 with reduced motion everything is still.
 
 ## the faces of the brand
@@ -154,8 +151,6 @@ everyday object that fails, or is misused, in the same way. do not repeat an obj
 | `sorted-type`           | the art of clean code (draft)                | light | a tray of metal type in perfect order, one piece in orange                                          |
 | `wrong-key`             | this breach was preventable (draft)          | dark  | an open padlock with the key still hanging from it, the key in orange                               |
 | `sieve-clippings`       | tech digest, project page                    | dark  | a kitchen sieve full of newspaper clippings, one orange clipping falling through                    |
-| `single-match`          | por quê?                                     | light | an open matchbox with a single match, its head in orange                                            |
-| `giraffe-books`         | alturo                                       | light | a stack of books with a giraffe's neck rising from it, an orange bookmark                           |
 | `rolled-newspaper`      | not in use                                   | dark  | a rolled newspaper held by a rubber band, the band in orange                                        |
 | `super8-film`           | videos, home and links                       | light | a vintage super 8 movie camera with one orange loop of motion-picture film                          |
 | `tin-can-phone`         | x, home and links                            | dark  | two old tin cans joined by a string tangled in a knot, the string in orange                         |
@@ -196,7 +191,7 @@ a picture that explains nothing stays on the covers.
 
 - the object carries the idea: a pocket knife with one tool per role, a photograph of the stock for
   the cache, two hands and one box for the last unit, plumb lines for how deep to read
-- a flow is a wall of posters. the side and the tone say whose turn it is, paper for people and ink
+- a flow is a stack of sheets. the side and the tone say whose turn it is, paper for people and ink
   for agents and code; a big number and a round arrow over the seam give the order
 - names in fraunces 900, one short line under each in ibm plex sans. nothing below 48px on the
   1740px sheet, so it reads on a phone. commands are written as they are typed

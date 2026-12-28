@@ -6,9 +6,10 @@ import portrait from '../assets/portrait-cut.webp';
 
 type Props = {
   sizes: string;
+  alt?: string;
 };
 
-const { sizes } = Astro.props;
+const { sizes, alt = 'joão stoll' } = Astro.props;
 const picture = {
   src: portrait,
   widths: [320, 480, 640, 1024],
@@ -19,7 +20,7 @@ const picture = {
 
 <span class="portrait">
   <span class="figure">
-    <Image {...picture} alt="joão stoll" loading="eager" fetchpriority="high" class="photo" />
+    <Image {...picture} alt={alt} loading="eager" fetchpriority="high" class="photo" />
   </span>
 </span>
 

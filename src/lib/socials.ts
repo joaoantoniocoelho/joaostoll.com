@@ -23,8 +23,3 @@ export const FOLLOW: readonly Social[] = (
   if (!social) throw new Error(`no address for ${icon}`);
   return social;
 });
-
-// What to type in the search of a network: "@ojoaostoll", or "in/joaostoll" on linkedin.
-export function handleOf(social: Social): string {
-  return new URL(social.href).pathname.slice(1).replace(/^@?(?!in\/)/, '@');
-}

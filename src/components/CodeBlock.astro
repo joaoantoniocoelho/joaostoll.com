@@ -18,7 +18,8 @@ const attributes = Astro.props;
   .code-block {
     position: relative;
     margin: 8px 0;
-    background: var(--paper);
+    border-radius: 18px;
+    background: var(--tile);
     overflow: hidden;
   }
 
@@ -26,7 +27,7 @@ const attributes = Astro.props;
     margin: 0;
     padding: 48px 20px 22px;
     overflow-x: auto;
-    background: var(--paper) !important;
+    background: var(--tile) !important;
     font-family: var(--font-mono);
     font-size: 15px;
     line-height: 1.7;
@@ -39,6 +40,7 @@ const attributes = Astro.props;
     min-height: 32px;
     padding: 0 12px;
     border: 0;
+    border-radius: var(--radius-pill);
     background: #ffffff;
     font-size: 12px;
     cursor: pointer;

@@ -16,8 +16,6 @@ export type Project = {
   whatItDoes: Localized<string[]>;
   decisions: Localized<string[]>;
   stack: string;
-  // What the product is to a search engine: a site used in the browser or an app installed on a phone.
-  kind: 'web' | 'ios';
   // Editorial art: a file name in src/assets/art (without extension) and the poster it was made for.
   // Without one, the poster shows the drawn cover.
   art?: string;
@@ -64,85 +62,6 @@ export const projects: Project[] = [
       ],
     },
     stack: 'python · jev / typesafe · sqlite · astro · cloudflare workers · resend',
-    kind: 'web',
-  },
-  {
-    slug: 'porque',
-    art: 'single-match',
-    tone: 'light',
-    status: 'coming-soon',
-    name: 'por quê?',
-    url: 'https://porque.app',
-    tagline: {
-      en: 'one interesting question a day.',
-      'pt-BR': 'uma pergunta interessante por dia.',
-    },
-    oneLiner: {
-      en: 'por quê? is an iphone app with one interesting question a day: a one-line answer, a minute of reading, and the rest of the day to think about it.',
-      'pt-BR':
-        'o por quê? é um app para iphone com uma pergunta interessante por dia: uma frase de resposta, um minuto de leitura e o resto do dia para pensar nela.',
-    },
-    whatItDoes: {
-      en: [
-        'one notification a day, at the time you pick. take a guess if you like, then flip the card to see the short answer.',
-        'a short read follows, with a drawing and one highlighted line. past questions live in an archive by theme.',
-      ],
-      'pt-BR': [
-        'um aviso por dia, no horário que você escolher. dê um palpite, se quiser, e vire o cartão para ver a resposta curta.',
-        'depois vem uma leitura curta, com um desenho e uma frase grifada. as perguntas antigas ficam num arquivo por tema.',
-      ],
-    },
-    decisions: {
-      en: [
-        'no ads and no streak reminders. the app counts your days of curiosity, and one missed day a week is forgiven.',
-        'no account: what you saved and read stays on the phone, and the daily notification is scheduled on the device.',
-      ],
-      'pt-BR': [
-        'sem anúncios e sem lembretes de sequência. o app conta seus dias de curiosidade, e uma falta por semana é perdoada.',
-        'sem conta: o que você salvou e leu fica no aparelho, e o aviso diário é agendado no próprio iphone.',
-      ],
-    },
-    stack: 'swift · swiftui · astro · cloudflare workers · resend',
-    kind: 'ios',
-  },
-  {
-    slug: 'alturo',
-    art: 'giraffe-books',
-    tone: 'light',
-    status: 'coming-soon',
-    name: 'alturo',
-    url: 'https://usealturo.app',
-    tagline: {
-      en: 'a little more focus for your reading time.',
-      'pt-BR': 'um pouco mais de foco na hora de ler.',
-    },
-    oneLiner: {
-      en: 'alturo is an iphone app that helps you make time to read, keep track of your books, and watch a giraffe grow as you go.',
-      'pt-BR':
-        'o alturo é um app para iphone em que você reserva um tempo para ler, organiza seus livros e vê uma girafa crescer junto com o seu hábito de leitura.',
-    },
-    whatItDoes: {
-      en: [
-        'reading sessions of 15 to 60 minutes help you put the most distracting apps aside.',
-        'your books, quotes and thoughts stay in one place. the giraffe changes as you read, across three stages.',
-      ],
-      'pt-BR': [
-        'sessões de 15 a 60 minutos ajudam você a deixar de lado os apps que mais distraem.',
-        'seus livros, trechos e reflexões ficam no mesmo lugar. a girafa muda conforme você lê, em três estágios.',
-      ],
-    },
-    decisions: {
-      en: [
-        'stage and reading streak are calculated from finished sessions rather than stored as counters.',
-        'there is no account or backend. data stays on the device, with icloud sync planned for later.',
-      ],
-      'pt-BR': [
-        'estágio e dias seguidos de leitura são calculados a partir das sessões, sem contadores separados.',
-        'não precisa criar conta. os dados ficam no aparelho; a sincronização pelo icloud está planejada para depois.',
-      ],
-    },
-    stack: 'swift · swiftui · swiftdata · astro · cloudflare workers · resend',
-    kind: 'ios',
   },
   {
     slug: 'dono-da-pista',
@@ -187,6 +106,5 @@ export const projects: Project[] = [
     },
     stack:
       'typescript · three.js · vite · cloudflare workers · d1 · durable objects · stripe · claude code',
-    kind: 'web',
   },
 ];
