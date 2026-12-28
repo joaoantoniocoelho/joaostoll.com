@@ -67,7 +67,7 @@ Campaign links carry `?ref=<source>` (`x`, `linkedin`, `share`, `home`...) and, 
 
 ## Data
 
-The site has no data of its own. Everything comes from the Tech Digest API (`DIGEST_API_URL`, `https://api.digest.joaoac.com`), which lives in the `tech-digest` repository and runs on a VPS. That repository's `AGENTS.md` and `docs/production.md` describe the pipeline, the schedule and how production is operated.
+The site has no data of its own. Everything comes from the Tech Digest API (`DIGEST_API_URL`, `https://api-digest.joaostoll.com`), which lives in the `tech-digest` repository and runs on a VPS. That repository's `AGENTS.md` and `docs/production.md` describe the pipeline, the schedule and how production is operated.
 
 - `POST /subscribe`: signup form, with acquisition attribution. The API then emails a confirmation link to `/confirm/<token>`, a page of the API.
 - `GET /digests?page=N` and `GET /digests/<date>`: archive and edition pages (`src/lib/editions.ts`). `title_pt_br` is the translated headline, when there is one. An edition may carry `note`, an authorial note that is kept in the author’s original language; only its label and call to action follow the page locale.

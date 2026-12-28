@@ -5,8 +5,8 @@ personal site and blog. astro, mdx, plain css. portuguese at the root, english u
 - `scripts/check` must pass before a change is done
 - pushing to `master` deploys to production
 - the public name is joão stoll. the former name and joaoac.com never appear in what the sites show or
-  declare. joaoac.com only answers with redirects. the digest's api and sender address stay on
-  digest.joaoac.com until they are moved too
+  declare. joaoac.com only answers with redirects, plus the digest's old api address
+  (`api.digest.joaoac.com`), which links in emails already sent still use
 - all interface and content text is lowercase; do not rewrite approved article text
 - every visual change follows [`docs/art-direction.md`](docs/art-direction.md): one orange thing in a
   black-and-white world, the signature and its orange full stop, calm centered pages with rounded

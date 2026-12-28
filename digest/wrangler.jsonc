@@ -8,7 +8,7 @@
   "observability": { "enabled": true },
   "routes": [{ "pattern": "digest.joaostoll.com", "custom_domain": true }],
   "vars": {
-    "DIGEST_API_URL": "https://api.digest.joaoac.com",
+    "DIGEST_API_URL": "https://api-digest.joaostoll.com",
   },
   // Set with `npx wrangler secret put DIGEST_REVALIDATE_TOKEN`; the same value the Tech Digest API sends as a Bearer token.
   "secrets": { "required": ["DIGEST_REVALIDATE_TOKEN"] },
