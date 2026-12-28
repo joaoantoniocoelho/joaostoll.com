@@ -1,10 +1,9 @@
 ---
-// The networks to follow, on the home and links pages: x on its own, and one card for the two that
+// The networks to follow, on the home and links pages: x on its own, and one card for the three that
 // get the same videos.
 import Poster from './Poster.astro';
-import SocialIcon from './SocialIcon.astro';
 import type { Locale } from '../lib/locale.ts';
-import { SOCIALS, X_URL } from '../lib/socials.ts';
+import { FOLLOW, X_URL } from '../lib/socials.ts';
 import { ui } from '../lib/ui.ts';
 
 type Props = {
@@ -16,14 +15,14 @@ type Props = {
 
 const { locale, heading = 'h3', stacked = false } = Astro.props;
 const t = ui[locale].home;
-const videoNetworks = SOCIALS.filter(({ icon }) =>
-  ['instagram', 'youtube', 'tiktok'].includes(icon),
+const videoNetworks = FOLLOW.filter(({ icon }) =>
+  ['youtube', 'instagram', 'tiktok'].includes(icon),
 );
 ---
 
 <div class:list={['follow-cards', { stacked }]}>
   <Poster
-    class="x-card lift"
+    class="x-card"
     shape="compact"
     tone="dark"
     art="tin-can-phone"
@@ -33,19 +32,12 @@ const videoNetworks = SOCIALS.filter(({ icon }) =>
     href={X_URL}
     rel="me"
   />
-  <Poster
-    shape="compact"
-    tone="light"
-    art="super8-film"
-    title={t.videosTitle}
-    heading={heading}
-    description={t.videosPitch}
-  >
+  <Poster shape="compact" tone="light" art="super8-film" title={t.videosTitle} heading={heading}>
     <ul class="networks">
       {videoNetworks.map((network) => (
         <li>
-          <a href={network.href} rel="me" aria-label={network.label}>
-            <SocialIcon name={network.icon} />
+          <a class="button" href={network.href} rel="me">
+            {network.label}
           </a>
         </li>
       ))}
@@ -56,54 +48,33 @@ const videoNetworks = SOCIALS.filter(({ icon }) =>
 <style>
   .follow-cards {
     display: grid;
-    gap: 12px;
-  }
-
-  .follow-cards > :global(.poster) {
-    min-height: 176px;
-  }
-
-  .follow-cards > :global(.poster) :global(.poster-title) {
-    font-size: clamp(30px, 7.5cqi, 48px);
   }
 
   /* One short letter needs more size to weigh the same as a word. */
   .follow-cards > :global(.x-card) :global(.poster-title) {
-    font-size: clamp(60px, 15cqi, 88px);
-    line-height: 0.8;
+    font-size: clamp(72px, 19cqi, 168px);
+    line-height: 0.72;
+    padding-bottom: 0.06em;
   }
 
   /* The cans touch the edges, so the knot reads at a small size. */
   .follow-cards > :global(.x-card) :global(.poster-img) {
-    padding: 0;
-    transform: scale(1.12);
-    transform-origin: center;
+    --zoom: 1.2;
   }
 
   .networks {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
-    margin: 4px 0 0;
+    margin: 6px 0 0;
     padding: 0;
     list-style: none;
   }
 
-  .networks a {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: var(--bg);
-    color: var(--fg);
-    transition:
-      background 0.2s,
-      color 0.2s;
-  }
-
-  .networks a:hover {
-    background: var(--fg);
-    color: var(--bg);
+  .networks .button {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 16px;
   }
 
   @media (min-width: 760px) {
@@ -112,7 +83,7 @@ const videoNetworks = SOCIALS.filter(({ icon }) =>
     }
 
     .follow-cards:not(.stacked) > :global(.poster) {
-      min-height: 220px;
+      min-height: min(28vw, 420px);
     }
   }
 </style>

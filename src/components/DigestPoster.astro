@@ -11,7 +11,7 @@ const t = ui[locale];
 ---
 
 <Poster
-  class={compact ? 'digest-poster lift' : 'digest-poster'}
+  class="digest-poster"
   shape={compact ? 'compact' : 'wide'}
   tone="light"
   href={compact ? digestUrl(locale, 'me') : undefined}
@@ -22,10 +22,10 @@ const t = ui[locale];
 >
   {!compact && (
     <div class="actions digest-actions">
-      <a class="pill" href={digestUrl(locale, 'home')}>
+      <a class="subscribe" href={digestUrl(locale, 'home')}>
         {t.home.digestSubscribe}
       </a>
-      <a class="chevron-link" href={digestUrl(locale, 'home', '/digest')}>
+      <a class="text-link" href={digestUrl(locale, 'home', '/digest')}>
         {t.home.digestLatest}
       </a>
     </div>
@@ -78,17 +78,23 @@ const t = ui[locale];
     object-fit: contain;
     object-position: right center;
   }
-  .digest-actions {
-    margin-top: 16px;
-    justify-content: flex-start;
+  :global(.digest-poster.poster-wide) {
+    min-height: min(36vw, 560px);
   }
-  .digest-actions .pill {
+  .digest-actions {
+    margin-top: 10px;
+  }
+  .subscribe {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 22px;
     background: var(--accent);
     color: var(--poster-ink);
     border-radius: 8px;
     font-weight: 700;
   }
-  .digest-actions .pill:hover {
+  .subscribe:hover {
     background: #b1ec2d;
   }
   @media (max-width: 759px) {

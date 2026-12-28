@@ -13,8 +13,6 @@ type Props = HTMLAttributes<'div'> & {
   art?: string | undefined;
   // portrait stacks title and art; wide is side by side on larger screens; compact is always horizontal.
   shape?: 'portrait' | 'wide' | 'compact';
-  // Swaps the order: art first, title after.
-  flip?: boolean;
   href?: string | undefined;
   rel?: string | undefined;
   heading?: 'h1' | 'h2' | 'h3';
@@ -31,7 +29,6 @@ const {
   tone,
   art,
   shape = 'portrait',
-  flip = false,
   href,
   heading: Heading = 'h2',
   eyebrow,
@@ -45,17 +42,13 @@ const image = artFor(art);
 const Tag = href ? 'a' : 'div';
 const sizes =
   shape === 'compact'
-    ? '(min-width: 1120px) 460px, 42vw'
+    ? '(min-width: 760px) 22vw, 42vw'
     : shape === 'wide'
-      ? '(min-width: 760px) 560px, 100vw'
-      : '(min-width: 900px) 380px, 100vw';
+      ? '(min-width: 760px) 54vw, 84vw'
+      : '(min-width: 1100px) 38vw, 84vw';
 ---
 
-<Tag
-  class:list={['poster', `poster-${tone}`, `poster-${shape}`, { 'poster-flip': flip }, className]}
-  href={href}
-  {...rest}
->
+<Tag class:list={['poster', `poster-${tone}`, `poster-${shape}`, className]} href={href} {...rest}>
   <div class="poster-text">
     {(eyebrow || Astro.slots.has('eyebrow')) && (
       <div class="poster-eyebrow">
@@ -66,7 +59,7 @@ const sizes =
       <Punct text={title} add />
     </Heading>
     {description && <p class="poster-description">{description}</p>}
-    {cta && <span class="poster-cta">{cta} ›</span>}
+    {cta && <span class="poster-cta">{cta}</span>}
     <slot />
   </div>
   <div class="poster-art" aria-hidden="true">
@@ -75,7 +68,7 @@ const sizes =
         class="poster-img"
         src={image}
         alt=""
-        widths={[480, 800, 1200]}
+        widths={[480, 800, 1200, 1600]}
         sizes={sizes}
         loading={eager ? 'eager' : 'lazy'}
         fetchpriority={eager ? 'high' : 'auto'}
@@ -89,5 +82,4 @@ const sizes =
       <slot name="footer" />
     </div>
   )}
-  <slot name="overlay" />
 </Tag>

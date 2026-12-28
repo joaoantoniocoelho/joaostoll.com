@@ -138,7 +138,7 @@ export const prompts: Record<PromptId, Prompt> = {
   'meet-ichiro': {
     question: 'and who are you?',
     answer:
-      "i'm ichiro, joão's shiba inu. i keep an eye on the house and, now, this site. the pixel version of me is quieter. the toy monkey comes everywhere.",
+      "i'm ichiro, joão's shiba inu. i keep an eye on the house and, now, this site. the version of me in here is quieter. the toy monkey comes everywhere.",
     next: ['ichiro-secret', 'not-on-site', 'site-secret', 'now'],
   },
   'ichiro-secret': {
@@ -247,7 +247,7 @@ export const promptsPtBr: Record<PromptId, Prompt> = {
   'meet-ichiro': {
     question: 'e você, quem é?',
     answer:
-      'sou o ichiro, o shiba inu do joão. fico de olho na casa e agora neste site também. minha versão em pixels é mais quieta. o macaquinho de brinquedo me acompanha em todo lugar.',
+      'sou o ichiro, o shiba inu do joão. fico de olho na casa e agora neste site também. minha versão daqui é mais quieta. o macaquinho de brinquedo me acompanha em todo lugar.',
     next: ['ichiro-secret', 'not-on-site', 'site-secret', 'now'],
   },
   'ichiro-secret': {

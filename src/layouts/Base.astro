@@ -84,8 +84,8 @@ const siteJsonLd = {
       title={SITE_NAME}
       href={absoluteUrl(localizedPath('/feed.xml', locale))}
     />
-    <link rel="icon" href="/icon.png?v=5" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5" />
+    <link rel="icon" href="/icon.png?v=6" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6" />
     <meta name="author" content={SITE_AUTHOR} />
     {/* Google shows a small image unless the page allows a large one; Discover needs it too. */}
     <meta name="robots" content={noindex ? 'noindex' : 'max-image-preview:large'} />
@@ -168,10 +168,5 @@ const siteJsonLd = {
     </main>
     {!minimal && <Footer locale={locale} />}
     {!minimal && <IchiroChat locale={locale} />}
-    <script>
-      import { startTiltCards } from '../scripts/tilt-cards.ts';
-
-      startTiltCards();
-    </script>
   </body>
 </html>

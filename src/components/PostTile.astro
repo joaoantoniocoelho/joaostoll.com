@@ -1,6 +1,5 @@
 ---
-// An article as a poster on the wall of the blog listing. Neighbours alternate which end the title
-// sits at, so a row of posters never reads as a row of identical cards.
+// An article as a poster on the wall of the blog listing.
 import Poster from './Poster.astro';
 import PostCover from './PostCover.astro';
 import type { SitePost } from '../lib/content.ts';
@@ -20,9 +19,6 @@ const { post, locale } = Astro.props;
   art={post.art}
   href={localizedPath(`/blog/${post.slug}`, locale)}
   data-topics={post.tags.join(' ')}
-  data-tilt-card
-  data-tilt-strength="0.5"
-  data-tilt-perspective="1000"
 >
   <Fragment slot="eyebrow">
     <span>{post.tags.map((tag) => topicLabel(tag, locale)).join(' · ')}</span>

@@ -1,0 +1,14 @@
+---
+// The signature: the name in fraunces with an orange full stop, real text like any other.
+// `lines` breaks after the first name, for the largest sizes.
+type Props = { lines?: boolean };
+
+const { lines = false } = Astro.props;
+---
+
+<span class:list={['name', { 'name-lines': lines }]}>
+  <span class="first">joão</span>{' '}
+  <span class="last">
+    stoll<span class="punct">.</span>
+  </span>
+</span>

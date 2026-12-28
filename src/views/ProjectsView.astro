@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import GamePoster from '../components/GamePoster.astro';
 import Poster from '../components/Poster.astro';
 import ProjectCover from '../components/ProjectCover.astro';
 import Punct from '../components/Punct.astro';
-import { featuredProject, otherProjects, projects } from '../data/projects.ts';
+import Status from '../components/Status.astro';
+import { projects } from '../data/projects.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
 import { PROFILE_PATH } from '../lib/person.ts';
 import { caseStudyPath, projectsJsonLd } from '../lib/project-schema.ts';
@@ -36,29 +36,25 @@ const t = ui[locale].projects;
     </p>
   </section>
 
-  <div class="page-wide featured">
-    <GamePoster locale={locale} id={featuredProject.slug} eager />
-  </div>
-
-  <div class="page-wide list">
-    {otherProjects.map((project) => (
+  <div class="wall">
+    {projects.map((project) => (
       <Poster
         class="project"
         id={project.slug}
         title={project.name}
-        eyebrow={project.status === 'live' ? t.live : t.comingSoon}
         description={project.oneLiner[locale]}
         tone={project.tone}
         art={project.art}
       >
-        <div class="project-actions" slot="footer">
-          <a class="pill" href={project.url}>
+        <div class="actions" slot="footer">
+          <a class="button" href={project.url}>
             {t.visit}
           </a>
-          <a class="chevron-link" href={localizedPath(caseStudyPath(project.slug), locale)}>
+          <a class="text-link" href={localizedPath(caseStudyPath(project.slug), locale)}>
             {t.caseStudy}
           </a>
         </div>
+        <Status slot="eyebrow" live={project.status === 'live'} locale={locale} />
         <ProjectCover slot="art" slug={project.slug} />
       </Poster>
     ))}
@@ -67,53 +63,21 @@ const t = ui[locale].projects;
 
 <style>
   .credit {
-    max-width: 560px;
-    margin-top: 24px;
-    font-size: 19px;
+    max-width: 34em;
+    margin-top: 16px;
+    font-size: clamp(18px, 1.6vw, 22px);
     line-height: 1.45;
-    color: var(--muted);
+    color: var(--fg-secondary);
   }
 
   .credit a {
-    color: var(--fg);
+    color: var(--ink);
+    font-weight: 600;
   }
 
-  .featured {
-    padding-top: 56px;
-  }
-
-  .featured :global(.game-poster) {
-    scroll-margin-top: 24px;
-  }
-
-  /* The same wall as the texts: every other project gets a poster of the same size. */
-  .list {
-    padding-top: 12px;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
-    gap: 12px;
-  }
-
-  .list :global(.project) {
-    aspect-ratio: auto;
-    scroll-margin-top: 24px;
-    --art-share: 64cqi;
-  }
-
-  .list :global(.poster-description) {
-    font-size: 15px;
-  }
-
-  .project-actions {
-    padding-top: 16px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 24px;
-  }
-
-  .list :global(.poster-dark) .pill {
-    background: var(--on-dark);
-    color: var(--fg);
+  @media (min-width: 760px) {
+    .wall {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 </style>

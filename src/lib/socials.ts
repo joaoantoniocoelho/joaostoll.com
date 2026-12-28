@@ -14,3 +14,17 @@ export const SOCIALS: readonly Social[] = [
   { icon: 'youtube', label: 'youtube', href: 'https://www.youtube.com/@ojoaostoll' },
   { icon: 'tiktok', label: 'tiktok', href: 'https://www.tiktok.com/@ojoaostoll' },
 ];
+
+// The networks he publishes on, in the order the calls to follow show them.
+export const FOLLOW: readonly Social[] = (
+  ['youtube', 'instagram', 'tiktok', 'x', 'linkedin'] as const
+).map((icon) => {
+  const social = SOCIALS.find((candidate) => candidate.icon === icon);
+  if (!social) throw new Error(`no address for ${icon}`);
+  return social;
+});
+
+// What to type in the search of a network: "@ojoaostoll", or "in/joaostoll" on linkedin.
+export function handleOf(social: Social): string {
+  return new URL(social.href).pathname.slice(1).replace(/^@?(?!in\/)/, '@');
+}

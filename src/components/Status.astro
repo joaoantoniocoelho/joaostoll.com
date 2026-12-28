@@ -1,0 +1,34 @@
+---
+// Where a project stands: a filled dot once it is out, an empty one until then.
+import { ui } from '../lib/ui.ts';
+import type { Locale } from '../lib/locale.ts';
+
+type Props = { live: boolean; locale: Locale };
+
+const { live, locale } = Astro.props;
+const t = ui[locale].projects;
+---
+
+<span class="status">
+  <span class:list={['dot', { live }]}></span>
+  {live ? t.live : t.comingSoon}
+</span>
+
+<style>
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+  }
+
+  .live {
+    background: currentColor;
+  }
+</style>

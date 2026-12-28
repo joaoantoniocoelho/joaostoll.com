@@ -4,6 +4,7 @@ import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Poster from '../components/Poster.astro';
 import ProjectCover from '../components/ProjectCover.astro';
+import Status from '../components/Status.astro';
 import type { SiteCaseStudy } from '../lib/content.ts';
 import type { Project } from '../data/projects.ts';
 import { localizedPath, type Locale } from '../lib/locale.ts';
@@ -66,9 +67,9 @@ const jsonLd = {
 >
   <article>
     <header class="head">
-      <div class="page-wide">
+      <div>
         <a class="back underline-hover" href={localizedPath('/projects', locale)}>
-          ‹ {t.back}
+          ← {t.back}
         </a>
         {banner && project.bannerAlt && (
           <Image
@@ -76,7 +77,7 @@ const jsonLd = {
             src={banner}
             alt={project.bannerAlt[locale]}
             widths={[640, 960, 1280, 1920, 2240]}
-            sizes="(min-width: 1120px) 1096px, calc(100vw - 24px)"
+            sizes="100vw"
             quality={78}
             loading="eager"
             fetchpriority="high"
@@ -87,12 +88,15 @@ const jsonLd = {
           shape="wide"
           heading="h1"
           title={study.title}
-          eyebrow={`${project.name} · ${live ? t.live : t.comingSoon}`}
           description={study.description}
           tone={project.tone}
           art={project.art}
           eager={!banner}
         >
+          <Fragment slot="eyebrow">
+            <span>{project.name}</span>
+            <Status live={live} locale={locale} />
+          </Fragment>
           <ProjectCover slot="art" slug={project.slug} />
         </Poster>
       </div>
@@ -103,7 +107,7 @@ const jsonLd = {
             joão stoll
           </a>
         </p>
-        <a class="pill" href={project.url}>
+        <a class="button" href={project.url}>
           {t.visit}
         </a>
       </div>
@@ -121,21 +125,14 @@ const jsonLd = {
 </Base>
 
 <style>
-  .head {
-    padding-top: 32px;
-  }
-
   .back {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    margin-left: 10px;
-    font-size: 14px;
-    color: var(--fg-secondary);
-  }
-
-  .head :global(.opening) {
-    margin-top: 4px;
+    margin-left: var(--gutter);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 5px;
   }
 
   /* Shown whole, in its own proportion: nothing is cropped and nothing sits on top of it. */
@@ -143,17 +140,11 @@ const jsonLd = {
     display: block;
     width: 100%;
     height: auto;
-    margin-top: 4px;
-    border-radius: var(--radius-tile);
-  }
-
-  .banner + :global(.opening) {
-    margin-top: 12px;
   }
 
   @media (min-width: 760px) {
     .head :global(.opening .poster-title) {
-      font-size: clamp(36px, 4.6cqi, 56px);
+      font-size: clamp(40px, 5.2cqi, 92px);
     }
   }
 
@@ -176,6 +167,7 @@ const jsonLd = {
   }
 
   .prose {
+    color: var(--fg);
     padding-top: 28px;
     font-size: 18px;
     line-height: 1.6;
@@ -184,10 +176,10 @@ const jsonLd = {
 
   .prose :global(h2) {
     margin-top: 48px;
-    font-size: 32px;
-    line-height: 1.15;
-    font-weight: 700;
-    letter-spacing: -0.015em;
+    font-size: clamp(34px, 4vw, 44px);
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -0.03em;
   }
 
   .prose :global(p),
@@ -211,12 +203,16 @@ const jsonLd = {
 
   .stack {
     margin-top: 56px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
+  }
+
+  .stack .eyebrow {
+    display: block;
+    padding-top: 20px;
+    border-top: 1.5px solid var(--ink);
   }
 
   .stack p {
-    margin-top: 8px;
+    margin-top: 6px;
     color: var(--fg-secondary);
   }
 </style>

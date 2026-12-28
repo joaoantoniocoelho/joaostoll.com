@@ -1,0 +1,52 @@
+---
+// His photo in front of an orange backdrop lit from behind him, sweater in the frame: the same picture
+// as the avatar on every network, so whoever comes from one of them knows where they landed.
+import { Image } from 'astro:assets';
+import portrait from '../assets/portrait-cut.webp';
+
+type Props = {
+  sizes: string;
+};
+
+const { sizes } = Astro.props;
+const picture = {
+  src: portrait,
+  widths: [320, 480, 640, 1024],
+  sizes,
+  quality: 82,
+};
+---
+
+<span class="portrait">
+  <span class="figure">
+    <Image {...picture} alt="joão stoll" loading="eager" fetchpriority="high" class="photo" />
+  </span>
+</span>
+
+<style>
+  .portrait {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    background: var(--backdrop);
+  }
+
+  /* As wide as --figure asks, standing on the bottom edge. */
+  .figure {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    display: block;
+    width: var(--figure, 130%);
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+  }
+
+  .photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+</style>

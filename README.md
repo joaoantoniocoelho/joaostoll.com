@@ -27,6 +27,7 @@ scripts/check                        # format, lint, types, tests, build and the
 - projects, experience, ichiro: `src/data/`
 - interface copy: `src/lib/ui.ts`, `digest/src/lib/copy.ts`
 - editorial art: `node scripts/art.mjs <image> <name> <light|dark>`, then `art` and `tone` in the post or project
+- banners, avatar, icons, video thumbnails and covers: `node brand/render.ts`, in `brand/out`
 
 the visual identity, the poster and the rules for new art are in [`docs/art-direction.md`](docs/art-direction.md). the tech digest has its own identity, audience and voice, in [`digest/AGENTS.md`](digest/AGENTS.md).
 

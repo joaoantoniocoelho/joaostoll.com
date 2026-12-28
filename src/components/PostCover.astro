@@ -226,8 +226,8 @@ const owned = columns + Math.floor(columns / 2) - 1;
     transition: transform 0.6s var(--ease-out);
   }
 
-  /* Inside a tilting card, hovering lets the accent shape grow. */
-  :global([data-tilt-card]:hover) .tone-accent {
+  /* Inside a poster that is a link, hovering lets the accent shape grow. */
+  :global(a.poster:hover) .tone-accent {
     transform: scale(1.22);
   }
 
