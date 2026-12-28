@@ -54,7 +54,7 @@ export const ui = {
       followTitle: 'follow along.',
       xPitch: 'opinions, projects and conversations.',
       videosTitle: 'videos',
-      videosPitch: 'on instagram and youtube.',
+      videosPitch: 'on instagram, youtube and tiktok.',
     },
     outside: {
       title: 'outside of code.',
@@ -237,7 +237,7 @@ export const ui = {
       followTitle: 'acompanhe.',
       xPitch: 'opiniões, projetos e conversas.',
       videosTitle: 'vídeos',
-      videosPitch: 'no instagram e no youtube.',
+      videosPitch: 'no instagram, no youtube e no tiktok.',
     },
     outside: {
       title: 'fora do código.',

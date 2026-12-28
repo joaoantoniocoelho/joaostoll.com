@@ -16,7 +16,9 @@ type Props = {
 
 const { locale, heading = 'h3', stacked = false } = Astro.props;
 const t = ui[locale].home;
-const videoNetworks = SOCIALS.filter(({ icon }) => ['instagram', 'youtube'].includes(icon));
+const videoNetworks = SOCIALS.filter(({ icon }) =>
+  ['instagram', 'youtube', 'tiktok'].includes(icon),
+);
 ---
 
 <div class:list={['follow-cards', { stacked }]}>

@@ -23,6 +23,7 @@ describe('personJsonLd', () => {
       'https://linkedin.com/in/joaostoll',
       'https://github.com/joaoantoniocoelho',
       'https://www.youtube.com/@ojoaostoll',
+      'https://www.tiktok.com/@ojoaostoll',
     ]);
   });
 

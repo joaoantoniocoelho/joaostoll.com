@@ -12,4 +12,5 @@ export const SOCIALS: readonly Social[] = [
   { icon: 'linkedin', label: 'linkedin', href: 'https://linkedin.com/in/joaostoll' },
   { icon: 'github', label: 'github', href: 'https://github.com/joaoantoniocoelho' },
   { icon: 'youtube', label: 'youtube', href: 'https://www.youtube.com/@ojoaostoll' },
+  { icon: 'tiktok', label: 'tiktok', href: 'https://www.tiktok.com/@ojoaostoll' },
 ];
