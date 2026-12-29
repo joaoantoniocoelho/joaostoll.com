@@ -10,6 +10,7 @@ const still = await getImage({ src: poster, format: 'webp' });
 ---
 
 <video
+  data-clip={src}
   controls
   loop
   muted
@@ -22,6 +23,23 @@ const still = await getImage({ src: poster, format: 'webp' });
 >
   <source src={src} type="video/mp4" />
 </video>
+
+<script>
+  // The host sends static files whole, and Safari stalls on a video it cannot ask for in parts. On
+  // the first play, if the browser has not started by the time the file is here, play that copy.
+  for (const clip of document.querySelectorAll<HTMLVideoElement>('video[data-clip]')) {
+    const play = async () => {
+      const file = await fetch(clip.dataset.clip ?? '');
+      if (!file.ok) return;
+      const copy = await file.blob();
+      if (clip.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) return;
+      const wanted = !clip.paused;
+      clip.src = URL.createObjectURL(copy);
+      if (wanted) await clip.play();
+    };
+    clip.addEventListener('play', () => void play().catch(() => undefined), { once: true });
+  }
+</script>
 
 <style>
   video {
