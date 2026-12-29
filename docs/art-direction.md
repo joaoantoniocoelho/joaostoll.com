@@ -155,6 +155,7 @@ everyday object that fails, or is misused, in the same way. do not repeat an obj
 | `super8-film`           | videos, home and links                       | light | a vintage super 8 movie camera with one orange loop of motion-picture film                          |
 | `tin-can-phone`         | x, home and links                            | dark  | two old tin cans joined by a string tangled in a knot, the string in orange                         |
 | `roof-ladder`           | dono da pista                                | dark  | a small worn-out car cornering like a race car with a ladder tied to its roof, the ladder in orange |
+| `toolbox-gamepad`       | a 3d racing game in 50 hours                 | dark  | an old steel toolbox, open and empty, whose only tool is a game controller, in orange               |
 | `paper-house`           | personal site, links                         | dark  | folded blank paper sheets form a house, the little front door is orange                             |
 
 the tech digest banners on the home page and on `/links` do not use this art. they carry the digest's

@@ -326,6 +326,41 @@ const jsonLd = {
     margin-top: 22px;
   }
 
+  /* Quiet rules only between the rows. A table wider than a phone scrolls inside itself. */
+  .prose :global(table) {
+    display: block;
+    width: 100%;
+    margin-top: 28px;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 16px;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .prose :global(:is(thead, tbody)) {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .prose :global(:is(th, td)) {
+    padding: 11px 12px 11px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .prose :global(:is(th, td):last-child) {
+    padding-right: 0;
+  }
+
+  .prose :global(th) {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
   .more {
     padding-top: 104px;
   }

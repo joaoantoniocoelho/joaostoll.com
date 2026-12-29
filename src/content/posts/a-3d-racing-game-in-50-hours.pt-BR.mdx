@@ -1,0 +1,372 @@
+---
+title: "como desenvolvi um jogo de corrida 3D em 50 horas com o Claude Code"
+description: "como usei 119 agentes para construir o Dono da Pista, da modelagem dos carros à validação das corridas no servidor, e o que aconteceu nos primeiros cinco dias."
+date: "2026-12-29"
+tags: ["ai", "engineering", "game dev"]
+---
+
+import Clip from '../../components/Clip.astro';
+import ghost from '../../assets/posts/race-ghost.mp4';
+import ghostStill from '../../assets/posts/race-ghost.webp';
+
+quando você termina uma corrida no [Dono da Pista](https://donodapista.com.br), o servidor corre de novo.
+
+durante as três voltas, o navegador registra os comandos que você dá ao carro. no final, um Worker da Cloudflare recebe essa gravação e executa a mesma física que acabou de rodar no seu computador ou celular. é assim que o jogo confere se o tempo que você fez pode entrar no ranking.
+
+se você tiver feito o melhor tempo da pista, a próxima pessoa que tentar bater seu recorde pode utilizar essa mesma gravação para correr contra você.
+
+essa é uma das partes que mais gostei de desenvolver no meu primeiro jogo. curiosamente, se você me perguntar como implementar a física de um carro, vou ter bastante dificuldade de responder.
+
+até o dia 22 de dezembro, eu nunca tinha desenvolvido um jogo. no dia 24, às 15h53, coloquei no ar um jogo de corrida com sete carros, três pistas, seis rivais, personalização, ranking global e multiplayer. dá para jogar direto no navegador, inclusive pelo celular.
+
+não escrevi uma linha de código manualmente.
+
+<Clip src={ghost} poster={ghostStill} label="corrida no Pátio: o Takane azul do jogador entra na primeira curva ao lado do carro dourado do dono da pista." />
+
+quando fui olhar o histórico do Claude Code, descobri que, entre o pedido que deu origem ao jogo e a abertura para o público, tinham passado 50 horas e 9 minutos. nesse intervalo, foram utilizados 119 agentes e gerados quase 14 milhões de tokens de saída. pelos preços da API, o uso registrado equivaleria a cerca de US$ 1.174.
+
+queria compartilhar como foi esse processo, o que precisei aprender, como o jogo funciona e o que aconteceu quando outras pessoas começaram a jogar.
+
+## de onde veio a ideia
+
+em novembro, escrevi em *a ia não me deu mais tempo* que já conseguia fazer coisas que, alguns anos atrás, nem consideraria tentar sozinho.
+
+sempre joguei bastante videogame. gosto de jogos de corrida bem diferentes entre si, de Need for Speed e Forza a Automobilista e Assetto Corsa. também passei bastante tempo fazendo drift no CarX.
+
+gosto de simuladores, mas às vezes sinto falta de um jogo mais arcade. queria poder escolher como o carro responde, quais modificações posso fazer nele, como funciona a progressão e o que acontece quando consigo bater o tempo de outra pessoa. boa parte dessas coisas já existe em outros jogos. o que eu queria mesmo era ter o meu.
+
+trabalho há alguns anos com engenharia de software e imagino que, com bastante estudo, conseguiria aprender a desenvolver um jogo assim. dificilmente teria dedicado o tempo necessário para descobrir.
+
+nos dias que antecederam o natal, vi bastante gente comentando sobre os resultados que estava conseguindo com o Opus 5.6 em desenvolvimento de jogos. resolvi experimentar.
+
+a primeira coisa que o Claude e eu colocamos no ar foi um jogo chamado Barriga Cheia, em que você controlava um ladrão minúsculo dentro de um deus adormecido.
+
+## do primeiro protótipo ao lançamento
+
+a ideia de um ferro-velho estava na lista que mandei para o Claude naquela manhã. depois de jogar o Barriga Cheia por um tempo e considerar transformá-lo em um soulslike, voltei à conversa original.
+
+> antes disso, pq vc descartou o junkyard?
+
+dois minutos depois, às 13h44 do dia 22, pedi para apagar o jogo e começar de novo. é a partir daqui que contei as 50 horas.
+
+às 14h35, eu já conseguia dirigir um carro em uma pista e tentar ganhar de um fantasma. fiquei bastante surpreso com a qualidade do que o Claude tinha conseguido fazer com tão poucas interações. foi aí que resolvi investir um pouco mais de tempo no projeto.
+
+![linha do tempo do desenvolvimento em uma trena, com um traço por hora. antes da contagem, em 22/12 às 11h15, começa o Barriga Cheia, o primeiro jogo, que às 12h16 estava no ar, fechado. a contagem começa em 22/12 às 13h44, quando apago tudo e recomeço. 22/12, 14h35: um carro, uma pista, um fantasma. 22/12, 23h22: seis carros. 23/12, 4h33: história, três pistas, contas e servidor. 23/12, 16h07: de 26 telas para 10, e sem a história. 23/12, 23h37: visual anime, nitro e fumaça colorida. 24/12, 12h23: o dono da pista e a pintura dourada. 24/12, 15h53: aberto para todo mundo. a contagem termina aqui, com 50 horas e 9 minutos.](../../assets/posts/race-timeline.pt-BR.png)
+
+a ideia era comprar carros em um ferro-velho, desmontar alguns deles e utilizar as peças para melhorar os outros. no fim do primeiro dia, eu já tinha seis carros e, à 1h13 da manhã do dia 23, tinha também uma reclamação.
+
+> hoje o jogo eh um amontoado de features e nada se conecta
+
+deixei uma lista de tarefas para o Claude e fui dormir. às 4h33, ele tinha terminado uma versão com história, personagens, uma jornada, três pistas e boa parte da estrutura de contas e servidor.
+
+de manhã, joguei um pouco e comecei a pensar em quanto da história do Seu Zé eu estaria disposto a acompanhar se alguém me mandasse o link de um jogo de corrida.
+
+queria abrir o navegador, escolher um carro e correr. depois de algumas corridas, queria ter moedas suficientes para comprar um motor melhor, voltar para a mesma pista e perceber a diferença.
+
+pedi para um agente estudar jogos de navegador que tinham viralizado e para outro avaliar o que dava para remover do nosso. às 16h07, das 26 telas que o jogo tinha, sobraram 10. a história e o desmanche saíram. o Seu Zé continuou no jogo como o primeiro rival.
+
+precisava de outro nome para o Ferro-Velho.
+
+no artigo de novembro, escrevi que “o custo de tentar alguma coisa ficou muito baixo. e o de desistir também.”
+
+se eu tivesse passado as três semanas anteriores implementando aquela jornada, provavelmente teria tentado melhorar o que já estava pronto. hoje acho que remover boa parte daquilo foi uma das melhores decisões que tomei no projeto.
+
+## como trabalhei com 119 agentes
+
+eu só descobri que eram 119 quando fiz o levantamento. em alguns momentos, eu mesmo sugeria como dividir uma tarefa. em outros, o Claude decidia quais partes do trabalho delegar.
+
+a modelagem dos carros é um bom exemplo do primeiro caso. quando decidi adicionar três carros japoneses, pedi um agente para pesquisar, outro para modelar e outro para trabalhar na física.
+
+a pesquisa produziu material que os outros dois podiam utilizar de formas diferentes. as medidas e as fotos ajudavam a reproduzir as proporções da carroceria. peso, potência e tração serviam como ponto de partida para diferenciar o comportamento dos carros.
+
+já para uma alteração como a da jornada, o que me interessava eram duas avaliações independentes do mesmo problema antes de decidir o que implementar.
+
+a partir do segundo dia, passei a pedir pelo menos dois agentes por tarefa, um para implementar e outro para revisar e testar. o revisor trabalhava em uma cópia do projeto. em uma dessas revisões, por exemplo, ele identificou que uma configuração de cache podia deixar o jogo preso em um estado de erro durante um deploy.
+
+o Opus também tomou bastante iniciativa em relação aos testes. algumas tarefas demoravam para chegar até mim porque ele abria o navegador, iniciava corridas e verificava o comportamento do jogo depois das alterações. isso foi particularmente útil durante o desenvolvimento das corridas online.
+
+enquanto isso, eu geralmente estava jogando uma versão que já tinha sido publicada em um endereço protegido por login.
+
+![diagrama do caminho de uma alteração, com os agentes de um lado e eu do outro. 1, um agente pesquisa. 2, um agente implementa. 3, outro agente revisa e testa, em uma cópia do projeto. 4, a versão é publicada em endereço fechado por login. 5, eu jogo, no computador e no celular. se não ficou bom, o cabo do controle leva de volta à pesquisa, com o que eu senti jogando. se ficou bom, vai para o público. quem decide sou eu.](../../assets/posts/race-change-flow.pt-BR.png)
+
+em duas madrugadas, deixei uma lista de tarefas e limites explícitos sobre o que o Claude poderia fazer sozinho. na segunda, por exemplo, ele aplicou a nova direção aos carros, trabalhou no painel de métricas e executou testes de carga dos duelos.
+
+durante o meu tempo livre, a dificuldade era conseguir acompanhar o que estava sendo feito. em determinado momento, seis agentes rodando simultaneamente estavam sobrecarregando meu Mac. às 23h23 do dia 23, pedi para pausar tudo e fazer uma coisa por vez. cinco minutos depois, mandei outra mensagem.
+
+> me manda agora a relacao da fila de tarefas que estao rodando e pausadas. to perdido
+
+a partir daí, passamos a manter uma lista única com o que estava em andamento, o que tinha sido pausado e o que já estava pronto para testar.
+
+## como os carros foram feitos
+
+antes desse projeto, se eu quisesse colocar um carro em um jogo 3D, provavelmente teria começado procurando um modelo pronto ou tentando aprender a usar o Blender.
+
+os sete carros da primeira versão foram modelados em código com Three.js. as pistas e os adesivos também.
+
+uma das etapas que achei mais interessantes foi a comparação com as referências. depois de modelar o carro, o agente posicionava a câmera do jogo em um ângulo parecido com o de uma fotografia e colocava as duas imagens lado a lado. isso permitia identificar diferenças como a frente do Takane, que tinha ficado mais arredondada do que deveria.
+
+![o Takane azul visto de frente, de lado e em perspectiva, com a malha de triângulos à mostra na perspectiva.](../../assets/posts/takane-views.webp)
+
+a ideia de utilizar dados reais também se estendeu à física. em uma das primeiras simulações, a relação entre as acelerações dos três carros japoneses ficou a até 8% da referência utilizada pelo agente. esse resultado é daquela versão específica. mudei bastante a física depois disso.
+
+uma das coisas que fui descobrindo ao jogar é que queria preservar diferenças entre os carros mesmo quando me afastava do comportamento real deles.
+
+na versão de lançamento, por exemplo, um dos parâmetros que variavam por carro era o tempo de resposta da direção.
+
+| carro | tempo de resposta |
+| --- | ---: |
+| Tiziu Bico | 0,17 s |
+| Hibari Vico | 0,20 s |
+| Kuroba Takane | 0,38 s |
+| Araponga Coronel | 0,47 s |
+
+quanto menor o valor, mais rápido o carro responde. dava para deixar a direção do jogo inteiro mais leve e ainda fazer com que trocar um Bico por um Coronel exigisse alguma adaptação.
+
+também coloquei uma escada em cima do Bico. custa 1.500 moedas, melhora todos os atributos do carro e é a peça mais cara da loja.
+
+### a ia estava trabalhando e eu estava jogando
+
+o freio foi uma das coisas que mais me incomodaram nas primeiras versões. eu entrava em uma curva, tentava virar mais o carro e acabava precisando reduzir muito a velocidade para conseguir ficar na pista.
+
+depois de algumas alterações na frenagem, perguntei ao Claude se existia algum limite para o quanto eu conseguia virar o carro. existia. ele também tinha implementado auxílios que tentavam colocar o carro de volta na pista depois de uma batida ou de uma frenagem.
+
+mais de um dia depois, ainda tentando explicar o que me incomodava na direção, mandei essa mensagem.
+
+> o jogo eh 3d mas parece que os controles sao pensados em um jogo 2d
+
+eu conseguia deslocar o carro para a esquerda e para a direita da pista, mas tinha dificuldade de fazer algo tão simples quanto dar meia-volta e sair dirigindo na direção contrária.
+
+dar meia-volta acabou sendo uma maneira bem mais precisa de explicar o problema do que continuar dizendo que a direção estava ruim.
+
+também experimentamos uma física mais realista. nessa versão, o carro tremia por causa de um bug. corrigido o bug, continuei achando mais divertido dirigir com a física anterior. pedi para remover a nova implementação.
+
+na madrugada do dia 24, mandei como referência o Starter Kit Racing, do mrdoob. foi a partir dessa experiência que chegamos à direção mais leve e aos ajustes individuais por carro.
+
+acho curioso que o Claude tenha conseguido escrever uma simulação de veículos, dirigir os carros e completar corridas, mas tenha considerado satisfatórias várias versões que eu achava bem ruins de jogar.
+
+se alguém tivesse me perguntado qual era a minha experiência com física de veículos, eu teria respondido que praticamente nenhuma. se me perguntasse quantas horas passei dirigindo carros em jogos de corrida, provavelmente teria dificuldade de estimar.
+
+### três versões do mesmo jogo
+
+o primeiro protótipo tinha um visual de baixa resolução. ainda no dia 22, comparei cinco estilos dentro do jogo e escolhi uma direção mais realista, com pistas de tarde e à noite. no dia seguinte, resolvi experimentar um visual mais próximo de anime, com cores mais fortes, nitro e fumaça colorida.
+
+para algumas dessas decisões, mandei referências de jogos que não tinham nenhuma relação com corrida.
+
+![a mesma curva do Pátio em três versões do jogo, de cima para baixo: baixa resolução, realista e anime.](../../assets/posts/visual-styles.webp)
+
+o áudio também passou por algumas iterações. as músicas da garagem e das corridas são sintetizadas em tempo real por código. para os efeitos e as falas, utilizei o ElevenLabs. foram 39 efeitos e 17 falas.
+
+o som do motor era inicialmente sintetizado. depois de receber uma reclamação sobre ele, troquei por 21 gravações, três faixas de rotação para cada um dos sete carros. o Claude conseguia medir o áudio. quem precisava ouvir os motores e decidir se tinham melhorado era eu.
+
+## arquitetura e infraestrutura
+
+a escolha do Three.js partiu do Claude. participei bem mais das discussões sobre persistência, infraestrutura, deploy e multiplayer. foi também a parte do projeto em que mais precisei estudar durante o desenvolvimento.
+
+| componente | implementação |
+| --- | --- |
+| linguagem | TypeScript |
+| renderização 3D | Three.js |
+| interface | HTML e CSS, sem React |
+| física | implementação própria, 60 atualizações por segundo |
+| backend | Cloudflare Workers |
+| contas e recordes | Cloudflare D1 |
+| salas de duelo | Cloudflare Durable Objects |
+| testes | Node.js e Playwright |
+
+![diagrama da arquitetura no lançamento, com um metrônomo laranja sobre a divisa entre o navegador e o Worker: a mesma física roda nos dois lados, em passos fixos, 60 por segundo. no navegador, o Three.js desenha a corrida e os comandos são gravados. os comandos vão para o Worker, na Cloudflare, que corre de novo com eles, sem desenhar, e confere o tempo. o Worker usa o D1, com contas, recordes e gravações, e um Durable Object, com uma sala por duelo, de dois jogadores.](../../assets/posts/race-architecture.pt-BR.png)
+
+### como conferir uma corrida que aconteceu no navegador?
+
+imagina que eu termine uma corrida em 1min40 e o navegador envie uma requisição informando que completei as três voltas em 1min20.
+
+posso validar o formato da requisição, verificar se o jogador está autenticado e até rejeitar tempos absurdamente baixos. ainda preciso descobrir se aquele carro, com aquelas peças, fez a corrida em 1min20.
+
+a física do jogo avança em intervalos fixos de 1/60 de segundo. uma corrida de 1min40 corresponde a 6 mil passos da simulação. a cada passo, o resultado depende do estado anterior do carro e dos comandos aplicados naquele momento.
+
+isso permite separar a simulação da renderização. no navegador, o Three.js precisa desenhar o carro na posição calculada, atualizar a câmera e mostrar a pista. no servidor, posso executar a física sem desenhar um único frame.
+
+o navegador registra quando o jogador acelera, freia, vira ou utiliza o nitro. ao final, o Worker reproduz a sequência com as mesmas regras e confere o resultado antes de aceitar o tempo.
+
+uma consequência dessa abordagem é que o momento em que uma alteração na física entra em produção merece atenção. se eu mudar o comportamento do freio entre o início de uma corrida e a validação, os mesmos comandos podem produzir outro resultado. a mesma preocupação vale para gravações antigas que quero continuar reproduzindo.
+
+também existe um limite importante para o que consigo concluir com essa validação. uma sequência de comandos que produz um tempo válido pode ter sido gerada por um programa.
+
+### o fantasma e o multiplayer
+
+a gravação que permite validar uma corrida também resolve boa parte do problema de correr contra alguém que já saiu do jogo.
+
+se quero tentar bater o recorde do Pátio, posso reproduzir os comandos do dono da pista enquanto dirijo meu carro. os dois carros aparecem na mesma pista, sem colisão. consigo ver em qual curva ele abre vantagem e em qual trecho consigo recuperar tempo.
+
+no desafio por link, a gravação fica associada a uma corrida específica. quem abre o desafio recebe o mesmo carro com as mesmas peças emprestadas para tentar bater aquele tempo.
+
+no duelo ao vivo, preciso lidar com outro problema. os dois jogadores querem acompanhar a corrida um do outro enquanto ela acontece. na versão de lançamento, cada duelo tinha uma sala própria em um Durable Object. os dois jogadores entravam por um link, cada um com seu carro, e o resultado dependia dos tempos conferidos pelo servidor.
+
+a ausência de colisão entre os jogadores simplifica bastante o problema. se a posição que vejo do outro carro estiver um pouco atrasada, isso prejudica minha percepção da disputa. se os carros pudessem bater, esse atraso também poderia mudar a trajetória dos dois e, consequentemente, os comandos que cada jogador daria em seguida.
+
+esse é um dos motivos pelos quais tenho dedicado bastante tempo ao multiplayer desde o lançamento. nas discussões sobre conectar os jogadores diretamente via P2P, por exemplo, também precisei considerar quais informações de rede de um jogador poderiam ficar expostas ao outro.
+
+hoje, no dia em que publico este texto, entrou no ar a corrida para até seis pessoas, com colisão.
+
+## como coloquei em produção um software que não escrevi
+
+poucos dias antes de começar o jogo, publiquei *terceirizei o código, não a responsabilidade*. uma das questões que levantei naquele artigo foi quanto de uma implementação eu deveria ler quando o código é escrito por agentes.
+
+li pouco código em relação ao volume produzido nesses dois dias. a maior parte da revisão também foi feita por agentes. dediquei mais atenção à implementação da autenticação, à segurança das contas e às integrações que recebiam eventos externos.
+
+ao longo do desenvolvimento, o Claude foi reportando os resultados dos testes automáticos.
+
+| momento | testes passando |
+| --- | ---: |
+| 22/12, 16h05 | 15 |
+| 23/12, 0h32 | 373 |
+| 23/12, 11h54 | 603 |
+| 23/12, 23h53 | 802 |
+| 24/12, 3h33 | 900 |
+| 24/12, 10h02 | 841 |
+| 24/12, 13h16 | 886 |
+
+esses números vieram dos registros das conversas. a quantidade de testes caiu depois de algumas mudanças na direção, mas não encontrei uma explicação que me permitisse atribuir a queda a uma mudança específica.
+
+alguns minutos depois do registro de 802 testes passando, entrou uma correção para um problema no celular. em determinadas situações, o carro ganhava até 25 km/h ao frear.
+
+### 300 duelos simultâneos no meu Mac
+
+na segunda madrugada, o Claude executou uma simulação com jogadores automatizados em uma cópia local do jogo.
+
+| duelos simultâneos | resultado |
+| --- | --- |
+| 300 | sem falhas |
+| 400 | os duelos começaram a apresentar atraso |
+| 800 | a simulação ficou lenta demais, mas nenhuma corrida se perdeu |
+
+o resultado mais útil desse teste foi encontrar uma situação em que um jogador podia ficar preso na tela de entrada da sala.
+
+não executei a mesma carga na Cloudflare. seria difícil estimar a capacidade em produção a partir desses números, principalmente porque parte importante da experiência de um duelo depende da rede entre os jogadores e a sala.
+
+para testar o processamento de webhooks, foram executadas 1.600 rodadas com uma integração simulada do Stripe, procurando casos de processamento duplicado ou de perda de uma atualização. também testei pessoalmente o fluxo real, inclusive a devolução.
+
+### revisão de segurança
+
+em uma das revisões, os agentes identificaram uma consulta que lia dados demais no D1. o problema mais preocupante naquele caso era o custo que alguém poderia gerar repetindo a operação.
+
+antes de abrir o jogo, rodei em outra sessão do Claude Code a [security-audit-skill da Cloudflare](https://github.com/cloudflare/security-audit-skill). a revisão encontrou uma maneira de interferir no login por email de outra pessoa. a correção envolveu novos limites e o Turnstile.
+
+foi uma revisão parcial. ficaram de fora, por exemplo, as configurações reais dos serviços externos e a busca por vulnerabilidades conhecidas nas dependências.
+
+me senti confortável colocando o jogo no ar. também tenho consciência de que aceitei riscos em um projeto pessoal que dificilmente aceitaria em um projeto profissional.
+
+## quanto custou desenvolver o jogo?
+
+o Dono da Pista mudou bastante desde o dia 24. mantive os números da primeira versão pública porque queria saber quanto tinha sido necessário para chegar ao ponto em que alguém pudesse abrir o site e jogar.
+
+| métrica | até o lançamento |
+| --- | ---: |
+| tempo decorrido | 50h09 |
+| tempo ativo estimado da conversa principal | 22h45 |
+| tempo ativo estimado dos agentes, somado | 84h45 |
+| agentes utilizados | 119 |
+| mensagens minhas | cerca de 435 |
+| commits | 470, sendo 336 sem merges |
+| linhas de código do jogo e do servidor | 13.201 |
+| arquivos de código | 239 |
+| arquivos de teste | 56 |
+
+mantive minha rotina de trabalho e me dediquei ao jogo no tempo livre. para estimar o tempo ativo, o levantamento somou os intervalos de até cinco minutos entre eventos consecutivos. a conversa principal inclui períodos em que o Claude trabalhou sozinho. os agentes rodaram em paralelo, o que explica as quase 85 horas acumuladas.
+
+não tenho uma boa estimativa de quantas horas eu trabalhei.
+
+### de onde vieram 1,92 bilhão de tokens?
+
+cada resposta registrada foi contabilizada uma vez, separando a conversa principal dos agentes.
+
+| tipo de uso | conversa principal | agentes |
+| --- | ---: | ---: |
+| entrada nova | 5.918 | 12.700 |
+| gravação de cache | 14.042.534 | 84.284.525 |
+| leitura de cache | 595.955.074 | 1.214.923.134 |
+| saída | 2.958.250 | 10.998.538 |
+
+aproximadamente 94% do total corresponde a leituras de cache. um mesmo trecho de contexto pode ser reutilizado em várias chamadas e aparecer na contagem a cada leitura.
+
+achei mais interessante olhar a distribuição do custo. utilizando os preços da API consultados no dia 24, cheguei à seguinte estimativa.
+
+| tipo de uso | conversa principal | agentes |
+| --- | ---: | ---: |
+| entrada nova | US$ 0,02 | US$ 0,05 |
+| gravação de cache | US$ 112,34 | US$ 420,72 |
+| leitura de cache | US$ 119,19 | US$ 242,96 |
+| saída | US$ 59,17 | US$ 219,67 |
+| **total estimado** | **US$ 290,72** | **US$ 883,42** |
+
+apesar de responder pela maior parte do volume, a leitura de cache representou cerca de 31% do custo estimado. a gravação, com pouco mais de 98 milhões de tokens, custaria aproximadamente US$ 533. a estimativa considera uma duração de uma hora para o cache da conversa principal e de cinco minutos para o dos agentes.
+
+dos quase 14 milhões de tokens de saída, cerca de 79% foram gerados pelos agentes. eles também responderam por aproximadamente três quartos dos **US$ 1.174 de uso equivalente da API**.
+
+eu já assinava o Claude Max e consegui desenvolver o jogo sem comprar créditos adicionais. esse levantamento deixa de fora o Barriga Cheia, sessões separadas como a da revisão de segurança, buscas cobradas à parte, ElevenLabs, domínio e infraestrutura.
+
+hoje pago **US$ 5 por mês na Cloudflare**. o restante da infraestrutura ainda cabe nos planos gratuitos.
+
+## os primeiros cinco dias em produção
+
+tenho certa facilidade para entrar em um ciclo de tentar melhorar um projeto pessoal indefinidamente antes de lançar. dessa vez, assim que consegui correr, juntar moedas, trocar o motor e sentir a diferença na pista, decidi que já dava para publicar.
+
+queria dar algum destaque para quem conseguisse o melhor tempo. a ideia era que o jogador se sentisse especial por ter conquistado uma pista e tivesse algum motivo para voltar se alguém o ultrapassasse.
+
+o título de dono da pista e a pintura dourada entraram no jogo às 12h23 do dia 24. três horas e meia depois, o site estava aberto.
+
+entre as 16h do dia 24 e as 15h36 do dia 29, registrei os seguintes números.
+
+| métrica | primeiros cinco dias |
+| --- | ---: |
+| dispositivos que iniciaram uma corrida | 332 |
+| largadas | 2.542 |
+| recomeços durante uma corrida | 1.073 |
+| corridas concluídas | 890 |
+| tempo estimado na pista | 32 horas |
+| contas criadas | 60 |
+| contas que voltaram em outro dia | 15 |
+| jogadores que foram donos de alguma pista | 8 |
+| trocas de dono | 16 |
+
+os dados incluem testes internos que não consegui separar. quem jogou no computador e no celular aparece como dois dispositivos. só consigo acompanhar os retornos das contas identificadas. estimei o tempo na pista a partir das voltas completas e da duração média de uma volta.
+
+dividindo as 890 corridas concluídas pelas 2.542 largadas, cheguei a uma taxa de conclusão de 35%. só que, se estou tentando bater um recorde e erro a primeira curva, provavelmente vou recomeçar a corrida.
+
+retirando os 1.073 recomeços do denominador, a proporção sobe para aproximadamente 61%. ainda quero entender melhor em quais situações alguém resolve tentar de novo e em quais fecha o jogo.
+
+também fiquei curioso com a distribuição por dispositivo.
+
+| dispositivo | visitas ao site | largadas |
+| --- | ---: | ---: |
+| celular | 73% | 55% |
+| computador | 27% | 45% |
+
+pode ser que uma parcela menor das pessoas que chegam pelo celular consiga iniciar uma corrida. também pode ser que quem joga no computador faça mais corridas por sessão. preciso medir essas duas coisas separadamente antes de decidir o que mudar.
+
+a funcionalidade de desafio por link teve 20 desafios criados e nenhuma corrida disputada. só registrei dois compartilhamentos e ainda preciso conferir o fluxo inteiro antes de tirar alguma conclusão. nos duelos ao vivo, foram 27 corridas em 37 salas criadas.
+
+enquanto isso, alguns amigos começaram a me mandar mensagens comentando como estava difícil bater o tempo de determinada pessoa. às vezes, duas horas depois, chegava outra mensagem avisando que tinham conseguido. daqui a pouco, o outro voltava a jogar e recuperava a primeira posição.
+
+o que acho mais legal nessa história é que esses meus amigos não necessariamente se conhecem. eu conheço os dois e, eventualmente, recebo reclamações sobre o quão bem o outro joga.
+
+![ranking do Pátio, do Porto e do Autódromo em 29 de dezembro, com a mesma pessoa em primeiro lugar nas três pistas.](../../assets/posts/track-owners.webp)
+
+o Pátio trocou de dono sete vezes, o Autódromo cinco e o Porto quatro. quando fui olhar o ranking para escrever este artigo, uma pessoa tinha conseguido ficar com as três pistas.
+
+é uma amostra pequena e parte dessas pessoas me conhece. ainda assim, foi interessante ver gente voltando por conta própria para recuperar uma posição. também passei parte do natal vendo meus sobrinhos jogarem e comecei a receber feedback de pessoas que nunca conheci.
+
+## eu sei desenvolver um jogo?
+
+se alguém me perguntasse isso hoje, minha resposta ainda seria que não.
+
+se amanhã eu precisar investigar um problema de infraestrutura sem acesso a um modelo de ia, tenho bastante familiaridade com esse tipo de problema. se precisar corrigir sozinho um problema complexo na física de um carro, provavelmente vou precisar estudar bastante antes de conseguir fazer alguma coisa.
+
+tenho me distanciado cada vez mais da escrita de código. nesse projeto, cheguei ao ponto de não escrever absolutamente nada à mão. ao mesmo tempo, passei praticamente todo o tempo livre que tive naqueles dois dias envolvido com o desenvolvimento do jogo.
+
+em alguns momentos, minha experiência como engenheiro de software me ajudou a questionar uma decisão de arquitetura ou a decidir o que precisava olhar com mais cuidado antes de publicar. em outros, o que me permitiu explicar por que alguma coisa estava ruim foram os anos que passei jogando videogame.
+
+tenho curiosidade de saber o que o Claude teria feito se eu tivesse pedido um jogo de corrida e voltado dois dias depois. dificilmente seria o jogo que eu queria jogar. inclusive porque, para várias das decisões que tomei, eu mesmo só descobri o que queria depois de jogar uma primeira versão.
+
+não sei quanto tempo vou continuar trabalhando no [Dono da Pista](https://donodapista.com.br). por enquanto, quero conseguir mais jogadores e continuar melhorando o jogo com o feedback de quem está jogando.
+
+e tenho gostado bastante de poder abrir um jogo de corrida, pensar que alguma coisa poderia funcionar de outro jeito e, um pouco depois, jogar de novo para ver se ficou melhor.

@@ -1,0 +1,35 @@
+---
+// A short silent video inside a text. It waits for the reader: nothing here moves by itself.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+type Props = { src: string; poster: ImageMetadata; label: string };
+
+const { src, poster, label } = Astro.props;
+const still = await getImage({ src: poster, format: 'webp' });
+---
+
+<video
+  controls
+  loop
+  muted
+  playsinline
+  preload="none"
+  poster={still.src}
+  width={poster.width}
+  height={poster.height}
+  aria-label={label}
+>
+  <source src={src} type="video/mp4" />
+</video>
+
+<style>
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-block: 34px 12px;
+    border-radius: 18px;
+    background: var(--tile);
+  }
+</style>

@@ -1,0 +1,374 @@
+---
+title: "how i built a 3D racing game in 50 hours with Claude Code"
+description: "how i used 119 agents to build Dono da Pista, from modeling the cars to validating races on the server, and what happened in the first five days."
+date: "2026-12-29"
+tags: ["ai", "engineering", "game dev"]
+art: "toolbox-gamepad"
+tone: "dark"
+---
+
+import Clip from '../../components/Clip.astro';
+import ghost from '../../assets/posts/race-ghost.mp4';
+import ghostStill from '../../assets/posts/race-ghost.webp';
+
+when you finish a race in [Dono da Pista](https://donodapista.com.br) (portuguese for "owner of the track"), the server runs it again.
+
+during the three laps, the browser records the commands you give the car. at the end, a Cloudflare Worker receives that recording and runs the same physics that just ran on your computer or phone. that's how the game checks whether your time can go on the leaderboard.
+
+if you set the best time on the track, the next person who tries to beat your record can use that same recording to race against you.
+
+this is one of the parts i enjoyed building the most in my first game. funnily enough, if you ask me how to implement the physics of a car, i'll have a pretty hard time answering.
+
+until december 22, i had never built a game. on the 24th, at 3:53 pm, i put a racing game online with seven cars, three tracks, six rivals, customization, a global leaderboard and multiplayer. you can play it right in the browser, phones included.
+
+i didn't write a single line of code by hand.
+
+<Clip src={ghost} poster={ghostStill} label="a race on the Pátio track: the player's blue Takane enters the first corner beside the track owner's golden car." />
+
+when i went to look at my Claude Code history, i found out that 50 hours and 9 minutes had passed between the request that started the game and opening it to the public. in that window, 119 agents were used and almost 14 million output tokens were generated. at API prices, the recorded usage would come to about US$ 1,174.
+
+i wanted to share what the process was like, what i had to learn, how the game works and what happened when other people started playing.
+
+## where the idea came from
+
+in november, i wrote in *ai didn't give me more time* that i could already do things that, a few years ago, i wouldn't have even considered attempting on my own.
+
+i've always played a lot of video games. i like racing games that are very different from each other, from Need for Speed and Forza to Automobilista and Assetto Corsa. i also spent a lot of time drifting in CarX.
+
+i like simulators, but sometimes i miss a more arcade kind of game. i wanted to be able to choose how the car responds, what i can modify on it, how progression works and what happens when i manage to beat someone else's time. a lot of that already exists in other games. what i really wanted was to have my own.
+
+i've worked in software engineering for some years now, and i imagine that, with enough studying, i could learn to build a game like this. i probably never would have put in the time to find out.
+
+in the days before christmas, i saw a lot of people talking about the results they were getting with Opus 5.6 in game development. i decided to try it.
+
+the first thing Claude and i put online was a game called Barriga Cheia ("full belly"), where you controlled a tiny thief inside a sleeping god.
+
+## from the first prototype to launch
+
+the idea of a junkyard was on the list i had sent Claude that morning. after playing Barriga Cheia for a while and considering turning it into a soulslike, i went back to the original conversation.
+
+> before that, why did you drop the junkyard?
+
+two minutes later, at 1:44 pm on the 22nd, i asked it to delete the game and start over. that's where i started counting the 50 hours.
+
+at 2:35 pm, i could already drive a car around a track and try to beat a ghost. i was pretty surprised by the quality of what Claude had managed to do in so few interactions. that's when i decided to invest a bit more time in the project.
+
+![timeline of the development on a tape measure, with one mark per hour. before the count, on dec 22 at 11:15 am, comes Barriga Cheia, the first game, which was online, closed, at 12:16 pm. the count starts on dec 22 at 1:44 pm, when i delete it all and start over. dec 22, 2:35 pm: one car, one track, one ghost. dec 22, 11:22 pm: six cars. dec 23, 4:33 am: story, three tracks, accounts and server. dec 23, 4:07 pm: 26 screens become 10, and no more story. dec 23, 11:37 pm: anime look, nitro and colored smoke. dec 24, 12:23 pm: the track owner and the golden paint. dec 24, 3:53 pm: open to everyone. the count ends here, at 50 hours and 9 minutes.](../../assets/posts/race-timeline.en.png)
+
+the idea was to buy cars at a junkyard, take some of them apart and use the parts to improve the others. by the end of the first day, i already had six cars and, at 1:13 am on the 23rd, i also had a complaint.
+
+> right now the game is a pile of features and nothing connects
+
+i left Claude a list of tasks and went to sleep. by 4:33 am, it had finished a version with a story, characters, a journey, three tracks and a good part of the account and server structure.
+
+in the morning, i played for a bit and started thinking about how much of Seu Zé's story i'd be willing to follow if someone sent me a link to a racing game.
+
+i wanted to open the browser, pick a car and race. after a few races, i wanted to have enough coins to buy a better engine, go back to the same track and feel the difference.
+
+i asked one agent to study browser games that had gone viral and another to work out what could be removed from ours. by 4:07 pm, of the 26 screens the game had, 10 were left. the story and the dismantling were gone. Seu Zé stayed in the game as the first rival.
+
+i needed another name for Ferro-Velho, "junkyard" in portuguese.
+
+in the november article, i wrote that "the cost of trying something has become incredibly low. and so has the cost of giving up."
+
+if i had spent the previous three weeks implementing that journey, i probably would have tried to improve what was already there. today i think removing a good part of it was one of the best decisions i made on the project.
+
+## how i worked with 119 agents
+
+i only found out there were 119 of them when i went through the records. sometimes i was the one suggesting how to split a task. other times, Claude decided which parts of the work to delegate.
+
+modeling the cars is a good example of the first case. when i decided to add three japanese cars, i asked for one agent to research, another to model and another to work on the physics.
+
+the research produced material the other two could use in different ways. measurements and photos helped reproduce the proportions of the bodywork. weight, power and drivetrain were a starting point for making the cars behave differently.
+
+for a change like the journey, what interested me was having two independent assessments of the same problem before deciding what to implement.
+
+from the second day on, i started asking for at least two agents per task, one to implement and another to review and test. the reviewer worked on a copy of the project. in one of those reviews, for example, it found that a cache setting could leave the game stuck in an error state during a deploy.
+
+Opus also took a lot of initiative with testing. some tasks took a while to reach me because it would open the browser, start races and check how the game behaved after the changes. that was particularly useful while building the online races.
+
+meanwhile, i was usually playing a version that had already been published to an address behind a login.
+
+![diagram of the path of a change, with the agents on one side and me on the other. 1, one agent does the research. 2, one agent implements. 3, another agent reviews and tests, in a copy of the project. 4, the version is released at an address closed by login. 5, i play, on a computer and a phone. if it's not good yet, the cord of the controller leads back to the research, with what i felt while playing. if it's good, it goes public. i am the one who decides.](../../assets/posts/race-change-flow.en.png)
+
+on two nights, i left a list of tasks and explicit limits on what Claude could do on its own. on the second one, for example, it applied the new steering to the cars, worked on the metrics dashboard and ran load tests on the duels.
+
+in my free time, the hard part was keeping up with what was being done. at one point, six agents running at the same time were overloading my Mac. at 11:23 pm on the 23rd, i asked it to pause everything and do one thing at a time. five minutes later, i sent another message.
+
+> send me the list of tasks that are running and the ones that are paused. i'm lost
+
+from then on, we kept a single list with what was in progress, what had been paused and what was ready to test.
+
+## how the cars were made
+
+before this project, if i wanted to put a car in a 3D game, i probably would have started by looking for a ready-made model or trying to learn Blender.
+
+the seven cars in the first version were modeled in code with Three.js. so were the tracks and the stickers.
+
+one of the steps i found most interesting was the comparison with the references. after modeling the car, the agent would place the game's camera at an angle similar to a photograph's and put the two images side by side. that made it possible to spot differences like the front of the Takane, which had come out rounder than it should be.
+
+![the blue Takane from the front, from the side and in perspective, with its triangle mesh visible in the perspective view.](../../assets/posts/takane-views.webp)
+
+the idea of using real data also extended to the physics. in one of the first simulations, the ratio between the accelerations of the three japanese cars was within 8% of the reference the agent used. that result is specific to that version. i changed the physics quite a bit after that.
+
+one of the things i discovered while playing was that i wanted to preserve the differences between the cars even when i moved away from how they really behave.
+
+in the launch version, for example, one of the parameters that varied by car was the steering response time.
+
+| car | response time |
+| --- | ---: |
+| Tiziu Bico | 0.17 s |
+| Hibari Vico | 0.20 s |
+| Kuroba Takane | 0.38 s |
+| Araponga Coronel | 0.47 s |
+
+the lower the value, the faster the car responds. it was possible to make the steering of the whole game lighter and still have switching from a Bico to a Coronel take some getting used to.
+
+i also put a ladder on top of the Bico. it costs 1,500 coins, improves every attribute of the car and is the most expensive part in the shop.
+
+### the ai was working and i was playing
+
+braking was one of the things that bothered me most in the first versions. i'd go into a corner, try to turn the car more and end up having to slow down a lot just to stay on the track.
+
+after a few changes to the braking, i asked Claude if there was some limit to how much i could turn the car. there was. it had also implemented assists that tried to put the car back on the track after a crash or after braking.
+
+more than a day later, still trying to explain what bothered me about the steering, i sent this message.
+
+> the game is 3d but the controls feel like they were designed for a 2d game
+
+i could move the car to the left and to the right of the track, but struggled to do something as simple as turning around and driving off in the opposite direction.
+
+turning around ended up being a much more precise way of explaining the problem than continuing to say that the steering was bad.
+
+we also tried a more realistic physics model. in that version, the car shook because of a bug. once the bug was fixed, i still thought it was more fun to drive with the previous physics. i asked for the new implementation to be removed.
+
+in the early hours of the 24th, i sent mrdoob's Starter Kit Racing as a reference. that experience is what led us to the lighter steering and the adjustments for each car.
+
+i find it curious that Claude managed to write a vehicle simulation, drive the cars and complete races, and still considered satisfactory several versions that i thought were pretty bad to play.
+
+if someone had asked me about my experience with vehicle physics, i would have said i had practically none. if they had asked how many hours i've spent driving cars in racing games, i'd probably have a hard time estimating.
+
+### three versions of the same game
+
+the first prototype had a low-resolution look. still on the 22nd, i compared five styles inside the game and chose a more realistic direction, with tracks in the afternoon and at night. the next day, i decided to try a look closer to anime, with stronger colors, nitro and colored smoke.
+
+for some of those decisions, i sent references from games that had nothing to do with racing.
+
+![the same corner of the Pátio track in three versions of the game, top to bottom: low resolution, realistic and anime.](../../assets/posts/visual-styles.webp)
+
+the audio also went through a few iterations. the garage and race music is synthesized in real time by code. for the effects and voice lines, i used ElevenLabs. there were 39 effects and 17 lines.
+
+the engine sound was synthesized at first. after getting a complaint about it, i replaced it with 21 recordings, three rev ranges for each of the seven cars. Claude could measure the audio. the one who had to listen to the engines and decide whether they had improved was me.
+
+## architecture and infrastructure
+
+choosing Three.js was Claude's call. i was much more involved in the discussions about persistence, infrastructure, deployment and multiplayer. it was also the part of the project i had to study the most during development.
+
+| component | implementation |
+| --- | --- |
+| language | TypeScript |
+| 3D rendering | Three.js |
+| interface | HTML and CSS, no React |
+| physics | custom, 60 updates per second |
+| backend | Cloudflare Workers |
+| accounts and records | Cloudflare D1 |
+| duel rooms | Cloudflare Durable Objects |
+| tests | Node.js and Playwright |
+
+![diagram of the architecture at launch, with an orange metronome on the line between the browser and the Worker: the same physics runs on both sides, in fixed steps, 60 per second. in the browser, Three.js draws the race and the commands are recorded. the commands go to the Worker, on Cloudflare, which runs the race again from them, without drawing, and checks the time. the Worker uses D1, with accounts, best times and replays, and a Durable Object, with one room per duel, for two players.](../../assets/posts/race-architecture.en.png)
+
+### how do you check a race that happened in the browser?
+
+imagine i finish a race in 1:40 and the browser sends a request saying i completed the three laps in 1:20.
+
+i can validate the format of the request, check whether the player is authenticated and even reject absurdly low times. i still need to find out whether that car, with those parts, did the race in 1:20.
+
+the game's physics advances in fixed steps of 1/60 of a second. a 1:40 race is 6,000 simulation steps. at each step, the result depends on the car's previous state and on the commands applied at that moment.
+
+that makes it possible to separate the simulation from the rendering. in the browser, Three.js needs to draw the car at the calculated position, update the camera and show the track. on the server, i can run the physics without drawing a single frame.
+
+the browser records when the player accelerates, brakes, turns or uses nitro. at the end, the Worker replays the sequence with the same rules and checks the result before accepting the time.
+
+one consequence of this approach is that the moment a physics change goes to production deserves attention. if i change how the brakes behave between the start of a race and its validation, the same commands can produce a different result. the same concern applies to old recordings i want to keep replaying.
+
+there's also an important limit to what i can conclude from this validation. a sequence of commands that produces a valid time may have been generated by a program.
+
+### the ghost and the multiplayer
+
+the recording that makes it possible to validate a race also solves a good part of the problem of racing against someone who has already left the game.
+
+if i want to try to beat the Pátio record, i can replay the track owner's commands while i drive my car. both cars show up on the same track, with no collision. i can see in which corner they pull ahead and where i can make up time.
+
+in the challenge by link, the recording is tied to a specific race. whoever opens the challenge borrows the same car with the same parts to try to beat that time.
+
+in the live duel, i have to deal with another problem. both players want to follow each other's race while it's happening. in the launch version, each duel had its own room in a Durable Object. the two players joined through a link, each with their own car, and the result depended on the times checked by the server.
+
+having no collision between the players simplifies the problem a lot. if the position i see for the other car is slightly behind, that hurts my perception of the race. if the cars could hit each other, that delay could also change both trajectories and, consequently, the commands each player would give next.
+
+that's one of the reasons i've been putting a lot of time into multiplayer since launch. in the discussions about connecting players directly over P2P, for example, i also had to consider which of a player's network information could be exposed to the other.
+
+today, the day i'm publishing this, races for up to six people went live, with collisions.
+
+## how i shipped software i didn't write
+
+a few days before starting the game, i published *i delegated the code, not the responsibility*. one of the questions i raised in that article was how much of an implementation i should read when the code is written by agents.
+
+i read little code compared to the volume produced in those two days. most of the review was also done by agents. i paid more attention to the authentication implementation, account security and the integrations that received external events.
+
+throughout development, Claude kept reporting the results of the automated tests.
+
+| moment | tests passing |
+| --- | ---: |
+| dec 22, 4:05 pm | 15 |
+| dec 23, 12:32 am | 373 |
+| dec 23, 11:54 am | 603 |
+| dec 23, 11:53 pm | 802 |
+| dec 24, 3:33 am | 900 |
+| dec 24, 10:02 am | 841 |
+| dec 24, 1:16 pm | 886 |
+
+these numbers came from the conversation logs. the number of tests dropped after some changes to the steering, but i didn't find an explanation that would let me attribute the drop to a specific change.
+
+a few minutes after the record of 802 passing tests, a fix went in for a problem on phones. in certain situations, the car gained up to 25 km/h when braking.
+
+### 300 simultaneous duels on my Mac
+
+on the second night, Claude ran a simulation with automated players on a local copy of the game.
+
+| simultaneous duels | result |
+| --- | --- |
+| 300 | no failures |
+| 400 | duels started to lag |
+| 800 | the simulation got too slow, but no race was lost |
+
+the most useful result of that test was finding a situation where a player could get stuck on the room's entry screen.
+
+i didn't run the same load on Cloudflare. it would be hard to estimate production capacity from these numbers, mainly because an important part of how a duel feels depends on the network between the players and the room.
+
+to test webhook processing, 1,600 rounds were run against a simulated Stripe integration, looking for cases of duplicate processing or a lost update. i also tested the real flow myself, including the refund.
+
+### security review
+
+in one of the reviews, the agents identified a query that read too much data from D1. the most worrying problem there was the cost someone could generate by repeating the operation.
+
+before opening the game, i ran [Cloudflare's security-audit-skill](https://github.com/cloudflare/security-audit-skill) in another Claude Code session. the review found a way to interfere with someone else's email login. the fix involved new limits and Turnstile.
+
+it was a partial review. it left out, for example, the actual settings of the external services and the search for known vulnerabilities in the dependencies.
+
+i felt comfortable putting the game online. i'm also aware that i accepted risks in a personal project that i'd hardly accept in a professional one.
+
+## how much did it cost to build the game?
+
+Dono da Pista has changed a lot since the 24th. i kept the numbers for the first public version because i wanted to know how much it had taken to get to the point where someone could open the site and play.
+
+| metric | until launch |
+| --- | ---: |
+| elapsed time | 50h09 |
+| estimated active time of the main conversation | 22h45 |
+| estimated active time of the agents, combined | 84h45 |
+| agents used | 119 |
+| messages from me | about 435 |
+| commits | 470, 336 of them without merges |
+| lines of game and server code | 13,201 |
+| code files | 239 |
+| test files | 56 |
+
+i kept my work routine and worked on the game in my free time. to estimate active time, i added up the intervals of up to five minutes between consecutive events. the main conversation includes periods when Claude worked on its own. the agents ran in parallel, which explains the almost 85 hours in total.
+
+i don't have a good estimate of how many hours i worked.
+
+### where did 1.92 billion tokens come from?
+
+each recorded response was counted once, separating the main conversation from the agents.
+
+| type of usage | main conversation | agents |
+| --- | ---: | ---: |
+| new input | 5,918 | 12,700 |
+| cache writes | 14,042,534 | 84,284,525 |
+| cache reads | 595,955,074 | 1,214,923,134 |
+| output | 2,958,250 | 10,998,538 |
+
+roughly 94% of the total is cache reads. the same piece of context can be reused in several calls and show up in the count on every read.
+
+i found it more interesting to look at how the cost was distributed. using the API prices i checked on the 24th, i got to the following estimate.
+
+| type of usage | main conversation | agents |
+| --- | ---: | ---: |
+| new input | US$ 0.02 | US$ 0.05 |
+| cache writes | US$ 112.34 | US$ 420.72 |
+| cache reads | US$ 119.19 | US$ 242.96 |
+| output | US$ 59.17 | US$ 219.67 |
+| **estimated total** | **US$ 290.72** | **US$ 883.42** |
+
+despite accounting for most of the volume, cache reads were about 31% of the estimated cost. the writes, at a little over 98 million tokens, would cost approximately US$ 533. the estimate assumes a one-hour cache duration for the main conversation and five minutes for the agents.
+
+of the almost 14 million output tokens, about 79% were generated by the agents. they also accounted for roughly three quarters of the **US$ 1,174 in equivalent API usage**.
+
+i already had a Claude Max subscription and managed to build the game without buying additional credits. these numbers leave out Barriga Cheia, separate sessions like the security review, searches billed separately, ElevenLabs, the domain and infrastructure.
+
+today i pay **US$ 5 a month to Cloudflare**. the rest of the infrastructure still fits in the free plans.
+
+## the first five days in production
+
+i fall pretty easily into a cycle of trying to improve a personal project indefinitely before launching it. this time, as soon as i could race, collect coins, change the engine and feel the difference on the track, i decided it was ready to publish.
+
+i wanted to give some spotlight to whoever got the best time. the idea was for the player to feel special for having conquered a track, and to have a reason to come back if someone overtook them.
+
+the title of *dono da pista*, the owner of the track, and the golden paint went into the game at 12:23 pm on the 24th. three and a half hours later, the site was open.
+
+between 4 pm on the 24th and 3:36 pm on the 29th, i recorded the following numbers.
+
+| metric | first five days |
+| --- | ---: |
+| devices that started a race | 332 |
+| race starts | 2,542 |
+| restarts during a race | 1,073 |
+| completed races | 890 |
+| estimated time on track | 32 hours |
+| accounts created | 60 |
+| accounts that came back on another day | 15 |
+| players who have owned a track | 8 |
+| changes of owner | 16 |
+
+the data includes internal tests i couldn't separate. anyone who played on both a computer and a phone shows up as two devices. i can only track returns for identified accounts. i estimated the time on track from the completed laps and the average duration of a lap.
+
+dividing the 890 completed races by the 2,542 starts, i got a completion rate of 35%. but if i'm trying to beat a record and mess up the first corner, i'll probably restart the race.
+
+taking the 1,073 restarts out of the denominator, the proportion goes up to approximately 61%. i still want to better understand in which situations someone decides to try again and in which they close the game.
+
+i was also curious about the split by device.
+
+| device | site visits | race starts |
+| --- | ---: | ---: |
+| phone | 73% | 55% |
+| computer | 27% | 45% |
+
+it may be that a smaller share of the people arriving on a phone manage to start a race. it may also be that people playing on a computer do more races per session. i need to measure those two things separately before deciding what to change.
+
+the challenge by link feature had 20 challenges created and no races run. i only recorded two shares, and i still need to check the whole flow before drawing any conclusion. in the live duels, there were 27 races in 37 rooms created.
+
+meanwhile, some friends started messaging me about how hard it was to beat a certain person's time. sometimes, two hours later, another message would arrive saying they had done it. a little later, the other one would go back to playing and take first place again.
+
+what i like most about this story is that these friends of mine don't necessarily know each other. i know both of them and, every now and then, i get complaints about how well the other one plays.
+
+![leaderboards for the Pátio, Porto and Autódromo tracks on december 29, with the same player in first place on all three.](../../assets/posts/track-owners.webp)
+
+Pátio changed owners seven times, Autódromo five and Porto four. when i went to look at the leaderboard to write this article, one person had managed to take all three tracks.
+
+it's a small sample, and some of these people know me. still, it was interesting to see people coming back on their own to win back a position. i also spent part of christmas watching my nephew and niece play, and started getting feedback from people i've never met.
+
+## do i know how to build a game?
+
+if someone asked me that today, my answer would still be no.
+
+if tomorrow i need to investigate an infrastructure problem without access to an ai model, i'm quite familiar with that kind of problem. if i need to fix a complex problem in a car's physics on my own, i'll probably have to study a lot before i can do anything.
+
+i've been moving further and further away from writing code. on this project, i got to the point of writing absolutely nothing by hand. at the same time, i spent practically all the free time i had in those two days involved in building the game.
+
+at times, my experience as a software engineer helped me question an architecture decision or decide what i needed to look at more carefully before publishing. at others, what let me explain why something was bad were the years i spent playing video games.
+
+i'm curious to know what Claude would have done if i had asked for a racing game and come back two days later. it would hardly be the game i wanted to play. not least because, for several of the decisions i made, i only found out what i wanted after playing a first version.
+
+i don't know how long i'll keep working on [Dono da Pista](https://donodapista.com.br). for now, i want to get more players and keep improving the game with feedback from the people playing it.
+
+and i've really been enjoying being able to open a racing game, think that something could work differently and, a little later, play again to see if it got better.

@@ -43,6 +43,7 @@ these are already wired: once `src/assets/art/<name>.webp` exists, the site uses
 | `paper-house`           | dark  | a miniature house made from folded blank paper sheets, the little front door is orange                                                             |
 | `tin-can-phone`         | dark  | two old dented tin cans on a diagonal, mouths facing each other, joined by one string knotted into a big tangle. the string is orange              |
 | `roof-ladder`           | dark  | a small boxy old car with no badge, low three-quarter view, leaning into a corner, a long ladder tied to its roof. the ladder is orange; landscape |
+| `toolbox-gamepad`       | dark  | an old dented steel toolbox, wide open, its trays empty. the only tool in it is a generic game controller with no brand. the controller is orange  |
 
 ## what not to touch
 

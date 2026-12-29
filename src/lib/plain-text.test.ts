@@ -18,6 +18,14 @@ describe('mdx as plain markdown', () => {
     );
   });
 
+  it('says what a video shows, and fails on one without a label', () => {
+    assert.equal(
+      mdxToMarkdown('<Clip src={race} poster={still} label="two cars in a corner." />', 'en'),
+      '[video: two cars in a corner.]',
+    );
+    assert.throws(() => mdxToMarkdown('<Clip src={race} />', 'en'), /no plain text for this mdx/);
+  });
+
   it('moves headings one level down', () => {
     assert.equal(
       mdxToMarkdown('## the problem\n\n### detail', 'en'),
