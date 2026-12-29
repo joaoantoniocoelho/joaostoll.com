@@ -41,7 +41,7 @@ export const ui = {
       lead: 'testing the future',
       leadMuted: 'before it becomes routine.',
       about:
-        "i make games, apps and ai experiments, say what i think about tech and show what worked and what didn't.",
+        "i'm joão stoll, a software engineer in porto alegre, brazil. i make games, apps and ai experiments, say what i think about tech and show what worked and what didn't.",
       viewProjects: 'see what i made',
       followX: 'follow me on x',
       writingTitle: 'writing.',
@@ -160,9 +160,9 @@ export const ui = {
       contactText: 'good conversations often start with a simple hello.',
       copyEmail: 'copy email',
       emailCopied: 'email copied',
-      metaTitle: 'about João Stoll',
+      metaTitle: 'who is João Stoll, software engineer',
       metaDescription:
-        'João Stoll makes games, apps and AI experiments, and is a senior software engineer at ADP in Porto Alegre, Brazil. What he builds and where he has worked.',
+        'João Stoll is a senior software engineer at ADP, in Porto Alegre, Brazil. He makes games, apps and AI experiments. What he builds and where he has worked.',
     },
     links: {
       tagline: 'testing the future before it becomes routine.',
@@ -226,7 +226,7 @@ export const ui = {
       lead: 'testando o futuro',
       leadMuted: 'antes que vire rotina.',
       about:
-        'crio jogos, apps e experimentos com ia, falo o que acho sobre tecnologia e mostro o que deu certo e o que deu errado.',
+        'sou o joão stoll, engenheiro de software em porto alegre. crio jogos, apps e experimentos com ia, falo o que acho sobre tecnologia e mostro o que deu certo e o que deu errado.',
       viewProjects: 'ver o que eu fiz',
       followX: 'me seguir no x',
       writingTitle: 'textos.',
@@ -344,9 +344,9 @@ export const ui = {
       contactText: 'boas conversas costumam começar com um simples olá.',
       copyEmail: 'copiar e-mail',
       emailCopied: 'e-mail copiado',
-      metaTitle: 'sobre João Stoll',
+      metaTitle: 'quem é João Stoll, engenheiro de software',
       metaDescription:
-        'João Stoll cria jogos, apps e experimentos com IA e é engenheiro de software sênior na ADP, em Porto Alegre. O que faz, onde trabalhou e o que estudou.',
+        'João Stoll é engenheiro de software sênior na ADP, em Porto Alegre. Cria jogos, apps e experimentos com IA. O que faz, onde trabalhou e o que estudou.',
     },
     links: {
       tagline: 'testando o futuro antes que vire rotina.',

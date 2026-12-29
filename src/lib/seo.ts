@@ -9,9 +9,9 @@ export const HOME_TITLE = {
 } as const;
 
 export const HOME_DESCRIPTION = {
-  en: 'João Stoll tests the future before it becomes routine: games, apps and AI experiments, plus writing about technology. Software engineer from Brazil.',
+  en: 'João Stoll is a software engineer in Porto Alegre, Brazil. He makes games, apps and AI experiments, and says what he thinks about technology.',
   'pt-BR':
-    'João Stoll testa o futuro antes que vire rotina: jogos, apps, experimentos com IA e textos sobre tecnologia. Engenheiro de software em Porto Alegre.',
+    'João Stoll é engenheiro de software em Porto Alegre. Cria jogos, apps e experimentos com IA e fala o que pensa sobre tecnologia.',
 } as const;
 
 export function absoluteUrl(path: string): string {
